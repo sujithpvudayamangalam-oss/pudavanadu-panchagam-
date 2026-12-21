@@ -1,0 +1,9 @@
+{
+  "appId": "com.putavanad.panchangam",
+  "appName": "പുടവനാട് പഞ്ചാംഗം",
+  "webDir": "www",
+  "backgroundColor": "#3a0709",
+  "android": {
+    "backgroundColor": "#3a0709"
+  }
+}
