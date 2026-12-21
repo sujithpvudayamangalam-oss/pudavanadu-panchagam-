@@ -18,6 +18,7 @@ public class PanchangamWidgetPlugin extends Plugin {
         if (call.hasOption("pu")) ed.putString(PanchangamData.KEY_PU, call.getString("pu", "[]"));
         if (call.hasOption("xs")) ed.putString(PanchangamData.KEY_XS, call.getString("xs", "[]"));
         if (call.hasOption("my")) ed.putString(PanchangamData.KEY_MY, call.getString("my", "[]"));
+        if (call.hasOption("ovr")) ed.putString(PanchangamData.KEY_OVR, call.getString("ovr", "{}"));
         ed.apply();
         WidgetStyleHelper.refreshAllWidgets(ctx);
         JSObject ret = new JSObject();

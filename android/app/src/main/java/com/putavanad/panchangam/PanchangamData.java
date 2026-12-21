@@ -17,6 +17,7 @@ public class PanchangamData {
     public static final String KEY_PU = "pu";
     public static final String KEY_XS = "xs";
     public static final String KEY_MY = "my";
+    public static final String KEY_OVR = "ovr";
     public static final String KEY_BG = "bg_style";
     public static final String KEY_TC = "text_color";
 
@@ -98,8 +99,23 @@ public class PanchangamData {
             }
         }
         PanchangamData pd = new PanchangamData();
-        pd.data = cachedData;
         SharedPreferences prefs = ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        JSONObject working = cachedData;
+        String ovrRaw = prefs.getString(KEY_OVR, null);
+        if (ovrRaw != null && ovrRaw.length() > 2) {
+            try {
+                JSONObject ovr = new JSONObject(ovrRaw);
+                JSONObject copy = new JSONObject(cachedData.toString());
+                String[] secs = {"HS", "SP", "VS", "TE", "HO", "NK", "TH", "NZ", "SU"};
+                for (String sec : secs) {
+                    if (ovr.has(sec) && !ovr.isNull(sec)) {
+                        copy.put(sec, ovr.getJSONObject(sec));
+                    }
+                }
+                working = copy;
+            } catch (Exception ignored) {}
+        }
+        pd.data = working;
         pd.puArr = parseArray(prefs.getString(KEY_PU, null), pd.data.optJSONArray("PU"));
         pd.xsArr = parseArray(prefs.getString(KEY_XS, null), pd.data.optJSONArray("XS"));
         pd.myArr = parseArray(prefs.getString(KEY_MY, null), new JSONArray());
