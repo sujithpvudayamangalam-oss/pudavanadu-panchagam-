@@ -280,4 +280,27 @@ function astro(m,d){var a=astro0(m,d),k=m+"-"+d,p=DATA.PD[k];if(p){a.nk=p[0];a.t
 function fm(v){if(v==null)return"";var w=Math.floor(v),f=Math.round((v-w)*8);if(f===8){w++;f=0}return w+["","⅛","¼","⅜","½","⅝","¾","⅞"][f]}
 function btm(a){var n1=a.nk?a.nk[0]:[a.n,null],t1=a.th?a.th[0]:[a.tx||tn(a.t),null];return'<div class="bt"><span>'+esc(n1[0])+'<br>'+esc(t1[0])+'</span><span class="z">'+fm(n1[1])+'<br>'+fm(t1[1])+'</span></div>'}
 function nzb(a){var r=function(t,z){return'<div class="rw"><span>'+esc(t)+'</span><span>'+(z==null?'':fm(z)+' നാഴിക')+'</span></div>'};return'<div class="bx">'+(a.nk?a.nk.map(function(x){return r(x[0],x[1])}).join(''):r(a.n,null))+(a.thl?a.thl.map(function(x){return r(x[0],x[1])}).join(''):r(a.tx||tn(a.t),null))+'</div>'}
+</script><script>
+(function(){
+  if(!window.Capacitor||!window.Capacitor.Plugins)return;
+  var P=window.Capacitor.Plugins;
+  if(P.SplashScreen&&P.SplashScreen.hide){
+    setTimeout(function(){try{P.SplashScreen.hide({fadeOutDuration:250})}catch(e){}},200);
+  }
+  if(P.App&&P.App.addListener){
+    P.App.addListener("backButton",function(){
+      var sp=document.getElementById("sp");
+      if(sp&&sp.style.display!=="none"&&!sp.getAttribute("data-x")){
+        if(typeof spx==="function")spx();
+        return;
+      }
+      if(typeof vw!=="undefined"&&vw!==1){
+        vw=1;
+        if(typeof render==="function")render();
+        return;
+      }
+      P.App.exitApp();
+    });
+  }
+})();
 </script></body></html>

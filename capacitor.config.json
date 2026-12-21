@@ -3,7 +3,21 @@
   "appName": "പുടവനാട് പഞ്ചാംഗം",
   "webDir": "www",
   "backgroundColor": "#3a0709",
+  "server": {
+    "androidScheme": "https"
+  },
   "android": {
-    "backgroundColor": "#3a0709"
+    "backgroundColor": "#3a0709",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#3a0709",
+      "showSpinner": false,
+      "androidSplashResourceName": "splash",
+      "androidScaleType": "CENTER_CROP"
+    }
   }
 }

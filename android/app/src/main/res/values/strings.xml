@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">പുടവനാട് പഞ്ചാംഗം</string>
+    <string name="title_activity_main">പുടവനാട് പഞ്ചാംഗം</string>
+    <string name="package_name">com.putavanad.panchangam</string>
+    <string name="custom_url_scheme">com.putavanad.panchangam</string>
+</resources>

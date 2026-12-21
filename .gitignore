@@ -1,0 +1,28 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Android build artifacts
+android/.gradle/
+android/build/
+android/app/build/
+android/captures/
+android/local.properties
+android/.idea/
+*.iml
+.gradle/
+build/
+
+# Signing keys & secrets (never commit keystores)
+*.keystore
+*.jks
+key.properties
+
+# Capacitor generated / temp
+.capacitor/
+*.apk
+*.aab
+
+# OS files
+.DS_Store
+Thumbs.db
