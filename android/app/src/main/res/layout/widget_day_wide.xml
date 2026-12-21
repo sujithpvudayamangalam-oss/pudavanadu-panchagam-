@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ww_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="12dp"
+    android:background="@drawable/widget_bg_clear">
+
+    <!-- Left column: Date card (Mathrubhumi/Manorama style) -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="0.92"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingEnd="10dp">
+
+        <TextView
+            android:id="@+id/ww_brand"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="പുടവനാട്"
+            android:textSize="9sp"
+            android:textStyle="bold"
+            android:textColor="#E6FFFFFF"
+            android:shadowColor="#99000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="3"
+            android:maxLines="1" />
+
+        <TextView
+            android:id="@+id/ww_day"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1"
+            android:textSize="38sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFFFF"
+            android:includeFontPadding="false"
+            android:shadowColor="#AA000000"
+            android:shadowDx="0"
+            android:shadowDy="1.5"
+            android:shadowRadius="4" />
+
+        <TextView
+            android:id="@+id/ww_weekday"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="തിങ്കൾ"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFD54F"
+            android:shadowColor="#99000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="3"
+            android:maxLines="1" />
+
+        <TextView
+            android:id="@+id/ww_month_year"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ജനുവരി 2027"
+            android:textSize="10sp"
+            android:textColor="#E6FFFFFF"
+            android:shadowColor="#99000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="3"
+            android:maxLines="1" />
+
+        <TextView
+            android:id="@+id/ww_mal_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="16 ധനു 1202"
+            android:textSize="9.5sp"
+            android:textStyle="bold"
+            android:textColor="#E6FFFFFF"
+            android:shadowColor="#99000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="3"
+            android:layout_marginTop="1dp"
+            android:maxLines="1" />
+    </LinearLayout>
+
+    <!-- Thin vertical divider -->
+    <LinearLayout
+        android:id="@+id/ww_divider"
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="6dp"
+        android:background="#44FFFFFF" />
+
+    <!-- Right column: Panchangam + Sun + Rahu/Gulikan + Events -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.88"
+        android:orientation="vertical"
+        android:paddingStart="12dp">
+
+        <TextView
+            android:id="@+id/ww_panchang"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="★ അശ്വതി · പ്രഥമ"
+            android:textSize="11.5sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFFFF"
+            android:shadowColor="#99000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="3"
+            android:maxLines="2"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/ww_saka"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ശകവർഷം: 11 പൗഷം 1948"
+            android:textSize="9.5sp"
+            android:textColor="#D9FFFFFF"
+            android:shadowColor="#99000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="3"
+            android:layout_marginTop="2dp"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/ww_sun"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="☀ 6:54 am   ☾ 6:11 pm"
+            android:textSize="9.5sp"
+            android:textColor="#E6FFFFFF"
+            android:shadowColor="#99000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="3"
+            android:layout_marginTop="2dp"
+            android:maxLines="1" />
+
+        <TextView
+            android:id="@+id/ww_rahu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ഗുളികൻ: 1.30–3 pm  രാഹു: 7.30–9 am"
+            android:textSize="9sp"
+            android:textColor="#CCFFFFFF"
+            android:shadowColor="#99000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="3"
+            android:layout_marginTop="1dp"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/ww_events"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFE082"
+            android:shadowColor="#AA000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="3"
+            android:layout_marginTop="4dp"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>
+
+</LinearLayout>

@@ -4,4 +4,10 @@
     <string name="title_activity_main">പുടവനാട് പഞ്ചാംഗം</string>
     <string name="package_name">com.putavanad.panchangam</string>
     <string name="custom_url_scheme">com.putavanad.panchangam</string>
+    <string name="widget_day_small_label">പുടവനാട് — ഇന്നത്തെ ദിവസം (Transparent)</string>
+    <string name="widget_day_small_desc">ഇന്നത്തെ തീയതി, മലയാളം തീയതി, നക്ഷത്രം, തിഥി (ട്രാൻസ്പരന്റ്)</string>
+    <string name="widget_day_wide_label">പുടവനാട് — ദിനപഞ്ചാംഗം (Transparent)</string>
+    <string name="widget_day_wide_desc">സൂര്യോദയം, രാഹു/ഗുളികൻ, ഇന്നത്തെ വിശേഷങ്ങൾ (ട്രാൻസ്പരന്റ്)</string>
+    <string name="widget_month_grid_label">പുടവനാട് — മാസ കലണ്ടർ (Transparent)</string>
+    <string name="widget_month_grid_desc">മുഴുവൻ മാസ കലണ്ടറും മലയാളം തീയതികളും (ട്രാൻസ്പരന്റ്)</string>
 </resources>

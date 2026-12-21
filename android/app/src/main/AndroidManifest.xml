@@ -34,6 +34,46 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
+        <!-- Transparent Home Screen Widgets (100% Offline) -->
+        <receiver
+            android:name=".DaySmallWidgetProvider"
+            android:label="@string/widget_day_small_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_day_small_info" />
+        </receiver>
+
+        <receiver
+            android:name=".DayWideWidgetProvider"
+            android:label="@string/widget_day_wide_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_day_wide_info" />
+        </receiver>
+
+        <receiver
+            android:name=".MonthGridWidgetProvider"
+            android:label="@string/widget_month_grid_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.putavanad.panchangam.WIDGET_PREV_MONTH" />
+                <action android:name="com.putavanad.panchangam.WIDGET_NEXT_MONTH" />
+                <action android:name="com.putavanad.panchangam.WIDGET_RESET_MONTH" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_month_grid_info" />
+        </receiver>
     </application>
 
     <!-- Package visibility for external dialer (tel:) and map links on Android 11+ -->

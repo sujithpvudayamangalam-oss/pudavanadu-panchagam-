@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ws_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="10dp"
+    android:background="@drawable/widget_bg_clear">
+
+    <TextView
+        android:id="@+id/ws_brand"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="പുടവനാട് പഞ്ചാംഗം"
+        android:textSize="9sp"
+        android:textStyle="bold"
+        android:textColor="#E6FFFFFF"
+        android:shadowColor="#99000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="3"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/ws_weekday"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="തിങ്കൾ"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFD54F"
+        android:shadowColor="#99000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="3"
+        android:layout_marginTop="2dp"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/ws_day"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="1"
+        android:textSize="40sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFFFF"
+        android:includeFontPadding="false"
+        android:shadowColor="#AA000000"
+        android:shadowDx="0"
+        android:shadowDy="1.5"
+        android:shadowRadius="4"
+        android:lineSpacingMultiplier="0.95" />
+
+    <TextView
+        android:id="@+id/ws_month_year"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ജനുവരി 2027"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFFFF"
+        android:shadowColor="#99000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="3"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/ws_mal_date"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ധനു 16 · 1202"
+        android:textSize="10sp"
+        android:textColor="#E6FFFFFF"
+        android:shadowColor="#99000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="3"
+        android:layout_marginTop="2dp"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/ws_panchang"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="അശ്വതി · പ്രഥമ"
+        android:textSize="9.5sp"
+        android:textColor="#D9FFFFFF"
+        android:shadowColor="#99000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="3"
+        android:gravity="center"
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:layout_marginTop="2dp" />
+
+</LinearLayout>
