@@ -6,7 +6,7 @@
     android:orientation="horizontal"
     android:gravity="center_vertical"
     android:padding="12dp"
-    android:background="@drawable/widget_bg_clear">
+    android:background="@drawable/widget_bg_dark25">
 
     <!-- Left column: Date card (Mathrubhumi/Manorama style) -->
     <LinearLayout

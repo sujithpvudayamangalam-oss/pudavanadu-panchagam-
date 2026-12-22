@@ -40,15 +40,15 @@ public class WidgetStyleHelper {
 
     public static WidgetStyleHelper fromPrefs(Context ctx) {
         SharedPreferences prefs = ctx.getSharedPreferences(PanchangamData.PREFS_NAME, Context.MODE_PRIVATE);
-        String bg = prefs.getString(PanchangamData.KEY_BG, "clear");
+        String bg = prefs.getString(PanchangamData.KEY_BG, "dark25");
         String tc = prefs.getString(PanchangamData.KEY_TC, "white");
         int res;
         switch (bg) {
-            case "dark25": res = R.drawable.widget_bg_dark25; break;
+            case "clear": res = R.drawable.widget_bg_clear; break;
             case "dark45": res = R.drawable.widget_bg_dark45; break;
             case "maroon35": res = R.drawable.widget_bg_maroon35; break;
             case "light30": res = R.drawable.widget_bg_light30; break;
-            default: res = R.drawable.widget_bg_clear; break;
+            default: res = R.drawable.widget_bg_dark25; break;
         }
         return new WidgetStyleHelper(res, "black".equals(tc));
     }

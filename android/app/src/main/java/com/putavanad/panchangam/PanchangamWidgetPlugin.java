@@ -30,7 +30,7 @@ public class PanchangamWidgetPlugin extends Plugin {
     public void setWidgetStyle(PluginCall call) {
         Context ctx = getContext();
         SharedPreferences.Editor ed = ctx.getSharedPreferences(PanchangamData.PREFS_NAME, Context.MODE_PRIVATE).edit();
-        if (call.hasOption("bg")) ed.putString(PanchangamData.KEY_BG, call.getString("bg", "clear"));
+        if (call.hasOption("bg")) ed.putString(PanchangamData.KEY_BG, call.getString("bg", "dark25"));
         if (call.hasOption("tc")) ed.putString(PanchangamData.KEY_TC, call.getString("tc", "white"));
         ed.apply();
         WidgetStyleHelper.refreshAllWidgets(ctx);
@@ -44,7 +44,7 @@ public class PanchangamWidgetPlugin extends Plugin {
         Context ctx = getContext();
         SharedPreferences prefs = ctx.getSharedPreferences(PanchangamData.PREFS_NAME, Context.MODE_PRIVATE);
         JSObject ret = new JSObject();
-        ret.put("bg", prefs.getString(PanchangamData.KEY_BG, "clear"));
+        ret.put("bg", prefs.getString(PanchangamData.KEY_BG, "dark25"));
         ret.put("tc", prefs.getString(PanchangamData.KEY_TC, "white"));
         call.resolve(ret);
     }
