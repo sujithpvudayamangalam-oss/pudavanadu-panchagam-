@@ -92,5 +92,9 @@
         </intent>
     </queries>
 
-    <!-- Offline-only app: no INTERNET permission requested. All calendar data and media are bundled inside the APK. -->
+    <!-- Live Weather tab (Open-Meteo HTTPS API) uses INTERNET and device location.
+         All calendar, panchangam, Puthari, Swaroopam, My Days, and widget features work 100% offline. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 </manifest>
