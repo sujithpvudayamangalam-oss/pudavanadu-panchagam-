@@ -1,7 +1,9 @@
 package com.putavanad.panchangam;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -47,5 +49,31 @@ public class PanchangamWidgetPlugin extends Plugin {
         ret.put("bg", prefs.getString(PanchangamData.KEY_BG, "dark25"));
         ret.put("tc", prefs.getString(PanchangamData.KEY_TC, "white"));
         call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void openUrl(PluginCall call) {
+        String raw = call.getString("url", "");
+        if (raw == null || raw.trim().isEmpty()) {
+            call.reject("Empty URL");
+            return;
+        }
+        try {
+            Uri uri = Uri.parse(raw.trim());
+            String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
+            if (!scheme.equals("https") && !scheme.equals("http") && !scheme.equals("tel") && !scheme.equals("mailto")) {
+                call.reject("Unsupported scheme");
+                return;
+            }
+            String action = scheme.equals("tel") ? Intent.ACTION_DIAL : Intent.ACTION_VIEW;
+            Intent intent = new Intent(action, uri);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(intent);
+            JSObject ret = new JSObject();
+            ret.put("ok", true);
+            call.resolve(ret);
+        } catch (Exception e) {
+            call.reject("Cannot open URL");
+        }
     }
 }
