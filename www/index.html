@@ -246,6 +246,36 @@ nav button span svg{display:block;margin:0 auto 2px;width:19px;height:19px}
 .ph-tile:last-child:nth-child(odd) small{margin-left:4px}
 .ph-ico.media{background:rgba(142,68,173,.15);color:#7b2cbf}
 :root[data-theme="dark"] .ph-ico.media{color:#d8a8ff}
+
+.ph-ico.blood{background:rgba(211,47,47,.16);color:#c62828}
+:root[data-theme="dark"] .ph-ico.blood{color:#ff7b7b}
+.ph-tile.bd{border-color:rgba(198,40,40,.45)}
+.bd-pin{border:1.5px solid #c62828;border-left:5px solid #c62828;border-radius:14px;padding:12px 13px;margin:8px 0 10px;background:linear-gradient(135deg,#fff3f3 0%,var(--card) 58%)}
+:root[data-theme="dark"] .bd-pin{border-color:#ff6a5e;border-left-color:#ff6a5e;background:linear-gradient(135deg,#311818 0%,var(--card) 62%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bd-pin{border-color:#ff6a5e;border-left-color:#ff6a5e;background:linear-gradient(135deg,#311818 0%,var(--card) 62%)}}
+.bd-pin h4{margin:0 0 8px;font-size:13.8px;font-weight:800;color:#c62828;display:flex;align-items:center;gap:6px}
+:root[data-theme="dark"] .bd-pin h4{color:#ff8a80}
+.bd-bank{padding:8px 0;border-top:1px dashed var(--line)}
+.bd-bank:first-of-type{border-top:0;padding-top:2px}
+.bd-bank b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:4px}
+.bd-bank .call{margin:0;padding:6px 12px;font-size:13px}
+.bd-reg-btn{width:100%;border:0;border-radius:12px;padding:10px 14px;font-size:13.8px;font-weight:800;background:linear-gradient(135deg,#b71c1c,#d9342b);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(183,28,28,.28);margin:4px 0 8px}
+.bd-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 0 8px}
+.bd-chips::-webkit-scrollbar{display:none}
+.bd-chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.bd-chips button.on{background:#c62828;color:#fff;border-color:#c62828;box-shadow:0 2px 6px rgba(198,40,40,.28)}
+.bd-sr{margin:4px 0 6px}
+.bd-sr input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:14.5px;background:var(--card);color:var(--ink)}
+.bd-card{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.bd-info{flex:1;min-width:0}
+.bd-info b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:2px}
+.bd-pl{font-size:12.5px;color:var(--muted);margin-bottom:7px}
+.bd-grp{flex:none;min-width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#c62828,#8e0000);color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 6px;box-shadow:0 2px 6px rgba(198,40,40,.28);letter-spacing:.3px}
+.bd-acts{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.bd-acts .call{margin:0;padding:6px 12px;font-size:13px}
+.bd-wa{display:inline-flex;align-items:center;gap:4px;background:#1e9e4a;color:#fff;text-decoration:none;border-radius:20px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.bd-smp{display:inline-block;font-size:10px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:5px;vertical-align:middle}
+
 .ph-card .mail{display:inline-block;background:#1e62ab;color:#fff;text-decoration:none;border-radius:20px;padding:5px 11px;font-size:12px;font-weight:600;word-break:break-all}
 :root[data-theme="dark"] .ph-card .mail{background:#2d7dd2}
 .ph-m-row{margin-top:6px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
@@ -697,17 +727,18 @@ var PH_ICO={
   gov:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5H3z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18M4 18h16"/></svg>',
   rail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14"/><circle cx="9" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="14" r="1" fill="currentColor" stroke="none"/><path d="M8 17l-2 4M16 17l2 4M7 20h10"/></svg>',
   media:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v16z"/><path d="M8 7h8M8 11h8M8 15h4"/><circle cx="15" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg>',
+  blood:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6C12 2.6 5.5 9.8 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 9.8 12 2.6 12 2.6z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>',
   other:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6.3 6.3l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>'
 };
 var PH_LBL={
   ml:{back:"← വിഭാഗങ്ങൾ",all:"എല്ലാം",local:"മുമ്പ് ഉള്ളവ",gov_h:"സർക്കാർ",pvt_h:"സ്വകാര്യം",nums:"നമ്പറുകൾ",em_t:"അടിയന്തര സഹായം (24×7)",em_s:"പോലീസ് • ഫയർ • ആംബുലൻസ്",copy:"പകർത്തുക",dial:"ഡയൽ",none:"ഒന്നും കണ്ടെത്തിയില്ല",
-      temple:"ക്ഷേത്രങ്ങൾ",emerg:"അടിയന്തര സഹായം",hosp:"ആശുപത്രികൾ",school:"സ്കൂളുകൾ",gov:"സർക്കാർ",rail:"റെയിൽവേ & മറ്റുള്ളവ",media:"പത്രം & ചാനൽ",m_pap:"പത്രങ്ങൾ",m_loc:"ലോക്കൽ",m_tv:"ചാനലുകൾ",m_cab:"കേബിൾ",m_nt:"കുറിപ്പ്: റിപ്പോർട്ടർമാരുടെ സ്ഥലംമാറ്റം അനുസരിച്ച് ചില മൊബൈൽ നമ്പറുകളിൽ മാറ്റങ്ങൾ വരാൻ സാധ്യതയുണ്ട്.",s_ksd:"കാസർഗോഡ്",s_udm:"ഉദുമ-ബേക്കൽ",s_per:"പെരിയ-പുല്ലൂർ",s_khd:"കാഞ്ഞങ്ങാട്",t_ksd:"കാസർഗോഡ്",t_knr:"കണ്ണൂർ",t_wk:"വയനാട് & കർണാടക"},
+      temple:"ക്ഷേത്രങ്ങൾ",emerg:"അടിയന്തര സഹായം",hosp:"ആശുപത്രികൾ",school:"സ്കൂളുകൾ",gov:"സർക്കാർ",rail:"റെയിൽവേ & മറ്റുള്ളവ",media:"പത്രം & ചാനൽ",m_pap:"പത്രങ്ങൾ",m_loc:"ലോക്കൽ",m_tv:"ചാനലുകൾ",m_cab:"കേബിൾ",m_nt:"കുറിപ്പ്: റിപ്പോർട്ടർമാരുടെ സ്ഥലംമാറ്റം അനുസരിച്ച് ചില മൊബൈൽ നമ്പറുകളിൽ മാറ്റങ്ങൾ വരാൻ സാധ്യതയുണ്ട്.",s_ksd:"കാസർഗോഡ്",s_udm:"ഉദുമ-ബേക്കൽ",s_per:"പെരിയ-പുല്ലൂർ",s_khd:"കാഞ്ഞങ്ങാട്",t_ksd:"കാസർഗോഡ്",t_knr:"കണ്ണൂർ",t_wk:"വയനാട് & കർണാടക",blood:"Blood Donors"},
   en:{back:"← Categories",all:"All",local:"Existing / Local",gov_h:"Government",pvt_h:"Private",nums:"numbers",em_t:"Emergency Help (24×7)",em_s:"Police • Fire • Ambulance",copy:"Copy",dial:"Dial",none:"No results found",
-      temple:"Temples",emerg:"Emergency",hosp:"Hospitals",school:"Schools",gov:"Government",rail:"Railway & Others",media:"News & Media",m_pap:"Newspapers",m_loc:"Local",m_tv:"TV Channels",m_cab:"Cable TV",m_nt:"Note: Some reporter mobile numbers may change due to transfers.",s_ksd:"Kasaragod",s_udm:"Uduma-Bekal",s_per:"Periya-Pullur",s_khd:"Kanhangad",t_ksd:"Kasaragod",t_knr:"Kannur",t_wk:"Wayanad & KA"},
+      temple:"Temples",emerg:"Emergency",hosp:"Hospitals",school:"Schools",gov:"Government",rail:"Railway & Others",media:"News & Media",m_pap:"Newspapers",m_loc:"Local",m_tv:"TV Channels",m_cab:"Cable TV",m_nt:"Note: Some reporter mobile numbers may change due to transfers.",s_ksd:"Kasaragod",s_udm:"Uduma-Bekal",s_per:"Periya-Pullur",s_khd:"Kanhangad",t_ksd:"Kasaragod",t_knr:"Kannur",t_wk:"Wayanad & KA",blood:"Blood Donors"},
   hi:{back:"← श्रेणियाँ",all:"सभी",local:"पहले से",gov_h:"सरकारी",pvt_h:"निजी",nums:"नंबर",em_t:"आपातकालीन सहायता (24×7)",em_s:"पुलिस • फायर • एम्बुलेंस",copy:"कॉपी",dial:"डायल",none:"कुछ नहीं मिला",
-      temple:"मंदिर",emerg:"आपातकालीन",hosp:"अस्पताल",school:"स्कूल",gov:"सरकारी",rail:"रेलवे व अन्य",media:"समाचार व मीडिया",m_pap:"अखबार",m_loc:"लोकल",m_tv:"टीवी चैनल",m_cab:"केबल",m_nt:"नोट: रिपोर्टरों के तबादले से कुछ मोबाइल नंबर बदल सकते हैं।",s_ksd:"कासरगोड",s_udm:"उडुमा-बेकल",s_per:"पेरिया-पुल्लूर",s_khd:"कांहंगाड",t_ksd:"कासरगोड",t_knr:"कन्नूर",t_wk:"वायनाड व कर्नाटक"},
+      temple:"मंदिर",emerg:"आपातकालीन",hosp:"अस्पताल",school:"स्कूल",gov:"सरकारी",rail:"रेलवे व अन्य",media:"समाचार व मीडिया",m_pap:"अखबार",m_loc:"लोकल",m_tv:"टीवी चैनल",m_cab:"केबल",m_nt:"नोट: रिपोर्टरों के तबादले से कुछ मोबाइल नंबर बदल सकते हैं।",s_ksd:"कासरगोड",s_udm:"उडुमा-बेकल",s_per:"पेरिया-पुल्लूर",s_khd:"कांहंगाड",t_ksd:"कासरगोड",t_knr:"कन्नूर",t_wk:"वायनाड व कर्नाटक",blood:"Blood Donors"},
   kn:{back:"← ವಿಭಾಗಗಳು",all:"ಎಲ್ಲಾ",local:"ಹಿಂದಿನವು",gov_h:"ಸರ್ಕಾರಿ",pvt_h:"ಖಾಸಗಿ",nums:"ಸಂಖ್ಯೆಗಳು",em_t:"ತುರ್ತು ಸಹಾಯ (24×7)",em_s:"ಪೊಲೀಸ್ • ಫೈರ್ • ಆಂಬ್ಯುಲೆನ್ಸ್",copy:"ಕಾಪಿ",dial:"ಡಯಲ್",none:"ಏನೂ ಸಿಗಲಿಲ್ಲ",
-      temple:"ದೇವಾಲಯಗಳು",emerg:"ತುರ್ತು ಸಹಾಯ",hosp:"ಆಸ್ಪತ್ರೆಗಳು",school:"ಶಾಲೆಗಳು",gov:"ಸರ್ಕಾರಿ",rail:"ರೈಲ್ವೆ ಮತ್ತು ಇತರ",media:"ಪತ್ರಿಕೆ & ಚಾನೆಲ್",m_pap:"ಪತ್ರಿಕೆಗಳು",m_loc:"ಸ್ಥಳೀಯ",m_tv:"ಟಿವಿ ಚಾನೆಲ್",m_cab:"ಕೇಬಲ್",m_nt:"ಸೂಚನೆ: ವರದಿಗಾರರ ವರ್ಗಾವಣೆಯಿಂದ ಕೆಲವು ಮೊಬೈಲ್ ಸಂಖ್ಯೆಗಳು ಬದಲಾಗಬಹುದು.",s_ksd:"ಕಾಸರಗೋಡು",s_udm:"ಉದುಮ-ಬೇಕಲ",s_per:"ಪೆರಿಯಾ-ಪುಲ್ಲೂರು",s_khd:"ಕಾಂಞಂಗಾಡ್",t_ksd:"ಕಾಸರಗೋಡು",t_knr:"ಕಣ್ಣೂರು",t_wk:"ವಯನಾಡ್ ಮತ್ತು ಕರ್ನಾಟಕ"}
+      temple:"ದೇವಾಲಯಗಳು",emerg:"ತುರ್ತು ಸಹಾಯ",hosp:"ಆಸ್ಪತ್ರೆಗಳು",school:"ಶಾಲೆಗಳು",gov:"ಸರ್ಕಾರಿ",rail:"ರೈಲ್ವೆ ಮತ್ತು ಇತರ",media:"ಪತ್ರಿಕೆ & ಚಾನೆಲ್",m_pap:"ಪತ್ರಿಕೆಗಳು",m_loc:"ಸ್ಥಳೀಯ",m_tv:"ಟಿವಿ ಚಾನೆಲ್",m_cab:"ಕೇಬಲ್",m_nt:"ಸೂಚನೆ: ವರದಿಗಾರರ ವರ್ಗಾವಣೆಯಿಂದ ಕೆಲವು ಮೊಬೈಲ್ ಸಂಖ್ಯೆಗಳು ಬದಲಾಗಬಹುದು.",s_ksd:"ಕಾಸರಗೋಡು",s_udm:"ಉದುಮ-ಬೇಕಲ",s_per:"ಪೆರಿಯಾ-ಪುಲ್ಲೂರು",s_khd:"ಕಾಂಞಂಗಾಡ್",t_ksd:"ಕಾಸರಗೋಡು",t_knr:"ಕಣ್ಣೂರು",t_wk:"ವಯನಾಡ್ ಮತ್ತು ಕರ್ನಾಟಕ",blood:"Blood Donors"}
 };
 function phT(k){var m=PH_LBL[LANG]||PH_LBL.ml;return m[k]||PH_LBL.ml[k]||k}
 function phSecKey(name){
@@ -730,6 +761,166 @@ function phCardHtml(e,gLbl){
     return'<span class="cn"><a class="call" href="tel:'+dn+'" target="_top" rel="noopener">📞 '+esc(n)+'</a><button class="cp" onclick="cpy(\''+dn+'\',this)">'+cp+'</button>'+(dn!==String(n).replace(/\D/g,"")?'<small>'+dl+': '+dn+'</small>':'')+'</span>';
   }).join("")+(em?'<div class="ph-m-row"><a class="mail" href="mailto:'+esc(em)+'" target="_top" rel="noopener">📧 '+esc(em)+'</a><button class="cp" onclick="cpy(\''+esc(em).replace(/'/g,"&#39;")+'\',this)">'+cp+'</button></div>':'')+'</div>';
 }
+
+// =========================================================================
+// BLOOD BANKS (Pinned Helpline Numbers)
+// =========================================================================
+var PINNED_BLOOD_BANKS=[
+  {name:"Govt. General Hospital Blood Bank, Kasaragod",phone:"04994225580",display:"04994-225580"},
+  {name:"District Hospital Blood Bank, Kanhangad",phone:"04672204333",display:"0467-2204333"},
+  {name:"Blood Donors Kerala (BDK) Helpline",phone:"09809358215",display:"098093-58215"}
+];
+
+// =========================================================================
+// SAMPLE BLOOD DONORS LIST — Replace these 5 placeholder entries with real
+// donor contacts whenever ready! Newly registered donors are saved locally
+// on the device under localStorage key "pp_blood_donors".
+// =========================================================================
+var BLOOD_DONORS_SEED=[
+  {id:"s1",name:"Arjun Nair",group:"O+",place:"Palakkunnu",phone:"9876543210",sample:true},
+  {id:"s2",name:"Fathima R.",group:"A+",place:"Udma",phone:"9876543211",sample:true},
+  {id:"s3",name:"Kiran Raj",group:"B+",place:"Kottikulam",phone:"9876543212",sample:true},
+  {id:"s4",name:"Shameer K.",group:"AB+",place:"Udma",phone:"9876543213",sample:true},
+  {id:"s5",name:"Meera Krishnan",group:"O-",place:"Palakkunnu",phone:"9876543214",sample:true}
+];
+
+var BD_GROUPS=["All","O+","O-","A+","A-","B+","B-","AB+","AB-"];
+var BD_F="All",BD_Q="",BD_REG_OPEN=false,BD_USER=[];
+var BD_PLACE_MAP={
+  udma:["ഉദുമ"],uduma:["ഉദുമ"],palakkunnu:["പാലക്കുന്ന്"],palakunnu:["പാലക്കുന്ന്"],
+  kottikulam:["കോട്ടിക്കുളം"],pallikkara:["പള്ളിക്കര"],bekal:["ബേക്കൽ"],
+  kasaragod:["കാസർഗോഡ്","കാസർകോട്"],kasargod:["കാസർഗോഡ്","കാസർകോട്"],
+  kanhangad:["കാഞ്ഞങ്ങാട്"]
+};
+function bdLoad(){
+  try{
+    var raw=localStorage.getItem("pp_blood_donors");
+    var a=raw?JSON.parse(raw):[];
+    BD_USER=Array.isArray(a)?a:[];
+  }catch(e){BD_USER=[]}
+}
+function bdSave(){try{localStorage.setItem("pp_blood_donors",JSON.stringify(BD_USER));return true}catch(e){return false}}
+bdLoad();
+function bdAll(){return BD_USER.concat(BLOOD_DONORS_SEED)}
+function bdCleanPhone(p){return String(p||"").replace(/\D/g,"")}
+function bdWaUrl(d){
+  var dig=bdCleanPhone(d.phone);
+  if(dig.length===10)dig="91"+dig;
+  else if(dig.length===11&&dig.charAt(0)==="0")dig="91"+dig.slice(1);
+  var msg="Hello "+d.name+", we urgently need "+d.group+" blood in "+d.place+". Found your contact in Pudavanadu Panchangam app.";
+  return"https://wa.me/"+dig+"?text="+encodeURIComponent(msg);
+}
+function bdMatchPlace(d,q){
+  if(!q)return true;
+  var ql=q.toLowerCase().trim();if(!ql)return true;
+  var hay=(String(d.name||"")+" "+String(d.place||"")+" "+String(d.group||"")+" "+bdCleanPhone(d.phone)).toLowerCase();
+  if(hay.indexOf(ql)>=0)return true;
+  var terms=[ql];
+  Object.keys(BD_PLACE_MAP).forEach(function(k){
+    if(k.indexOf(ql)>=0)terms=terms.concat(BD_PLACE_MAP[k]);
+    BD_PLACE_MAP[k].forEach(function(ml){if(ml.indexOf(ql)>=0)terms.push(k)});
+  });
+  for(var i=0;i<terms.length;i++)if(hay.indexOf(String(terms[i]).toLowerCase())>=0)return true;
+  return false;
+}
+function bdSetGrp(g){
+  BD_F=g;
+  document.querySelectorAll(".bd-chips button").forEach(function(b){b.className=(b.getAttribute("data-g")===g?"on":"")});
+  bdDrawDonors();
+}
+function bdTglReg(){BD_REG_OPEN=!BD_REG_OPEN;phl()}
+function bdRegister(){
+  var nm=($("bd_name")?$("bd_name").value:"").trim();
+  var gr=$("bd_group")?$("bd_group").value:"O+";
+  var pl=($("bd_place")?$("bd_place").value:"").trim();
+  var ph=($("bd_phone")?$("bd_phone").value:"").trim();
+  var msg=$("bd_reg_msg"),dig=bdCleanPhone(ph);
+  if(!nm||!pl||dig.length<10){
+    if(msg){msg.style.color="var(--red)";msg.textContent="Please enter Name, Place, and a valid 10-digit Phone Number."}
+    return;
+  }
+  BD_USER.unshift({id:"u_"+Date.now(),name:nm,group:gr,place:pl,phone:ph,sample:false});
+  bdSave();
+  BD_REG_OPEN=false;
+  BD_F="All";
+  BD_Q="";
+  phl();
+  var ok=$("bd_ok");
+  if(ok)ok.innerHTML='<div class="note" style="color:#2e9b4a;font-weight:700;text-align:left;padding:2px 2px 6px">✓ '+esc(nm)+' ('+esc(gr)+') added to Blood Donors list!</div>';
+}
+function bdDelUser(id,btn){
+  if(!btn.getAttribute("data-c")){btn.setAttribute("data-c","1");btn.textContent="Confirm?";return}
+  BD_USER=BD_USER.filter(function(x){return x.id!==id});
+  bdSave();phl();
+}
+function bdDrawDonors(){
+  var lst=$("bd_list"),cnt=$("bd_cnt");if(!lst)return;
+  var all=bdAll();
+  var filt=all.filter(function(d){
+    if(BD_F!=="All"&&d.group!==BD_F)return false;
+    return bdMatchPlace(d,BD_Q);
+  });
+  if(cnt)cnt.textContent=filt.length+" / "+all.length+" donors";
+  if(!filt.length){
+    lst.innerHTML='<div class="vb" style="text-align:center">No donors found for the selected blood group / area.</div>';
+    return;
+  }
+  var cp=phT("copy");
+  lst.innerHTML=filt.map(function(d){
+    var tel=dial(d.phone);
+    return'<div class="ph-card"><div class="bd-card"><div class="bd-info">'
+      +'<b>'+esc(d.name)+(d.sample?'<span class="bd-smp">Sample</span>':'')+'</b>'
+      +'<div class="bd-pl">📍 '+esc(d.place)+'</div>'
+      +'<div class="bd-acts">'
+      +'<a class="call" href="tel:'+tel+'" target="_top" rel="noopener">📞 Call</a>'
+      +'<a class="bd-wa" href="'+bdWaUrl(d)+'" target="_blank" rel="noopener">💬 WhatsApp</a>'
+      +'<button type="button" class="cp" style="margin-left:0" onclick="cpy(\''+tel+'\',this)">'+cp+'</button>'
+      +(!d.sample?'<button type="button" class="cp" style="margin-left:0;color:var(--red)" onclick="bdDelUser(\''+esc(d.id)+'\',this)">🗑</button>':'')
+      +'</div></div>'
+      +'<div class="bd-grp" aria-label="Blood Group '+esc(d.group)+'">'+esc(d.group)+'</div>'
+      +'</div></div>';
+  }).join("");
+}
+function bdRenderView(){
+  var all=bdAll(),cp=phT("copy");
+  var banksHtml='<div class="bd-pin"><h4>🩸 Pinned Blood Banks &amp; Helplines</h4>'
+    +PINNED_BLOOD_BANKS.map(function(b){
+      return'<div class="bd-bank"><b>'+esc(b.name)+'</b>'
+        +'<div class="bd-acts">'
+        +'<a class="call" href="tel:'+b.phone+'" target="_top" rel="noopener">📞 '+esc(b.display)+'</a>'
+        +'<button type="button" class="cp" style="margin-left:0" onclick="cpy(\''+b.phone+'\',this)">'+cp+'</button>'
+        +'</div></div>';
+    }).join("")+'</div>';
+  var regForm='';
+  if(BD_REG_OPEN){
+    var gOpts=BD_GROUPS.slice(1).map(function(g){return'<option value="'+g+'">'+g+'</option>'}).join("");
+    regForm='<div class="bx ed" style="margin:6px 0 10px"><h3>➕ Register as Blood Donor</h3>'
+      +'<label>Full Name</label><input id="bd_name" type="text" placeholder="e.g., Rahul Nair">'
+      +'<label>Blood Group</label><select id="bd_group">'+gOpts+'</select>'
+      +'<label>Place / Area</label><input id="bd_place" type="text" placeholder="Udma, Palakkunnu, Kottikulam, Pallikkara, Kasaragod">'
+      +'<label>Phone Number</label><input id="bd_phone" type="tel" inputmode="tel" placeholder="10-digit mobile number">'
+      +'<div class="mrow"><button type="button" class="call" onclick="bdRegister()">Save Donor</button><button type="button" class="cp" onclick="bdTglReg()">Cancel</button></div>'
+      +'<div id="bd_reg_msg" class="note" style="text-align:left;padding:0"></div>'
+      +'<div class="note" style="text-align:left;padding:6px 0 0">Saved locally on this phone only.</div></div>';
+  }
+  var chipHtml=BD_GROUPS.map(function(g){
+    var n=g==="All"?all.length:all.filter(function(d){return d.group===g}).length;
+    return'<button type="button" data-g="'+g+'" class="'+(BD_F===g?"on":"")+'" onclick="bdSetGrp(\''+g+'\')">'+g+(n?' ('+n+')':'')+'</button>';
+  }).join("");
+  var head='<div class="ph-head"><button type="button" class="ph-back" onclick="phOpen(\'\')">'+phT("back")+'</button><span class="ph-ico blood">'+PH_ICO.blood+'</span><div class="ph-head-t"><b>'+phT("blood")+'</b><small>'+(all.length+PINNED_BLOOD_BANKS.length)+' '+phT("nums")+'</small></div></div>';
+  $("pl").innerHTML=head
+    +banksHtml
+    +'<div id="bd_ok"></div>'
+    +'<button type="button" class="bd-reg-btn" onclick="bdTglReg()">'+(BD_REG_OPEN?'✕ Close Registration Form':'+ Register as Donor')+'</button>'
+    +regForm
+    +'<div class="bd-sr"><input id="bd_q" type="search" value="'+esc(BD_Q)+'" placeholder="Search by place (Udma, Palakkunnu, Kottikulam, Pallikkara, Kasaragod)"></div>'
+    +'<div class="bd-chips">'+chipHtml+'</div>'
+    +'<div id="bd_cnt" class="xs-meta"></div>'
+    +'<div id="bd_list"></div>'
+    +'<div class="note" style="padding:8px 2px 2px">Note: Entries marked <b>Sample</b> are placeholder numbers — replace them in <code>BLOOD_DONORS_SEED</code> or add real donors via <b>+ Register as Donor</b>.</div>';
+  var q=$("bd_q");if(q)q.oninput=function(){BD_Q=this.value;bdDrawDonors()};
+  bdDrawDonors();
+}
 function phl(){
   if(EDT){$("pl").innerHTML='<textarea id="pe" rows="22">'+esc(ph2t())+'</textarea><div class="note">ഓരോ വരിയും: പേര് | നമ്പർ1, നമ്പർ2 | ഇമെയിൽ (വേണമെങ്കിൽ). പുതിയ വിഭാഗം # ഇട്ട് തുടങ്ങുക.</div><button class="call" onclick="svp()">സേവ് ചെയ്യുക</button><div id="pm"></div>';return}
   var q=$("pq").value.trim(),ql=q.toLowerCase(),qd=q.replace(/\D/g,"");
@@ -747,6 +938,19 @@ function phl(){
         out+='<div class="ph-sec-h"><span>'+esc(g[0])+'</span></div>'+t;
       }
     });
+    var bdt="";
+    PINNED_BLOOD_BANKS.forEach(function(b){
+      if(b.name.toLowerCase().indexOf(ql)>=0||"blood bank".indexOf(ql)>=0||(qd&&b.phone.indexOf(qd)>=0)){
+        bdt+='<div class="ph-card"><b>'+esc(b.name)+'</b><span class="cn"><a class="call" href="tel:'+b.phone+'" target="_top" rel="noopener">📞 '+esc(b.display)+'</a></span></div>';
+      }
+    });
+    bdAll().forEach(function(d){
+      if(bdMatchPlace(d,q)||"blood donor".indexOf(ql)>=0){
+        var dt=dial(d.phone);
+        bdt+='<div class="ph-card"><div class="bd-card"><div class="bd-info"><b>'+esc(d.name)+'</b><div class="bd-pl">📍 '+esc(d.place)+'</div><div class="bd-acts"><a class="call" href="tel:'+dt+'" target="_top" rel="noopener">📞 Call</a><a class="bd-wa" href="'+bdWaUrl(d)+'" target="_blank" rel="noopener">💬 WhatsApp</a></div></div><div class="bd-grp">'+esc(d.group)+'</div></div></div>';
+      }
+    });
+    if(bdt)out+='<div class="ph-sec-h"><span>🩸 '+phT("blood")+'</span></div>'+bdt;
     $("pl").innerHTML=out||'<div class="vb">'+phT("none")+'</div>';
     return;
   }
@@ -758,14 +962,16 @@ function phl(){
     else{if(!buckets[k]){buckets[k]=[];extras.push(k)}buckets[k].push(g)}
   });
   var allKeys=order.concat(extras).filter(function(k){return buckets[k]&&buckets[k].length});
-  if(PH_SEC&&!buckets[PH_SEC])PH_SEC="";
+  if(PH_SEC&&PH_SEC!=="blood"&&!buckets[PH_SEC])PH_SEC="";
+  if(PH_SEC==="blood"){bdRenderView();return}
   if(!PH_SEC){
     var emBar='<div class="ph-em-bar"><div class="lbl">🚨 '+phT("em_t")+'<small>'+phT("em_s")+'</small></div><a href="tel:112" target="_top" rel="noopener">📞 112</a></div>';
+    var bdTile='<button type="button" class="ph-tile bd" onclick="phOpen(\'blood\')"><span class="ph-ico blood">'+PH_ICO.blood+'</span><b>'+phT("blood")+'</b><small>'+(bdAll().length+PINNED_BLOOD_BANKS.length)+' '+phT("nums")+'</small></button>';
     var tiles=allKeys.map(function(k){
       var cnt=0;buckets[k].forEach(function(g){cnt+=g[1].length});
       var isC=k.indexOf("c:")===0,ik=isC?"other":k,ttl=isC?k.slice(2):phT(k);
       return'<button type="button" class="ph-tile'+(k==="emerg"?" em":"")+'" onclick="phOpen(\''+esc(k).replace(/'/g,"&#39;")+'\')"><span class="ph-ico '+ik+'">'+(PH_ICO[ik]||PH_ICO.other)+'</span><b>'+esc(ttl)+'</b><small>'+cnt+' '+phT("nums")+'</small></button>';
-    }).join("");
+    }).join("")+bdTile;
     $("pl").innerHTML=emBar+'<div class="ph-grid">'+tiles+'</div>';
     return;
   }
