@@ -4,96 +4,179 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
-    android:padding="10dp"
-    android:background="@drawable/widget_bg_dark25">
+    android:background="@android:color/transparent"
+    android:padding="2dp">
 
-    <TextView
-        android:id="@+id/ws_brand"
-        android:layout_width="wrap_content"
+    <!-- Piece 1: Top translucent card with transparent gold calendar logo + month/year -->
+    <LinearLayout
+        android:id="@+id/ws_top_card"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="പുടവനാട് പഞ്ചാംഗം"
-        android:textSize="9sp"
-        android:textStyle="bold"
-        android:textColor="#E6FFFFFF"
-        android:shadowColor="#99000000"
-        android:shadowDx="0"
-        android:shadowDy="1"
-        android:shadowRadius="3"
-        android:maxLines="1" />
-
-    <TextView
-        android:id="@+id/ws_weekday"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="തിങ്കൾ"
-        android:textSize="11sp"
-        android:textStyle="bold"
-        android:textColor="#FFFFD54F"
-        android:shadowColor="#99000000"
-        android:shadowDx="0"
-        android:shadowDy="1"
-        android:shadowRadius="3"
-        android:layout_marginTop="2dp"
-        android:maxLines="1" />
-
-    <TextView
-        android:id="@+id/ws_day"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="1"
-        android:textSize="40sp"
-        android:textStyle="bold"
-        android:textColor="#FFFFFFFF"
-        android:includeFontPadding="false"
-        android:shadowColor="#AA000000"
-        android:shadowDx="0"
-        android:shadowDy="1.5"
-        android:shadowRadius="4"
-        android:lineSpacingMultiplier="0.95" />
-
-    <TextView
-        android:id="@+id/ws_month_year"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="ജനുവരി 2027"
-        android:textSize="11sp"
-        android:textStyle="bold"
-        android:textColor="#FFFFFFFF"
-        android:shadowColor="#99000000"
-        android:shadowDx="0"
-        android:shadowDy="1"
-        android:shadowRadius="3"
-        android:maxLines="1" />
-
-    <TextView
-        android:id="@+id/ws_mal_date"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="ധനു 16 · 1202"
-        android:textSize="10sp"
-        android:textColor="#E6FFFFFF"
-        android:shadowColor="#99000000"
-        android:shadowDx="0"
-        android:shadowDy="1"
-        android:shadowRadius="3"
-        android:layout_marginTop="2dp"
-        android:maxLines="1" />
-
-    <TextView
-        android:id="@+id/ws_panchang"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="അശ്വതി · പ്രഥമ"
-        android:textSize="9.5sp"
-        android:textColor="#D9FFFFFF"
-        android:shadowColor="#99000000"
-        android:shadowDx="0"
-        android:shadowDy="1"
-        android:shadowRadius="3"
+        android:orientation="vertical"
         android:gravity="center"
-        android:maxLines="2"
-        android:ellipsize="end"
-        android:layout_marginTop="2dp" />
+        android:paddingLeft="6dp"
+        android:paddingRight="6dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:background="@drawable/widget_bg_dark25">
+
+        <ImageView
+            android:id="@+id/ws_logo"
+            android:layout_width="56dp"
+            android:layout_height="28dp"
+            android:src="@drawable/widget_logo_gold"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/app_name" />
+
+        <TextView
+            android:id="@+id/ws_month_year"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ജനുവരി 2027"
+            android:textSize="9.5sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFFFF"
+            android:shadowColor="#99000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="2"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:layout_marginTop="1dp" />
+
+        <TextView
+            android:id="@+id/ws_mal_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1202 ധനു 16"
+            android:textSize="8sp"
+            android:textColor="#E6FFFFFF"
+            android:shadowColor="#99000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="2"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:layout_marginTop="1dp" />
+    </LinearLayout>
+
+    <!-- Piece 2: Middle dark-orange weekday ribbon -->
+    <LinearLayout
+        android:id="@+id/ws_mid_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_marginTop="4dp"
+        android:paddingLeft="6dp"
+        android:paddingRight="6dp"
+        android:paddingTop="3dp"
+        android:paddingBottom="3dp"
+        android:background="@drawable/widget_bg_orange_band">
+
+        <TextView
+            android:id="@+id/ws_weekday"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ചൊവ്വ"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFFFF"
+            android:shadowColor="#99000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="2"
+            android:includeFontPadding="false"
+            android:maxLines="1" />
+    </LinearLayout>
+
+    <!-- Piece 3: Bottom translucent card with huge bold date + Malayalam day corner + panchangam lines -->
+    <FrameLayout
+        android:id="@+id/ws_bot_card"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="4dp"
+        android:paddingLeft="8dp"
+        android:paddingRight="8dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="5dp"
+        android:background="@drawable/widget_bg_dark25">
+
+        <TextView
+            android:id="@+id/ws_mal_num"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:text="16"
+            android:textSize="10.5sp"
+            android:textStyle="bold"
+            android:textColor="#E6FFFFFF"
+            android:shadowColor="#99000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="2"
+            android:includeFontPadding="false"
+            android:maxLines="1" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/ws_day"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="22"
+                android:textSize="42sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFFFF"
+                android:includeFontPadding="false"
+                android:shadowColor="#AA000000"
+                android:shadowDx="0"
+                android:shadowDy="1.5"
+                android:shadowRadius="4"
+                android:lineSpacingMultiplier="0.92" />
+
+            <TextView
+                android:id="@+id/ws_panchang_nk"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="കാർത്തിക (9⅝)"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:textColor="#F0FFFFFF"
+                android:shadowColor="#99000000"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="2"
+                android:gravity="center"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:layout_marginTop="2dp" />
+
+            <TextView
+                android:id="@+id/ws_panchang_th"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ത്രയോദശി (18¾)"
+                android:textSize="8.8sp"
+                android:textColor="#D9FFFFFF"
+                android:shadowColor="#99000000"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="2"
+                android:gravity="center"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:layout_marginTop="1dp" />
+        </LinearLayout>
+    </FrameLayout>
 
 </LinearLayout>
