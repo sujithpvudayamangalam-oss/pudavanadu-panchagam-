@@ -2146,8 +2146,30 @@ function puBkImp(){if(!ADM)return;var o=$("pu_bm");try{var a=JSON.parse($("pu_bi
 
 function xs(k){return DATA.XS.filter(function(e){return(e.m-1)+"-"+e.d===k}).map(function(e){return e.n+(e.t?" — "+e.t:"")})}
 function xsObj(){var o={};DATA.XS.forEach(function(e){var k=(e.m-1)+"-"+e.d;o[k]=(o[k]?o[k]+", ":"")+e.n+(e.t?" — "+e.t:"")});return o}
-function xsForm(){var e=XSI>=0?DATA.XS[XSI]:{m:"",d:"",n:"",t:"",l:""},o="",i;for(i=1;i<=12;i++)o+='<option value="'+i+'"'+(+e.m===i?' selected':'')+'>'+MN[i-1]+'</option>';
-return'<div class="bx ed"><h3>'+(XSI>=0?'✎ വിശേഷം തിരുത്തുക':'➕ പുതിയ വിശേഷം ചേർക്കുക')+'</h3><label>മാസം</label><select id="xs_m"><option value="0">മാസം തിരഞ്ഞെടുക്കുക</option>'+o+'</select><label>തീയതി</label><input type="number" id="xs_d" min="1" max="31" value="'+(e.d||"")+'"><label>വിശേഷം / ക്ഷേത്രം / സ്ഥലം</label><textarea id="xs_n" rows="2" placeholder="ഉദാ: ... ക്ഷേത്രത്തിൽ കളിയാട്ടാരംഭം">'+esc(e.n)+'</textarea><label>കുറിപ്പ് (വേണമെങ്കിൽ: സമയം, ഫോൺ തുടങ്ങിയവ)</label><textarea id="xs_t" rows="2">'+esc(e.t)+'</textarea><label>📍 ലൊക്കേഷൻ (Google Maps ലിങ്ക്)</label><input type="text" id="xs_l" value="'+esc(e.l||"")+'"><div class="mrow"><button class="call" onclick="xsS()">സേവ് ചെയ്യുക</button><button class="cp" onclick="XSI=-1;XS_PANEL=\'\';xsl()">വേണ്ട</button></div><div id="xs_s"></div></div>'}
+function xsForm(){
+  var e=XSI>=0?DATA.XS[XSI]:{m:"",d:"",n:"",p:"",tp:"കളിയാട്ടം",t:"",l:""},o="",eo="",i;
+  var em0=0,ed0="";
+  if(e.edate&&e.sd&&e.edate!==e.sd){var _b=e.edate.split("-");em0=+_b[1]||0;ed0=+_b[2]||""}
+  else if(e.em){em0=+e.em||0;ed0=e.ed||""}
+  for(i=1;i<=12;i++){
+    o+='<option value="'+i+'"'+(+e.m===i?' selected':'')+'>'+MN[i-1]+'</option>';
+    eo+='<option value="'+i+'"'+(em0===i?' selected':'')+'>'+MN[i-1]+'</option>';
+  }
+  var tp0=e.tp||"കളിയാട്ടം";
+  var tpOpts=["കളിയാട്ടം","പെരുങ്കളിയാട്ടം","ഉത്സവം","മറ്റ്",""].map(function(x){
+    return'<option value="'+x+'"'+(tp0===x?' selected':'')+'>'+(x||"തരം ഇല്ല")+'</option>';
+  }).join("");
+  return'<div class="bx ed"><h3>'+(XSI>=0?'✎ വിശേഷം തിരുത്തുക':'➕ പുതിയ വിശേഷം / ഉത്സവം ചേർക്കുക')+'</h3>'
+    +'<div class="mrow" style="margin:0"><div style="flex:1;min-width:120px"><label>തുടങ്ങുന്ന മാസം</label><select id="xs_m"><option value="0">മാസം തിരഞ്ഞെടുക്കുക</option>'+o+'</select></div><div style="width:86px"><label>തീയതി</label><input type="number" id="xs_d" min="1" max="31" value="'+(e.d||"")+'"></div></div>'
+    +'<div class="mrow" style="margin:0"><div style="flex:1;min-width:120px"><label>അവസാന മാസം (വേണമെങ്കിൽ)</label><select id="xs_em"><option value="0">ഒരു ദിവസം മാത്രം</option>'+eo+'</select></div><div style="width:86px"><label>തീയതി</label><input type="number" id="xs_ed" min="1" max="31" value="'+ed0+'"></div></div>'
+    +'<label>ക്ഷേത്രം / വിശേഷം</label><textarea id="xs_n" rows="2" placeholder="ഉദാ: ... ക്ഷേത്രത്തിൽ കളിയാട്ടം">'+esc(e.n||"")+'</textarea>'
+    +'<label>സ്ഥലം</label><input type="text" id="xs_p" placeholder="ഉദാ: ബേക്കൽ, കാസർഗോഡ്" value="'+esc(e.p||"")+'">'
+    +'<label>തരം</label><select id="xs_tp">'+tpOpts+'</select>'
+    +'<label>അധിക കുറിപ്പ് (വേണമെങ്കിൽ: സമയം, ഫോൺ തുടങ്ങിയവ)</label><textarea id="xs_t" rows="2">'+esc(e.t||"")+'</textarea>'
+    +'<label>📍 ലൊക്കേഷൻ (Google Maps ലിങ്ക്)</label><input type="text" id="xs_l" value="'+esc(e.l||"")+'">'
+    +'<div class="mrow"><button type="button" class="call" onclick="xsS()">സേവ് ചെയ്യുക</button>'+(XSI>=0?'<button type="button" class="cp" style="color:var(--red)" onclick="xsD('+XSI+',this)">🗑 നീക്കുക</button>':'')+'<button type="button" class="cp" onclick="XSI=-1;XS_PANEL=\'\';xsl()">വേണ്ട</button></div>'
+    +'<div id="xs_s" style="color:var(--red);font-size:12.5px"></div></div>';
+}
 function xsImp(){return'<div class="bx ed"><h3>📄 ടെക്സ്റ്റ് ഫയലിൽ നിന്ന് ചേർക്കുക</h3><div class="note">കളിയാട്ട വാർത്തകളോ നോട്ടീസോ (.txt) ഫയൽ തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ WhatsApp-ൽ നിന്ന് കോപ്പി ചെയ്ത് ഇവിടെ ഒട്ടിക്കുക. ഓരോ വരിയിലും തീയതിയും സ്ഥലവും ഉണ്ടായാൽ മതി.</div><input type="file" id="xi_f" accept=".txt,text/plain" style="margin:6px 0"><textarea id="xi_t" rows="5" placeholder="ഉദാഹരണം: 22 ജനുവരി മുതൽ 27 വരെ - കരിപ്പോടി ക്ഷേത്രം പെരുങ്കളിയാട്ടം\n15 മകരം - ... തറവാട് കളിയാട്ടം"></textarea><label>തീയതിയിൽ മാസം ഇല്ലെങ്കിൽ ഏത് മാസം?</label><select id="xi_mo">'+mopts()+'</select><div class="mrow"><button class="call" onclick="xsRead()">വായിക്കുക</button></div><div id="xi_o"></div></div>'}
 var XS_Q="",XS_MF="all";
 var XS_MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -2243,16 +2265,21 @@ function xsl(){
     var n=DATA.XS.filter(function(e){return xsInChip(e,c[0])}).length;
     return'<button type="button" data-m="'+c[0]+'" class="'+(XS_MF===c[0]?'on':'')+'" onclick="xsSetMf(\''+c[0]+'\')">'+c[1]+' ('+n+')</button>';
   }).join("");
-  var addArea=ADM?'<details style="margin:6px 0 8px"'+(XSI>=0||XS_PANEL==='add'?' open':'')+'><summary style="font-size:13.5px;padding:8px 4px">➕ അഡ്മിൻ: പുതിയത് ചേർക്കുക / ടെക്സ്റ്റ് വായിക്കുക</summary>'+(XSI>=0||XS_PANEL==='add'?xsForm():'<div class="mrow" style="margin:6px 0"><button class="call" style="margin:0;font-size:13px" onclick="XSI=-1;XS_PANEL=\'add\';xsl()">➕ വിശേഷം ഒരെണ്ണം ചേർക്കുക</button></div>')+xsImp()+'</details>':'';
+  var lockBox='<div class="bx" style="text-align:center;margin:6px 0 10px"><div class="note" style="padding:2px 0 6px">🔒 ഇതര സ്വരൂപവിശേഷങ്ങൾ ചേർക്കാനും തിരുത്താനും ഒഴിവാക്കാനും അഡ്മിന് മാത്രം.</div><button type="button" class="call" style="margin:0 0 4px" onclick="admClick()">🔓 അഡ്മിൻ തുറക്കുക</button></div>';
+  var admBtns='<div class="mrow" style="margin:6px 0 8px">'
+    +'<button type="button" class="call" style="margin:0;font-size:13px" onclick="XSI=-1;XS_PANEL=(XS_PANEL===\'add\'?\'\':\'add\');xsl()">➕ വിശേഷം ചേർക്കുക</button>'
+    +'<button type="button" class="cp" style="padding:7px 12px;font-weight:700" onclick="XSI=-1;XS_PANEL=(XS_PANEL===\'imp\'?\'\':\'imp\');xsl()">📄 ടെക്സ്റ്റിൽ നിന്ന് ചേർക്കുക</button>'
+    +'</div>';
+  var addArea=ADM?(admBtns+(XSI>=0||XS_PANEL==='add'?xsForm():'')+(XS_PANEL==='imp'?xsImp():'')):lockBox;
   var bk=!ADM?'':'<details style="margin:10px 0 0"><summary style="font-size:13.5px">💾 ബാക്കപ്പ് / ഷെയർ ചെയ്യുക</summary><div class="bx ed"><textarea id="xs_b" rows="3" readonly>'+esc(JSON.stringify(DATA.XS))+'</textarea><div class="mrow"><button class="cp" onclick="cpy($(\'xs_b\').value,this)">പകർത്തുക</button></div><textarea id="xs_bi" rows="2" placeholder="പകർത്തിയ JSON ഇവിടെ ഒട്ടിച്ച് ഇറക്കുമതി ചെയ്യുക" style="margin-top:6px"></textarea><div class="mrow"><button class="cp" onclick="xsBkImp()">ഇറക്കുമതി ചെയ്യുക</button></div><div id="xs_bm"></div></div></details>';
   var disc='<div class="xs-disc">കുറിപ്പ്: മലയാളം കലണ്ടർ പ്രകാരമാണ് തീയതികൾ നിശ്ചയിക്കുന്നത് എന്നതിനാൽ 1-2 ദിവസത്തെ വ്യത്യാസം വരാൻ സാധ്യതയുണ്ട്. യാത്രയ്ക്ക് മുൻപ് അതത് ക്ഷേത്ര കമ്മിറ്റികളുമായി സ്ഥിരീകരിക്കുക.</div>';
   $("xs").innerHTML='<h3 class="r" style="margin:2px 0 4px">🏯 '+T("xs_h")+' ('+DATA.XS.length+')</h3>'
     +'<div class="note" style="text-align:left;padding:0 2px 4px">കണ്ണൂർ, കാസർഗോഡ്, സമീപ പ്രദേശങ്ങളിലെ 2027 തെയ്യം / കളിയാട്ട വിശേഷങ്ങൾ</div>'
     +'<div id="xs_msg"></div>'
+    +addArea
     +'<div class="xs-search"><input id="xs_q" type="search" value="'+esc(XS_Q)+'" placeholder="ക്ഷേത്രം അല്ലെങ്കിൽ സ്ഥലം തിരയുക (Malayalam / English)"></div>'
     +'<div class="xs-chips">'+chipHtml+'</div>'
     +'<div id="xs_cnt" class="xs-meta"></div>'
-    +addArea
     +'<div id="xs_list"></div>'
     +bk
     +disc;
@@ -2260,8 +2287,22 @@ function xsl(){
   xsDrawList();
 }
 function xsE(i){XSI=i;XS_PANEL='add';xsl();scrollTo(0,0)}
-function xsS(){if(!ADM)return;var m=+$("xs_m").value,d=+$("xs_d").value,n=$("xs_n").value.trim(),t=$("xs_t").value.trim(),o=$("xs_s");if(m<1||m>12||d<1||d>nd(m-1)||!n){o.textContent="മാസം, തീയതി, വിശേഷം / സ്ഥലം എന്നിവ ശരിയായി നൽകുക";return}
-var e={m:m,d:d,n:n,t:t,l:$("xs_l").value.trim()};if(XSI>=0)DATA.XS[XSI]=e;else DATA.XS.push(e);XSI=-1;XS_PANEL='';saveColl("pp_xs",DATA.XS);xsl();$("xs_msg").innerHTML='<div class="note" style="color:#2e9b4a;font-weight:700">✓ സേവ് ചെയ്തു</div>'}
+function xsS(){
+  if(!ADM)return;
+  var m=+$("xs_m").value,d=+$("xs_d").value,em=$("xs_em")?+$("xs_em").value:0,ed=$("xs_ed")?+$("xs_ed").value:0;
+  var n=$("xs_n").value.trim(),pl=$("xs_p")?$("xs_p").value.trim():"",tp=$("xs_tp")?$("xs_tp").value:"",t=$("xs_t").value.trim(),o=$("xs_s");
+  if(m<1||m>12||d<1||d>nd(m-1)||!n){o.textContent="മാസം, തീയതി, ക്ഷേത്രം / വിശേഷം എന്നിവ ശരിയായി നൽകുക";return}
+  var sd="2027-"+xsPad2(m)+"-"+xsPad2(d),edate=sd;
+  if(em>=1&&em<=12&&ed>=1&&ed<=nd(em-1)){
+    var cand="2027-"+xsPad2(em)+"-"+xsPad2(ed);
+    if(cand>=sd)edate=cand;
+  }
+  var noteTxt=t||(pl+(tp?" ("+tp+")":""));
+  var e={m:m,d:d,sd:sd,edate:edate,n:n,p:pl,tp:tp,t:noteTxt,l:$("xs_l").value.trim()};
+  if(XSI>=0)DATA.XS[XSI]=e;else DATA.XS.push(e);
+  XSI=-1;XS_PANEL='';saveColl("pp_xs",DATA.XS);xsl();
+  $("xs_msg").innerHTML='<div class="note" style="color:#2e9b4a;font-weight:700">✓ സേവ് ചെയ്തു</div>';
+}
 function xsD(i,b){if(!ADM)return;if(!b.getAttribute("data-c")){b.setAttribute("data-c","1");b.textContent="ഉറപ്പാണോ? വീണ്ടും അമർത്തുക";return}DATA.XS.splice(i,1);saveColl("pp_xs",DATA.XS);xsl();$("xs_msg").innerHTML='<div class="note" style="color:var(--muted)">🗑 നീക്കം ചെയ്തു</div>'}
 async function xsRead(){var o=$("xi_o"),t=$("xi_t").value.trim(),f=$("xi_f").files[0],mm=+$("xi_mo").value;
 if(f){try{t=(t?t+"\n":"")+await f.text()}catch(e){}}
@@ -2611,7 +2652,7 @@ function nzb(a){var r=function(t,z){var lt=LMAP("nk",t);if(lt===t)lt=thFmt(t);re
       var txt=escH(msg||"ഉദുമ • കാസർഗോഡ് • കാഞ്ഞങ്ങാട് ലൈവ് വാർത്തകൾ ലഭിക്കുന്നു...");
       var one='<span class="fn-set"><span class="fn-it" style="cursor:default">'+txt+'</span><span class="fn-sep"></span></span>';
       tr.innerHTML=one+one;
-      tr.style.animationDuration="34s";
+      tr.style.animationDuration="58s";
       return;
     }
     var chars=0;
@@ -2624,8 +2665,16 @@ function nzb(a){var r=function(t,z){var lt=LMAP("nk",t);if(lt===t)lt=thFmt(t);re
         +'</button><span class="fn-sep"></span>';
     }).join("");
     tr.innerHTML='<span class="fn-set">'+row+'</span><span class="fn-set" aria-hidden="true">'+row+'</span>';
-    var dur=Math.max(48,Math.min(180,Math.round(chars*0.145)));
+    var dur=Math.max(95,Math.round(chars*0.42));
     tr.style.animationDuration=dur+"s";
+    (window.requestAnimationFrame||function(f){setTimeout(f,50)})(function(){
+      var one=tr.firstElementChild;
+      var w=one?one.getBoundingClientRect().width:0;
+      if(w>100){
+        var calm=Math.max(55,Math.round(w/38));
+        tr.style.animationDuration=calm+"s";
+      }
+    });
     tr.querySelectorAll(".fn-it").forEach(function(b){
       b.onclick=function(){
         var idx=+b.getAttribute("data-i"),it=FN_ITEMS[idx];
