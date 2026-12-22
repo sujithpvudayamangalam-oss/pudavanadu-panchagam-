@@ -12,6 +12,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(PanchangamWidgetPlugin.class);
         registerPlugin(TrainWebViewPlugin.class);
         registerPlugin(BusWebViewPlugin.class);
+        registerPlugin(NewsPlugin.class);
         super.onCreate(savedInstanceState);
         if (getBridge() != null && getBridge().getWebView() != null) {
             WebView wv = getBridge().getWebView();
