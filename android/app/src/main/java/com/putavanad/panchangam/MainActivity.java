@@ -11,6 +11,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(PanchangamWidgetPlugin.class);
         registerPlugin(TrainWebViewPlugin.class);
+        registerPlugin(BusWebViewPlugin.class);
         super.onCreate(savedInstanceState);
         if (getBridge() != null && getBridge().getWebView() != null) {
             WebView wv = getBridge().getWebView();
@@ -24,7 +25,11 @@ public class MainActivity extends BridgeActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                if (TrainWebViewPlugin.handleBackPress()) {
+                if (TrainWebViewPlugin.handleBackPress() || BusWebViewPlugin.handleBackPress()) {
+                    return;
+                }
+                if (BusWebViewPlugin.isVisible() && getBridge() != null && getBridge().getWebView() != null) {
+                    getBridge().getWebView().evaluateJavascript("if(typeof nv==='function')nv(1);", null);
                     return;
                 }
                 setEnabled(false);
