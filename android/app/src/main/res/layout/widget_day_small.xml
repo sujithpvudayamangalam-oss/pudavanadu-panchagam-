@@ -111,7 +111,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="top|end"
             android:text="16"
-            android:textSize="10.5sp"
+            android:textSize="12.5sp"
             android:textStyle="bold"
             android:textColor="#E6FFFFFF"
             android:shadowColor="#99000000"
@@ -132,7 +132,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="22"
-                android:textSize="42sp"
+                android:textSize="52sp"
                 android:textStyle="bold"
                 android:textColor="#FFFFFFFF"
                 android:includeFontPadding="false"
@@ -140,7 +140,7 @@
                 android:shadowDx="0"
                 android:shadowDy="1.5"
                 android:shadowRadius="4"
-                android:lineSpacingMultiplier="0.92" />
+                android:lineSpacingMultiplier="0.88" />
 
             <TextView
                 android:id="@+id/ws_panchang_nk"
