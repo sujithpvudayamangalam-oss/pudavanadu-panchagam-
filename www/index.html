@@ -819,10 +819,12 @@ function phOpen(k){PH_SEC=k;PH_SUB="all";phl();try{window.scrollTo({top:0,behavi
 function phSubSet(s){PH_SUB=s;phl()}
 function phCardHtml(e,gLbl){
   var cp=phT("copy"),dl=phT("dial"),em=e[2]?String(e[2]).trim():"";
+  var firstPh=e[1]&&e[1].length?String(e[1][0]):"";
+  var editBtn='<button type="button" class="cp" style="margin-top:6px" data-name="'+esc(e[0])+'" data-ph="'+esc(firstPh)+'" data-pl="'+esc(gLbl||PH_SEC||"")+'" data-det="'+esc(em)+'" onclick="ppOpenEditPh(this)">✏️ തിരുത്തുക</button>';
   return'<div class="ph-card">'+(gLbl?'<div class="ph-sr-lbl">'+esc(gLbl)+'</div>':'')+'<b>'+esc(e[0])+'</b>'+e[1].map(function(n){
     var dn=dial(n);
     return'<span class="cn"><a class="call" href="tel:'+dn+'" target="_top" rel="noopener">📞 '+esc(n)+'</a><button class="cp" onclick="cpy(\''+dn+'\',this)">'+cp+'</button>'+(dn!==String(n).replace(/\D/g,"")?'<small>'+dl+': '+dn+'</small>':'')+'</span>';
-  }).join("")+(em?'<div class="ph-m-row"><a class="mail" href="mailto:'+esc(em)+'" target="_top" rel="noopener">📧 '+esc(em)+'</a><button class="cp" onclick="cpy(\''+esc(em).replace(/'/g,"&#39;")+'\',this)">'+cp+'</button></div>':'')+'</div>';
+  }).join("")+(em?'<div class="ph-m-row"><a class="mail" href="mailto:'+esc(em)+'" target="_top" rel="noopener">📧 '+esc(em)+'</a><button class="cp" onclick="cpy(\''+esc(em).replace(/'/g,"&#39;")+'\',this)">'+cp+'</button></div>':'')+'<div>'+editBtn+'</div></div>';
 }
 
 // =========================================================================
@@ -1035,12 +1037,13 @@ function phl(){
       var isC=k.indexOf("c:")===0,ik=isC?"other":k,ttl=isC?k.slice(2):phT(k);
       return'<button type="button" class="ph-tile'+(k==="emerg"?" em":"")+'" onclick="phOpen(\''+esc(k).replace(/'/g,"&#39;")+'\')"><span class="ph-ico '+ik+'">'+(PH_ICO[ik]||PH_ICO.other)+'</span><b>'+esc(ttl)+'</b><small>'+cnt+' '+phT("nums")+'</small></button>';
     }).join("")+bdTile;
-    $("pl").innerHTML=emBar+'<div class="ph-grid">'+tiles+'</div>';
+    var addPhBar='<div style="display:flex;justify-content:flex-end;margin:8px 0"><button type="button" class="sv-add-btn" onclick="ppOpenAddPhone(\'\')">+ നമ്പർ ചേർക്കുക</button></div>';
+    $("pl").innerHTML=emBar+addPhBar+'<div class="ph-grid">'+tiles+'</div>';
     return;
   }
   var gs=buckets[PH_SEC],isC=PH_SEC.indexOf("c:")===0,ik=isC?"other":PH_SEC,ttl=isC?PH_SEC.slice(2):phT(PH_SEC);
   var tot=0;gs.forEach(function(g){tot+=g[1].length});
-  var html='<div class="ph-head"><button type="button" class="ph-back" onclick="phOpen(\'\')">'+phT("back")+'</button><span class="ph-ico '+ik+'">'+(PH_ICO[ik]||PH_ICO.other)+'</span><div class="ph-head-t"><b>'+esc(ttl)+'</b><small>'+tot+' '+phT("nums")+'</small></div></div>';
+  var html='<div class="ph-head"><button type="button" class="ph-back" onclick="phOpen(\'\')">'+phT("back")+'</button><span class="ph-ico '+ik+'">'+(PH_ICO[ik]||PH_ICO.other)+'</span><div class="ph-head-t"><b>'+esc(ttl)+'</b><small>'+tot+' '+phT("nums")+'</small></div><button type="button" class="sv-add-btn" style="flex:none;font-size:11.5px;padding:6px 10px" onclick="ppOpenAddPhone(\''+esc(ttl).replace(/'/g,"&#39;")+'\')">+ നമ്പർ ചേർക്കുക</button></div>';
   if(PH_SEC==="temple"&&gs.length>1){
     html+='<div class="ph-chips">'
       +'<button type="button" class="'+(PH_SUB==="all"?"on":"")+'" onclick="phSubSet(\'all\')">'+phT("all")+'</button>'
@@ -1856,6 +1859,7 @@ function svCardHtml(item){
   var det=vbadge+(item.detail?('<div class="sv-det">'+esc(item.detail)+'</div>'):'');
   var smp=item.sample?'<span class="sv-smp">മാതൃക</span>':'';
   var del=!item.sample?'<button type="button" class="cp" style="color:var(--red)" onclick="svDelUser(\''+esc(item.id)+'\',this)">നീക്കം ചെയ്യുക</button>':'';
+  var editBtn='<button type="button" class="cp" data-id="'+esc(item.id||"")+'" data-cat="'+esc(item.cat||"")+'" data-name="'+esc(item.name||"")+'" data-ph="'+esc(item.phone||"")+'" data-pl="'+esc(item.place||"")+'" data-det="'+esc(item.detail||"")+'" onclick="ppOpenEditSv(this)">✏️ തിരുത്തുക</button>';
   return'<div class="sv-card">'
     +'<div class="sv-card-top"><b>'+esc(item.name)+'</b>'+smp+'</div>'
     +det
@@ -1864,6 +1868,7 @@ function svCardHtml(item){
     +'<a class="call" href="tel:'+tel+'" target="_top" rel="noopener">📞 വിളിക്കുക</a>'
     +'<a class="bd-wa" href="'+svWaUrl(item)+'" target="_blank" rel="noopener">💬 വാട്സ്ആപ്പ്</a>'
     +'<button type="button" class="cp" onclick="svCpy(\''+tel+'\',this)">പകർത്തുക</button>'
+    +editBtn
     +del
     +'</div></div>';
 }
@@ -1915,7 +1920,12 @@ function svSaveNew(){
   SV_CAT=cat;
   SV_LOC=plc;
   SV_Q="";
-  SV_MSG="✓ "+nm+" വിജയകരമായി ചേർത്തു!";
+  if(typeof ppPostToSheet==="function"&&!window.PP_OFFLINE){
+    ppPostToSheet({action:"Add",section:"സേവനങ്ങൾ",id:newObj.id,cat:cat,name:nm,phone:ph,place:plc,detail:det,ts:new Date().toISOString()});
+    SV_MSG="നിങ്ങളുടെ നിർദ്ദേശം അഡ്മിൻ പരിശോധനയ്ക്ക് അയച്ചിട്ടുണ്ട്, അപ്രൂവ് ചെയ്താലുടൻ ആപ്പിൽ അപ്‌ഡേറ്റ് ആകും";
+  }else{
+    SV_MSG="✓ "+nm+" വിജയകരമായി ചേർത്തു!"+(window.PP_OFFLINE?" (ഓഫ്‌ലൈൻ: ഡാറ്റ ഓൺ ആകുമ്പോൾ സമർപ്പിക്കുക)":"");
+  }
   svRender();
 }
 function svDrawBody(){
@@ -3427,12 +3437,200 @@ function netTgl(){
     netToast("📶 ഓൺലൈൻ മോഡ്: ഡാറ്റ പുതുക്കുന്നു...");
     try{if(typeof fnFetch==="function")fnFetch(true)}catch(e){}
     try{var mk=$("mkt");if(mk&&!mk.hidden&&typeof mktEnter==="function")mktEnter()}catch(e){}
+    try{if(typeof ppSyncFromSheet==="function")ppSyncFromSheet()}catch(e){}
   }
+}
+// =========================================================================
+// Google Sheet Web App Integration (സേവനങ്ങൾ & പ്രധാന നമ്പറുകൾ)
+// =========================================================================
+var PP_SHEET_URL="https://script.google.com/macros/s/AKfycbwAGBWPIiW1-bjEXlO6zm4hHfC04oSjQ8bZMLxkVzRrRXcpbj1QIOFspulZG_jko4dM/exec";
+var PP_SHEET_CACHE_KEY="pp_sheet_approved_v1";
+var PP_EDIT_CTX=null;
+function ppEnsureEditDlg(){
+  var d=$("pp_edit_dlg");
+  if(d)return d;
+  d=document.createElement("div");
+  d.id="pp_edit_dlg";
+  d.hidden=true;
+  d.style.cssText="position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px";
+  d.innerHTML='<div style="width:100%;max-width:340px;background:var(--card,#fff);color:var(--ink,#1a1a1a);border:1px solid var(--line,#ddd);border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)">'
+    +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">'
+    +'<b id="ppe_title" style="font-size:15px">✏️ തിരുത്തുക</b>'
+    +'<button type="button" onclick="ppCloseEditDlg()" style="border:0;background:transparent;font-size:18px;cursor:pointer;color:var(--muted,#666)">✕</button>'
+    +'</div>'
+    +'<div style="display:flex;flex-direction:column;gap:8px">'
+    +'<label style="font-size:12px;font-weight:700">പേര്<input id="ppe_name" type="text" style="width:100%;box-sizing:border-box;margin-top:3px;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#f9f9f9);color:var(--ink,#1a1a1a);font-size:13.5px"></label>'
+    +'<label style="font-size:12px;font-weight:700">ഫോൺ നമ്പർ<input id="ppe_phone" type="tel" style="width:100%;box-sizing:border-box;margin-top:3px;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#f9f9f9);color:var(--ink,#1a1a1a);font-size:13.5px"></label>'
+    +'<label style="font-size:12px;font-weight:700">സ്ഥലം / വിഭാഗം<input id="ppe_place" type="text" style="width:100%;box-sizing:border-box;margin-top:3px;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#f9f9f9);color:var(--ink,#1a1a1a);font-size:13.5px"></label>'
+    +'<label style="font-size:12px;font-weight:700">കൂടുതൽ വിവരം / ഇമെയിൽ (ഓപ്ഷണൽ)<input id="ppe_detail" type="text" style="width:100%;box-sizing:border-box;margin-top:3px;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#f9f9f9);color:var(--ink,#1a1a1a);font-size:13.5px"></label>'
+    +'<div id="ppe_msg" style="font-size:12px;min-height:16px;color:#b91c1c;line-height:1.4"></div>'
+    +'<div style="display:flex;gap:8px;margin-top:4px">'
+    +'<button type="button" onclick="ppCloseEditDlg()" style="flex:1;padding:9px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#f3f4f6);color:var(--ink,#1a1a1a);font-size:12.5px;font-weight:700;cursor:pointer">റദ്ദാക്കുക</button>'
+    +'<button type="button" id="ppe_sub" onclick="ppSubmitEditDlg()" style="flex:2;padding:9px;border:0;border-radius:10px;background:#7c1d24;color:#fff;font-size:12px;font-weight:700;cursor:pointer">അഡ്മിൻ അപ്രൂവലിനായി സമർപ്പിക്കുക</button>'
+    +'</div></div></div>';
+  d.addEventListener("click",function(ev){if(ev.target===d)ppCloseEditDlg()});
+  document.body.appendChild(d);
+  return d;
+}
+function ppCloseEditDlg(){
+  var d=$("pp_edit_dlg");
+  if(d)d.hidden=true;
+  PP_EDIT_CTX=null;
+}
+function ppOpenEditModal(ctx){
+  var d=ppEnsureEditDlg();
+  PP_EDIT_CTX=ctx;
+  $("ppe_title").textContent=ctx.action==="Edit"?"✏️ തിരുത്തുക ("+ctx.section+")":"+ നമ്പർ ചേർക്കുക ("+ctx.section+")";
+  $("ppe_name").value=ctx.name||"";
+  $("ppe_phone").value=ctx.phone||"";
+  $("ppe_place").value=ctx.place||"";
+  $("ppe_detail").value=ctx.detail||"";
+  $("ppe_msg").textContent="";
+  $("ppe_msg").style.color="#b91c1c";
+  $("ppe_sub").disabled=false;
+  d.hidden=false;
+}
+function ppOpenEditSv(btn){
+  ppOpenEditModal({
+    action:"Edit",section:"സേവനങ്ങൾ",
+    id:btn.getAttribute("data-id")||"",
+    cat:btn.getAttribute("data-cat")||"",
+    name:btn.getAttribute("data-name")||"",
+    phone:btn.getAttribute("data-ph")||"",
+    place:btn.getAttribute("data-pl")||"",
+    detail:btn.getAttribute("data-det")||""
+  });
+}
+function ppOpenEditPh(btn){
+  ppOpenEditModal({
+    action:"Edit",section:"പ്രധാന നമ്പറുകൾ",
+    id:"",
+    cat:btn.getAttribute("data-pl")||"",
+    name:btn.getAttribute("data-name")||"",
+    phone:btn.getAttribute("data-ph")||"",
+    place:btn.getAttribute("data-pl")||"",
+    detail:btn.getAttribute("data-det")||""
+  });
+}
+function ppOpenAddPhone(catName){
+  ppOpenEditModal({
+    action:"Add",section:"പ്രധാന നമ്പറുകൾ",
+    id:"",cat:catName||"",name:"",phone:"",place:catName||"",detail:""
+  });
+}
+function ppPostToSheet(payload,cb){
+  if(window.PP_OFFLINE){
+    if(cb)cb(false,"ഓഫ്‌ലൈൻ മോഡ് ഓൺ ആണ്. ഡാറ്റ ഓൺ ചെയ്ത ശേഷം സമർപ്പിക്കുക.");
+    return;
+  }
+  fetch(PP_SHEET_URL,{
+    method:"POST",
+    mode:"no-cors",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify(payload)
+  }).then(function(){
+    if(cb)cb(true,"നിങ്ങളുടെ നിർദ്ദേശം അഡ്മിൻ പരിശോധനയ്ക്ക് അയച്ചിട്ടുണ്ട്, അപ്രൂവ് ചെയ്താലുടൻ ആപ്പിൽ അപ്‌ഡേറ്റ് ആകും");
+  }).catch(function(){
+    if(cb)cb(false,"സമർപ്പിക്കാൻ കഴിഞ്ഞില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.");
+  });
+}
+function ppSubmitEditDlg(){
+  if(!PP_EDIT_CTX)return;
+  var nm=($("ppe_name").value||"").trim();
+  var ph=($("ppe_phone").value||"").trim();
+  var pl=($("ppe_place").value||"").trim();
+  var det=($("ppe_detail").value||"").trim();
+  var msg=$("ppe_msg");
+  if(!nm||ph.replace(/\D/g,"").length<5){
+    msg.style.color="#b91c1c";
+    msg.textContent="ദയവായി പേരും ശരിയായ ഫോൺ നമ്പറും നൽകുക.";
+    return;
+  }
+  var sub=$("ppe_sub");
+  sub.disabled=true;
+  msg.style.color="#555";
+  msg.textContent="സമർപ്പിക്കുന്നു...";
+  var payload={
+    action:PP_EDIT_CTX.action||"Edit",
+    section:PP_EDIT_CTX.section||"സേവനങ്ങൾ",
+    id:PP_EDIT_CTX.id||"",
+    cat:PP_EDIT_CTX.cat||"",
+    name:nm,
+    phone:ph,
+    place:pl,
+    detail:det,
+    origName:PP_EDIT_CTX.name||"",
+    origPhone:PP_EDIT_CTX.phone||"",
+    ts:new Date().toISOString()
+  };
+  ppPostToSheet(payload,function(ok,text){
+    msg.style.color=ok?"#15803d":"#b91c1c";
+    msg.textContent=text;
+    sub.disabled=false;
+    if(ok){
+      if(typeof netToast==="function")netToast("✓ അഡ്മിൻ അപ്രൂവലിനായി സമർപ്പിച്ചു");
+      setTimeout(ppCloseEditDlg,1800);
+    }
+  });
+}
+function ppApplyApproved(rows){
+  if(!Array.isArray(rows)||!rows.length)return;
+  var svChanged=false,phChanged=false;
+  rows.forEach(function(r){
+    if(!r)return;
+    var st=String(r.status||r.Status||"").toLowerCase();
+    if(st&&st!=="approved")return;
+    var sec=String(r.section||r.Section||"");
+    var nm=String(r.name||r.Name||"").trim();
+    var ph=String(r.phone||r.Phone||"").trim();
+    var pl=String(r.place||r.Place||"").trim();
+    var det=String(r.detail||r.Detail||"").trim();
+    if(!nm||!ph)return;
+    if(sec.indexOf("സേവന")>=0||sec.toLowerCase().indexOf("service")>=0){
+      if(typeof SV_USER!=="undefined"&&Array.isArray(SV_USER)){
+        var sid="pp_sh_"+String(r.id||nm+"_"+ph).replace(/\s+/g,"_");
+        if(!SV_USER.some(function(x){return x.id===sid||(x.name===nm&&x.phone===ph)})){
+          SV_USER.unshift({id:sid,cat:r.cat||"auto",name:nm,detail:det,place:pl||"ഉദുമ",phone:ph,sample:false});
+          svChanged=true;
+        }
+      }
+    }else if(typeof PH!=="undefined"&&Array.isArray(PH)){
+      var grpName=pl||"മറ്റുള്ളവ";
+      var gIdx=-1;
+      for(var i=0;i<PH.length;i++){if(PH[i][0]===grpName){gIdx=i;break}}
+      if(gIdx<0){PH.push([grpName,[]]);gIdx=PH.length-1}
+      var exists=PH[gIdx][1].some(function(e){return e[0]===nm&&e[1]&&e[1][0]===ph});
+      if(!exists){PH[gIdx][1].push([nm,[ph],det||""]);phChanged=true}
+    }
+  });
+  if(svChanged&&typeof svSave==="function"){svSave();try{if($("sv"))svRender()}catch(e){}}
+  if(phChanged){try{if($("pl"))phl()}catch(e){}}
+}
+function ppSyncFromSheet(){
+  try{
+    var cached=localStorage.getItem(PP_SHEET_CACHE_KEY);
+    if(cached){
+      var cData=JSON.parse(cached);
+      if(Array.isArray(cData))ppApplyApproved(cData);
+    }
+  }catch(e){}
+  if(window.PP_OFFLINE)return;
+  fetch(PP_SHEET_URL+"?action=getApproved&t="+Date.now())
+    .then(function(r){return r.json()})
+    .then(function(d){
+      var rows=Array.isArray(d)?d:(d&&Array.isArray(d.data)?d.data:(d&&Array.isArray(d.rows)?d.rows:[]));
+      if(rows.length){
+        try{localStorage.setItem(PP_SHEET_CACHE_KEY,JSON.stringify(rows))}catch(e){}
+        ppApplyApproved(rows);
+      }
+    })
+    .catch(function(){});
 }
 netSyncUI();
 render();
 widgetStyleUI();
 widgetSync();
+ppSyncFromSheet();
 
 function hol(m,d){var o=DATA.HO[m+"-"+d];return o!==undefined?o===1:hol0(m,d)}
 var PKC=null;
