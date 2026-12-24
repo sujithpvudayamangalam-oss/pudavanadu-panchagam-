@@ -2178,6 +2178,7 @@ function aboutHtml(c){
   var cl=em?'<button class="ab-mail" onclick="ctMail()">✉️ '+em+'</button>':'';
   if(wa)cl+=(cl?'<br>':'')+'<button class="ab-mail" onclick="ctWa()">💬 Whatsapp : '+wa+'</button>';
   return '<div class="ct-card ab-card">'
+    +'<p style="font-size:13.5px;line-height:1.65;margin:0 0 10px;padding:10px 12px;background:rgba(139,30,26,.05);border-left:3px solid var(--red);border-radius:8px">പരമ്പരാഗതമായി തിഥി, വാരം, നക്ഷത്രം, യോഗം, കരണം എന്നിവ ചേർന്നതാണ് പഞ്ചാംഗം. എന്നാൽ ആധുനിക കാലഘട്ടത്തിൽ \'പുടവനാട് പഞ്ചാംഗം\' എന്നത് കാലം, പാരമ്പര്യം, പ്രാദേശിക സേവനങ്ങൾ, യാത്ര-വാർത്തകൾ, വിപണി വിവരങ്ങൾ എന്നിങ്ങനെ ഒരു സാധാരണക്കാരന്റെ നിത്യജീവിതത്തിന് ആവശ്യമായ അഞ്ച് പ്രധാന ഘടകങ്ങളുടെ ഡിജിറ്റൽ സംഗമമാണ്.</p>'
     +'<p>'+x.p1+'</p>'
     +'<div class="ab-sec"><h5>'+x.fh+'</h5></div>'
     +'<div class="ab-sec"><h5>• '+x.h1+'</h5><p>'+x.p2+'</p></div>'
@@ -2188,7 +2189,7 @@ function aboutHtml(c){
     +'<div class="ab-sec"><h5>• '+x.h3+'</h5><p>'+x.p4+'</p></div>'
     +'<div class="ab-sec"><h5>• '+x.h4+'</h5><p>'+x.p5+'</p></div>'
     +'<div class="ab-sec"><h5>• '+x.h5+'</h5><p>'+x.p6+'</p></div>'
-    +'<div class="ab-sec" style="background:rgba(139,30,26,.06);border-left:3px solid var(--red);padding:8px 10px;border-radius:8px;margin-top:8px"><h5>⚠ നിരാകരണ കുറിപ്പ് (Disclaimer):</h5><p style="margin:3px 0 0;font-size:12.5px">ആപ്പിൽ നൽകിയിട്ടുള്ള വിപണി നിരക്കുകളും ബസ്/ട്രെയിൻ സമയക്രമങ്ങളും സേവന മാതൃകാ നമ്പറുകളും വിവരങ്ങൾക്കായി മാത്രമാണ്; ഇവ പ്രാദേശികമായി മാറ്റത്തിന് വിധേയമാണ്.</p></div>'
+    +'<div class="ab-sec" style="background:rgba(139,30,26,.06);border-left:3px solid var(--red);padding:8px 10px;border-radius:8px;margin-top:8px"><h5>⚠ നിരാകരണ കുറിപ്പ് (Disclaimer):</h5><p style="margin:3px 0 0;font-size:12.5px">ആപ്പിൽ നൽകിയിട്ടുള്ള വിപണി നിരക്കുകളും ബസ്/ട്രെയിൻ സമയക്രമങ്ങളും സേവന മാതൃകാ നമ്പറുകളും വിവരങ്ങൾക്കായി മാത്രമാണ്; ഇവ പ്രാദേശികമായി മാറ്റത്തിന് വിധേയമാണ്.</p><p style="margin:6px 0 0;font-size:12.5px"><b>വിവരങ്ങളുടെ സ്രോതസ്സുകൾ (Data Sources):</b> Open Exchange Rates API, Akashvani Public Stream, Community Directory.</p><p style="margin:6px 0 0;font-size:12.5px;font-weight:700">ഈ ആപ്പ് ഏതെങ്കിലും സർക്കാർ സ്ഥാപനത്തിന്റെ ഔദ്യോഗിക ആപ്പ് അല്ല (Not affiliated with any Government entity).</p></div>'
     +'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px">'
     +'<button type="button" class="cp" style="flex:1;min-width:150px;padding:10px 12px;font-weight:700" onclick="$(\'priv_dlg\').hidden=false">🔒 സ്വകാര്യതാ നയം (Privacy Policy)</button>'
     +'<button type="button" class="call" style="flex:1;min-width:180px;margin:0;padding:10px 12px;font-weight:700" onclick="ppShareApp()">📲 സുഹൃത്തുക്കൾക്ക് ആപ്പ് പങ്കുവെക്കുക (Share App)</button>'
@@ -2219,6 +2220,7 @@ function drawCt(){
   if(ADM){
     h+='<div class="note" style="text-align:left;padding:0 2px">'+T("ct_adm_nt")+'</div>';
   }
+  h+='<div class="ct-card" style="text-align:center;margin-top:8px"><div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px">പതിപ്പ്: v1.0 (2026)</div><p style="margin:0;font-size:12.5px;line-height:1.6;color:var(--muted)">ഈ ആപ്പിലേക്ക് പ്രാദേശിക വിവരങ്ങളും സേവന നമ്പറുകളും നൽകി സഹകരിക്കുന്ന പുടവനാട്ടിലെ എല്ലാ നല്ലവരായ നാട്ടുകാർക്കും ഹൃദയം നിറഞ്ഞ നന്ദി</p></div>';
   h+='</div>';
   box.innerHTML=h;
 }
