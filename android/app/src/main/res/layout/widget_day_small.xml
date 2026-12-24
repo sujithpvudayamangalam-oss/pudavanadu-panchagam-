@@ -92,13 +92,15 @@
             android:maxLines="1" />
     </LinearLayout>
 
-    <!-- Piece 3: Bottom translucent card with huge bold date + Malayalam day corner + panchangam lines -->
-    <FrameLayout
+    <!-- Piece 3: Bottom translucent card with huge bold date + panchangam lines + Malayalam month/date bar -->
+    <LinearLayout
         android:id="@+id/ws_bot_card"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:layout_marginTop="4dp"
+        android:orientation="vertical"
+        android:gravity="center"
         android:paddingLeft="8dp"
         android:paddingRight="8dp"
         android:paddingTop="4dp"
@@ -106,77 +108,76 @@
         android:background="@drawable/widget_bg_dark25">
 
         <TextView
+            android:id="@+id/ws_day"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="22"
+            android:textSize="48sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFFFF"
+            android:includeFontPadding="false"
+            android:shadowColor="#AA000000"
+            android:shadowDx="0"
+            android:shadowDy="1.5"
+            android:shadowRadius="4"
+            android:lineSpacingMultiplier="0.88" />
+
+        <TextView
+            android:id="@+id/ws_panchang_nk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="കാർത്തിക (9⅝)"
+            android:textSize="9sp"
+            android:textStyle="bold"
+            android:textColor="#F0FFFFFF"
+            android:shadowColor="#99000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="2"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:layout_marginTop="2dp" />
+
+        <TextView
+            android:id="@+id/ws_panchang_th"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ത്രയോദശി (18¾)"
+            android:textSize="8.8sp"
+            android:textColor="#D9FFFFFF"
+            android:shadowColor="#99000000"
+            android:shadowDx="0"
+            android:shadowDy="1"
+            android:shadowRadius="2"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:layout_marginTop="1dp" />
+
+        <TextView
             android:id="@+id/ws_mal_num"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="top|end"
-            android:text="16"
-            android:textSize="12.5sp"
+            android:layout_marginTop="4dp"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:background="@drawable/widget_bg_mal_bar"
+            android:text="ധനു 9"
+            android:textSize="10.5sp"
             android:textStyle="bold"
-            android:textColor="#E6FFFFFF"
+            android:textColor="#FFFFE082"
             android:shadowColor="#99000000"
             android:shadowDx="0"
             android:shadowDy="1"
             android:shadowRadius="2"
             android:includeFontPadding="false"
+            android:gravity="center"
             android:maxLines="1" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:gravity="center">
-
-            <TextView
-                android:id="@+id/ws_day"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="22"
-                android:textSize="52sp"
-                android:textStyle="bold"
-                android:textColor="#FFFFFFFF"
-                android:includeFontPadding="false"
-                android:shadowColor="#AA000000"
-                android:shadowDx="0"
-                android:shadowDy="1.5"
-                android:shadowRadius="4"
-                android:lineSpacingMultiplier="0.88" />
-
-            <TextView
-                android:id="@+id/ws_panchang_nk"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="കാർത്തിക (9⅝)"
-                android:textSize="9sp"
-                android:textStyle="bold"
-                android:textColor="#F0FFFFFF"
-                android:shadowColor="#99000000"
-                android:shadowDx="0"
-                android:shadowDy="1"
-                android:shadowRadius="2"
-                android:gravity="center"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:includeFontPadding="false"
-                android:layout_marginTop="2dp" />
-
-            <TextView
-                android:id="@+id/ws_panchang_th"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="ത്രയോദശി (18¾)"
-                android:textSize="8.8sp"
-                android:textColor="#D9FFFFFF"
-                android:shadowColor="#99000000"
-                android:shadowDx="0"
-                android:shadowDy="1"
-                android:shadowRadius="2"
-                android:gravity="center"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:includeFontPadding="false"
-                android:layout_marginTop="1dp" />
-        </LinearLayout>
-    </FrameLayout>
+    </LinearLayout>
 
 </LinearLayout>

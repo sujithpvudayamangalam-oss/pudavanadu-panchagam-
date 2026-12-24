@@ -40,7 +40,7 @@ public class DaySmallWidgetProvider extends AppWidgetProvider {
             rv.setTextColor(R.id.ws_month_year, style.textPrimary);
             rv.setTextColor(R.id.ws_mal_date, style.textSecondary);
             rv.setTextColor(R.id.ws_weekday, Color.WHITE);
-            rv.setTextColor(R.id.ws_mal_num, style.textSecondary);
+            rv.setTextColor(R.id.ws_mal_num, Color.parseColor("#FFFFE082"));
             rv.setTextColor(R.id.ws_day, isHol ? style.textHoliday : style.textPrimary);
             rv.setTextColor(R.id.ws_panchang_nk, style.textPrimary);
             rv.setTextColor(R.id.ws_panchang_th, style.textSecondary);
@@ -48,7 +48,7 @@ public class DaySmallWidgetProvider extends AppWidgetProvider {
             rv.setTextViewText(R.id.ws_month_year, PanchangamData.MN[m0] + " " + y);
             rv.setTextViewText(R.id.ws_mal_date, mal[2] + " " + mal[0]);
             rv.setTextViewText(R.id.ws_weekday, PanchangamData.WD[wd]);
-            rv.setTextViewText(R.id.ws_mal_num, mal[1]);
+            rv.setTextViewText(R.id.ws_mal_num, mal[0] + " " + mal[1]);
             rv.setTextViewText(R.id.ws_day, String.valueOf(d));
             rv.setTextViewText(R.id.ws_panchang_nk, nkLine);
             rv.setTextViewText(R.id.ws_panchang_th, thLine);
