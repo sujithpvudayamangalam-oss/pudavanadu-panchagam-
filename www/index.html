@@ -3386,6 +3386,50 @@ function mktEnter(){
       mktRender(base,"ഓഫ്‌ലൈൻ (സേവ് ചെയ്തത്)");
     });
 }
+window.PP_OFFLINE=false;
+(function(){
+  if(typeof window.fetch==="function"&&!window.__ppOrigFetch){
+    window.__ppOrigFetch=window.fetch.bind(window);
+    window.fetch=function(){
+      if(window.PP_OFFLINE)return Promise.reject(new Error("PP_OFFLINE"));
+      return window.__ppOrigFetch.apply(window,arguments);
+    };
+  }
+})();
+function netToast(msg){
+  var t=$("pp_net_toast");
+  if(!t){
+    t=document.createElement("div");
+    t.id="pp_net_toast";
+    t.style.cssText="position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:999;background:rgba(20,20,20,.92);color:#fff;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.35);pointer-events:none;transition:opacity .25s;white-space:nowrap";
+    document.body.appendChild(t);
+  }
+  t.textContent=msg;
+  t.style.opacity="1";
+  clearTimeout(window.__ppNetTimer);
+  window.__ppNetTimer=setTimeout(function(){t.style.opacity="0"},2200);
+}
+function netSyncUI(){
+  var b=$("net_tgl");if(!b)return;
+  var off=!!window.PP_OFFLINE;
+  b.textContent=off?"📵":"📶";
+  b.setAttribute("aria-pressed",off?"true":"false");
+  b.title=off?"ഓഫ്‌ലൈൻ മോഡ് (ക്ലിക്ക് ചെയ്ത് ഓൺലൈൻ ആക്കുക)":"ഓൺലൈൻ മോഡ് (ക്ലിക്ക് ചെയ്ത് ഓഫ്‌ലൈൻ ആക്കുക)";
+  b.style.borderColor=off?"rgba(231,76,60,.85)":"rgba(46,204,113,.75)";
+  b.style.opacity=off?"0.85":"1";
+}
+function netTgl(){
+  window.PP_OFFLINE=!window.PP_OFFLINE;
+  netSyncUI();
+  if(window.PP_OFFLINE){
+    netToast("📵 ഓഫ്‌ലൈൻ മോഡ്: ഇന്റർനെറ്റ് കോളുകൾ നിർത്തി");
+  }else{
+    netToast("📶 ഓൺലൈൻ മോഡ്: ഡാറ്റ പുതുക്കുന്നു...");
+    try{if(typeof fnFetch==="function")fnFetch(true)}catch(e){}
+    try{var mk=$("mkt");if(mk&&!mk.hidden&&typeof mktEnter==="function")mktEnter()}catch(e){}
+  }
+}
+netSyncUI();
 render();
 widgetStyleUI();
 widgetSync();
