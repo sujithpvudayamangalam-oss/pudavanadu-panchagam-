@@ -1649,7 +1649,7 @@ function busDraw(){
 // =========================================================================
 // പ്രാദേശിക സേവനങ്ങൾ (Local Services Directory — strictly Malayalam UI)
 // =========================================================================
-var SV_LOCATIONS=["എല്ലാം","ഉദുമ","പാലക്കുന്ന്","പള്ളിക്കര","കോട്ടിക്കുളം","കാസർഗോഡ്"];
+var SV_LOCATIONS=["ഉദുമ","പാലക്കുന്ന്","മുതിയക്കാൽ","ഭട്ടത്തൂർ","പനയാൽ","മേൽപ്പറമ്പ്","കളനാട്","മാങ്ങാട്","പെരിയാട്ടടുക്കം","പള്ളിക്കര","ബേക്കൽ","തച്ചങ്ങാട്","അമ്പങ്ങാട്","കോട്ടിക്കുളം","പൂച്ചക്കാട്","മവ്വൽ","മൈലാട്ടി","പാക്കം","കരിച്ചേരി","പെരിയ","പൊയിനാച്ചി","ചട്ടഞ്ചാൽ","ചെമ്മനാട്","പരവനടുക്കം"];
 
 var SV_CATEGORIES=[
   {id:"auto",col:"c2",name:"ഓട്ടോറിക്ഷ",ico:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-4l3-5h7l3 5v4"/><rect x="3" y="13" width="18" height="4" rx="2"/><circle cx="7" cy="18.5" r="1.5"/><circle cx="17" cy="18.5" r="1.5"/></svg>'},
@@ -1805,7 +1805,7 @@ var SERVICES_SEED=[
   {id:"sv_s58",cat:"pooja",name:"ഉദുമ ദേവി പൂജാ മാർട്ട്",detail:"ക്ഷേത്ര പൂജാ സാധനങ്ങൾ, കിറ്റ് & ഹോമ ദ്രവ്യങ്ങൾ",place:"ഉദുമ",phone:"9800002902",sample:true}
 ];
 
-var SV_LOC="എല്ലാം",SV_CAT="",SV_VTYPE="all",SV_Q="",SV_USER=[],SV_MSG="";
+var SV_LOC="",SV_CAT="",SV_VTYPE="all",SV_Q="",SV_USER=[],SV_MSG="";
 var SV_VTYPES=[{id:"all",label:"എല്ലാം"},{id:"sedan4",label:"ചെറിയ കാർ / സെഡാൻ (4 സീറ്റർ)"},{id:"suv7",label:"7 സീറ്റർ (Innova / Ertiga)"},{id:"van12",label:"ട്രാവലർ / ഫോഴ്സ് വാൻ (12-17+ സീറ്റർ)"},{id:"goods",label:"ഗുഡ്സ് വാഹനങ്ങൾ"}];
 function svVtypeLabel(id){for(var i=0;i<SV_VTYPES.length;i++)if(SV_VTYPES[i].id===id)return SV_VTYPES[i].label;return""}
 function svSetVtype(v){SV_VTYPE=v;svRender()}
@@ -1836,9 +1836,9 @@ function svCpy(num,btn){
   btn.textContent="പകർത്തി ✓";
   setTimeout(function(){btn.textContent=old},1400);
 }
-function svSetLoc(loc){SV_LOC=loc;svRender()}
+function svSetLoc(loc){SV_LOC=(SV_LOC===loc?"":loc);svRender()}
 function svOpenCat(id){SV_CAT=id;SV_VTYPE="all";SV_MSG="";svRender();try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){window.scrollTo(0,0)}}
-function svMatchLoc(item){return SV_LOC==="എല്ലാം"||item.place===SV_LOC}
+function svMatchLoc(item){return !SV_LOC||item.place===SV_LOC}
 function svMatchQ(item,q){
   if(!q)return true;
   var ql=q.toLowerCase().trim();if(!ql)return true;
@@ -1880,8 +1880,8 @@ function svOpenDlg(){
     cSel.value=SV_CAT||SV_CATEGORIES[0].id;
   }
   if(lSel){
-    lSel.innerHTML=SV_LOCATIONS.slice(1).map(function(l){return'<option value="'+esc(l)+'">'+esc(l)+'</option>'}).join("");
-    if(SV_LOC!=="എല്ലാം")lSel.value=SV_LOC;
+    lSel.innerHTML=SV_LOCATIONS.map(function(l){return'<option value="'+esc(l)+'">'+esc(l)+'</option>'}).join("");
+    lSel.value=SV_LOC||SV_LOCATIONS[0];
   }
   if($("sv_f_name"))$("sv_f_name").value="";
   if($("sv_f_vtype"))$("sv_f_vtype").value=(SV_VTYPE&&SV_VTYPE!=="all")?SV_VTYPE:"sedan4";
@@ -1913,7 +1913,7 @@ function svSaveNew(){
   svSave();
   svCloseDlg();
   SV_CAT=cat;
-  SV_LOC="എല്ലാം";
+  SV_LOC=plc;
   SV_Q="";
   SV_MSG="✓ "+nm+" വിജയകരമായി ചേർത്തു!";
   svRender();
