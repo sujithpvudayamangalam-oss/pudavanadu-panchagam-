@@ -72,6 +72,26 @@ jobs:
               bg = bg.replace(/#[0-9a-fA-F]{6}/g, "#14532D");
               fs.writeFileSync(bgPath, bg);
             }
+            const mPath = "android/app/src/main/AndroidManifest.xml";
+            let m = fs.readFileSync(mPath, "utf8");
+            m = m.replace(/<receiver[\s\S]*?<\/receiver>\s*/g, "");
+            fs.writeFileSync(mPath, m);
+          '
+          python3 -m pip install --quiet pillow || true
+          python3 -c '
+          import glob, os
+          from PIL import Image
+          src = Image.open("assets/admin-icon.png").convert("RGBA")
+          for pattern in [
+            "android/app/src/main/res/mipmap-*/ic_launcher.png",
+            "android/app/src/main/res/mipmap-*/ic_launcher_round.png",
+            "android/app/src/main/res/mipmap-*/ic_launcher_foreground.png",
+          ]:
+            for path in glob.glob(pattern):
+              cur = Image.open(path)
+              w, h = cur.size
+              src.resize((w, h), Image.LANCZOS).save(path, "PNG")
+              print("Replaced icon:", path, (w, h))
           '
 
       - name: Sync Capacitor web assets to Android
