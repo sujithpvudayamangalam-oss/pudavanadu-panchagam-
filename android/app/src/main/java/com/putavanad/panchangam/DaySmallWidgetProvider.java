@@ -3,14 +3,45 @@ package com.putavanad.panchangam;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.view.View;
 import android.widget.RemoteViews;
+import org.json.JSONObject;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.Calendar;
 
 public class DaySmallWidgetProvider extends AppWidgetProvider {
 
+    private static final String PREFS = "pp_widget_msg_prefs";
+    private static final String KEY_MSG = "widget_msg";
+    private static final String SHEET_URL =
+        "https://script.google.com/macros/s/AKfycbwAGBWPIiW1-bjEXlO6zm4hHfC04oSjQ8bZMLxkVzRrRXcpbj1QIOFspulZG_jko4dM/exec";
+
     @Override
-    public void onUpdate(Context ctx, AppWidgetManager mgr, int[] appWidgetIds) {
+    public void onUpdate(final Context ctx, final AppWidgetManager mgr, final int[] appWidgetIds) {
+        SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        String cachedMsg = sp.getString(KEY_MSG, "");
+        renderWidgets(ctx, mgr, appWidgetIds, cachedMsg);
+
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                String fetched = fetchWidgetMessage();
+                if (fetched != null) {
+                    String clean = fetched.trim();
+                    ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                        .edit().putString(KEY_MSG, clean).apply();
+                    renderWidgets(ctx, mgr, appWidgetIds, clean);
+                }
+            }
+        }).start();
+    }
+
+    private static void renderWidgets(Context ctx, AppWidgetManager mgr, int[] appWidgetIds, String msg) {
         PanchangamData data = PanchangamData.load(ctx);
         WidgetStyleHelper style = WidgetStyleHelper.fromPrefs(ctx);
         Calendar cal = PanchangamData.todayIst();
@@ -28,6 +59,7 @@ public class DaySmallWidgetProvider extends AppWidgetProvider {
             nkLine = pt.substring(0, sep).trim();
             thLine = pt.substring(sep + 3).trim();
         }
+        String cleanMsg = msg == null ? "" : msg.trim();
 
         for (int id : appWidgetIds) {
             RemoteViews rv = new RemoteViews(ctx.getPackageName(), R.layout.widget_day_small);
@@ -53,8 +85,45 @@ public class DaySmallWidgetProvider extends AppWidgetProvider {
             rv.setTextViewText(R.id.ws_panchang_nk, nkLine);
             rv.setTextViewText(R.id.ws_panchang_th, thLine);
 
+            if (cleanMsg.isEmpty()) {
+                rv.setTextViewText(R.id.ws_widget_msg, "");
+                rv.setViewVisibility(R.id.ws_widget_msg, View.GONE);
+            } else {
+                rv.setTextViewText(R.id.ws_widget_msg, cleanMsg);
+                rv.setViewVisibility(R.id.ws_widget_msg, View.VISIBLE);
+            }
+
             rv.setOnClickPendingIntent(R.id.ws_root, WidgetStyleHelper.openAppIntent(ctx, 100 + id));
             mgr.updateAppWidget(id, rv);
+        }
+    }
+
+    private static String fetchWidgetMessage() {
+        HttpURLConnection conn = null;
+        try {
+            URL url = new URL(SHEET_URL + "?action=widget&t=" + System.currentTimeMillis());
+            conn = (HttpURLConnection) url.openConnection();
+            conn.setInstanceFollowRedirects(true);
+            conn.setConnectTimeout(8000);
+            conn.setReadTimeout(8000);
+            conn.setUseCaches(false);
+            conn.setRequestMethod("GET");
+            if (conn.getResponseCode() != 200) return null;
+            BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), "UTF-8"));
+            StringBuilder sb = new StringBuilder();
+            String line;
+            while ((line = br.readLine()) != null) sb.append(line);
+            br.close();
+            String body = sb.toString().trim();
+            if (body.startsWith("{")) {
+                JSONObject jo = new JSONObject(body);
+                return jo.optString("message", "");
+            }
+            return body;
+        } catch (Exception e) {
+            return null;
+        } finally {
+            if (conn != null) conn.disconnect();
         }
     }
 }
