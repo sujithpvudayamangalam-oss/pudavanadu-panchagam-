@@ -85,12 +85,14 @@ public class DaySmallWidgetProvider extends AppWidgetProvider {
             rv.setTextViewText(R.id.ws_panchang_nk, nkLine);
             rv.setTextViewText(R.id.ws_panchang_th, thLine);
 
-            if (cleanMsg.isEmpty()) {
+            if (cleanMsg.isEmpty() || cleanMsg.equals("പുടവനാട് പഞ്ചാംഗം — ഇന്നത്തെ വിശേഷങ്ങൾ")) {
                 rv.setTextViewText(R.id.ws_widget_msg, "");
                 rv.setViewVisibility(R.id.ws_widget_msg, View.GONE);
+                rv.setViewVisibility(R.id.ws_widget_default, View.VISIBLE);
             } else {
                 rv.setTextViewText(R.id.ws_widget_msg, cleanMsg);
                 rv.setViewVisibility(R.id.ws_widget_msg, View.VISIBLE);
+                rv.setViewVisibility(R.id.ws_widget_default, View.GONE);
             }
 
             rv.setOnClickPendingIntent(R.id.ws_root, WidgetStyleHelper.openAppIntent(ctx, 100 + id));
