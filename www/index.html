@@ -4230,15 +4230,21 @@ function nzb(a){var r=function(t,z){var lt=LMAP("nk",t);if(lt===t)lt=thFmt(t);re
   var FN_KW=["ഉദുമ","പാലക്കുന്ന്","കോട്ടിക്കുളം","പള്ളിക്കര","ബേക്കൽ","പെരിയ","ചെമ്മനാട്","മേൽപ്പറമ്പ്","മുളിയാർ","ബോവിക്കാനം","ബേഡഡുക്ക","കുറ്റിക്കോൽ","ദേലംപാടി"];
   function escH(x){return String(x||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function isUdma(t){t=String(t||"");for(var i=0;i<FN_KW.length;i++)if(t.indexOf(FN_KW[i])>=0)return true;return false}
+  var FN_KSD=["കാസർഗോഡ്","കാസർകോട്","Kasaragod","കാഞ്ഞങ്ങാട്","നീലേശ്വരം"];
+  function isKsd(t){t=String(t||"");for(var i=0;i<FN_KSD.length;i++)if(t.indexOf(FN_KSD[i])>=0)return true;return false}
   function fnSort(arr){
-    var p=[],g=[];
+    var p=[],k=[],g=[],seen={};
     (arr||[]).forEach(function(it){
       if(!it||!it.title)return;
-      var pri=it.priority!=null?!!it.priority:isUdma(it.title);
-      var o={title:String(it.title).trim(),link:String(it.link||"").trim(),source:String(it.source||"").trim(),priority:pri};
-      (pri?p:g).push(o);
+      var ttl=String(it.title).trim();
+      if(!ttl||seen[ttl])return;
+      seen[ttl]=1;
+      var pri=it.rank===1||isUdma(ttl)||(it.priority===true&&!isKsd(ttl));
+      var ksd=!pri&&(it.rank===2||isKsd(ttl));
+      var o={title:ttl,link:String(it.link||"").trim(),source:String(it.source||"").trim(),priority:pri,rank:pri?1:(ksd?2:3)};
+      if(pri)p.push(o);else if(ksd)k.push(o);else g.push(o);
     });
-    return p.concat(g).slice(0,20);
+    return p.concat(k,g).slice(0,25);
   }
   function fnRender(msg){
     var tr=document.getElementById("fn_track");if(!tr)return;
@@ -4295,29 +4301,49 @@ function nzb(a){var r=function(t,z){var lt=LMAP("nk",t);if(lt===t)lt=thFmt(t);re
     if(txt!=null)el.textContent=txt;
     if(show)el.classList.add("show");else el.classList.remove("show");
   }
+  var FN_FEEDS=[
+    {rank:1,url:"https://news.google.com/rss/search?q="+encodeURIComponent("ഉദുമ OR പാലക്കുന്ന് OR Uduma OR Palakkunnu")+"&hl=ml&gl=IN&ceid=IN:ml"},
+    {rank:2,url:"https://news.google.com/rss/search?q="+encodeURIComponent("കാസർഗോഡ് OR Kasaragod")+"&hl=ml&gl=IN&ceid=IN:ml"},
+    {rank:3,url:"https://news.google.com/rss?hl=ml&gl=IN&ceid=IN:ml"}
+  ];
+  function fnBust(u){return u+(u.indexOf("?")>=0?"&":"?")+"t="+Date.now()}
+  function fnFetchRss(){
+    var all=[];
+    return Promise.all(FN_FEEDS.map(function(fd){
+      var rss=fnBust(fd.url);
+      var api="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss)+"&t="+Date.now();
+      return fetch(api,{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+        if(j&&Array.isArray(j.items)){
+          j.items.forEach(function(it){
+            if(it&&it.title)all.push({title:it.title,link:it.link||"",source:(j.feed&&j.feed.title)||"",priority:fd.rank===1,rank:fd.rank});
+          });
+        }
+      }).catch(function(){});
+    })).then(function(){return all});
+  }
   window.fnFetch=function(manual){
     if(FN_BUSY)return;
     var P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.News;
     var rf=document.getElementById("fn_rf");
-    if(!P||typeof P.fetchNews!=="function"){
-      if(!FN_ITEMS.length)fnRender("ലൈവ് ഫ്ലാഷ് ന്യൂസ് • ഉദുമ • കാസർഗോഡ് • കാഞ്ഞങ്ങാട് • 15 മിനിറ്റിൽ തനിയെ പുതുക്കും");
-      if(manual){fnPtr("ആപ്പിൽ ഓൺലൈനിൽ ലൈവ് വാർത്തകൾ ലഭ്യമാകും",true);setTimeout(function(){fnPtr("",false)},1800)}
-      return;
-    }
     FN_BUSY=true;
     if(rf)rf.classList.add("spin");
     if(manual)fnPtr("↻ വാർത്തകൾ പുതുക്കുന്നു...",true);
-    P.fetchNews().then(function(res){
+    var req=(P&&typeof P.fetchNews==="function")
+      ?P.fetchNews({t:Date.now(),feeds:FN_FEEDS.map(function(f){return fnBust(f.url)})})
+        .then(function(res){return(res&&Array.isArray(res.items)&&res.items.length)?res.items:fnFetchRss()})
+        .catch(function(){return fnFetchRss()})
+      :fnFetchRss();
+    req.then(function(items){
       FN_BUSY=false;
       if(rf)rf.classList.remove("spin");
-      if(res&&Array.isArray(res.items)&&res.items.length){
-        FN_ITEMS=fnSort(res.items);
-        FN_LAST=+res.fetchedAt||Date.now();
+      if(Array.isArray(items)&&items.length){
+        FN_ITEMS=fnSort(items);
+        FN_LAST=Date.now();
         fnSaveCache();
         fnRender();
         if(manual){fnPtr("✓ "+FN_ITEMS.length+" വാർത്തകൾ പുതുക്കി",true);setTimeout(function(){fnPtr("",false)},1500)}
       }else{
-        if(!FN_ITEMS.length)fnRender("ഇപ്പോൾ പുതിയ വാർത്തകൾ ലഭ്യമല്ല");
+        if(!FN_ITEMS.length)fnRender("ഉദുമ • പാലക്കുന്ന് • കാസർഗോഡ് ലൈവ് വാർത്തകൾ ലഭ്യമല്ല");
         if(manual)fnPtr("",false);
       }
     }).catch(function(){
