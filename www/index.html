@@ -3788,6 +3788,35 @@ function ppRenderDailyThought(){
 // Google Sheet Sync: pudavanadu / kulavan / swaroopam
 // =========================================================================
 var PP_FEST_CTX=null;
+var PP_KAZHAKAMS=[
+  "1. പാലക്കുന്ന് കഴകം",
+  "2. പെരിയ നാല് തോരണം",
+  "3. രാവണീശ്വരം നാല് തോരണം",
+  "4. അടോട്ട് മൂത്തേടത്ത് കുതിർ",
+  "5. കിഴക്കുംകര ഇളയടത്ത് കുതിർ",
+  "6. പെരിയാങ്കോട്ട് ഭഗവതി ക്ഷേത്രം",
+  "7. ബാത്തൂർ കഴകം",
+  "8. കാഞ്ഞീരോട്ട് 40 വില്ല്",
+  "9. കുറ്റിക്കോൽ നാല് ദേശം",
+  "10. കൊടവഞ്ചി നാല് ദേശം",
+  "11. പാടി നാല് ദേശം",
+  "12. അടൂർ രണ്ട് ദേശം",
+  "13. ആദൂർ രണ്ട് ദേശം",
+  "14. പട്ട്ളത്ത് 100 വില്ല്",
+  "15. ഏര്യാൽ കോട്ട 80 വില്ല്",
+  "16. മോരാൽ 40 വില്ല്",
+  "17. കുംമ്പ്യാ 100 വില്ല്",
+  "18. കുംമ്പഡായി 300 വില്ല്",
+  "19. അടുക്കം നാല് ഊര് 80 വില്ല്",
+  "20. ഉപ്പളം നാല് ഊര് 25 വില്ല്",
+  "21. പട്ടത്തൂർ മൂന്ന് ഗ്രാമം 40 വില്ല്",
+  "22. മഞ്ജിരം നാല് നാട് 100 വില്ല്",
+  "23. ഉള്ളാലം നാല് നാട് 100 വില്ല്",
+  "24. കുദ്രോളി ആറുകോടി 100 വില്ല്",
+  "25. മുൽക്കി ഏഴ് ഗ്രാമം 100 വില്ല്",
+  "26. പയ്യത്ത് ബോൽനാട് 40 വില്ല്",
+  "മറ്റുള്ളവ (Other)"
+];
 function ppEnsureFestDlg(){
   var d=$("pp_fest_dlg");
   if(d)return d;
@@ -3796,22 +3825,22 @@ function ppEnsureFestDlg(){
   d.hidden=true;
   d.style.cssText="position:fixed;inset:0;z-index:1250;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px";
   var mopts="";for(var i=1;i<=12;i++)mopts+='<option value="'+i+'">'+MN[i-1]+'</option>';
-  var moptsOpt='<option value="">മാസം</option>'+mopts;
+  var kopts='<option value="">കഴക പരിധി തിരഞ്ഞെടുക്കുക</option>';
+  for(var j=0;j<PP_KAZHAKAMS.length;j++)kopts+='<option value="'+esc(PP_KAZHAKAMS[j])+'">'+esc(PP_KAZHAKAMS[j])+'</option>';
   var inpCss="width:100%;box-sizing:border-box;margin-top:3px;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#f9f9f9);color:var(--ink,#1a1a1a);font-size:13px";
   d.innerHTML='<div style="width:100%;max-width:340px;max-height:90vh;overflow-y:auto;background:var(--card,#fff);color:var(--ink,#1a1a1a);border:1px solid var(--line,#ddd);border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)">'
     +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">'
     +'<b id="ppf_title" style="font-size:14.5px">+ വിശേഷം നിർദ്ദേശിക്കുക</b>'
     +'<button type="button" onclick="ppCloseFestDlg()" aria-label="Close" style="border:0;background:transparent;font-size:20px;line-height:1;padding:2px 6px;cursor:pointer;color:var(--muted,#666)">✕</button></div>'
     +'<div style="display:flex;flex-direction:column;gap:8px">'
-    +'<div id="ppf_d1_lbl" style="font-size:12px;font-weight:700;display:none">പുതിയെടുക്കൽ (പുത്തരി) തീയതി</div>'
-    +'<div style="display:flex;gap:8px"><label style="flex:1;font-size:12px;font-weight:700">മാസം<select id="ppf_m" style="'+inpCss+'">'+mopts+'</select></label>'
+    +'<div id="ppf_std_dates" style="display:flex;gap:8px"><label style="flex:1;font-size:12px;font-weight:700">മാസം<select id="ppf_m" style="'+inpCss+'">'+mopts+'</select></label>'
     +'<label style="width:82px;font-size:12px;font-weight:700">തീയതി<input id="ppf_d" type="number" min="1" max="31" placeholder="1-31" style="'+inpCss+'"></label></div>'
-    +'<div id="ppf_kul_extra1" style="display:none;flex-direction:column;gap:4px">'
-    +'<div style="font-size:12px;font-weight:700;margin-top:2px">തെയ്യാടിക്കൽ / തെയ്യം തീയതി (ഓപ്ഷണൽ)</div>'
-    +'<div style="display:flex;gap:8px"><label style="flex:1;font-size:12px;font-weight:700">മാസം<select id="ppf_m2" style="'+inpCss+'">'+moptsOpt+'</select></label>'
-    +'<label style="width:82px;font-size:12px;font-weight:700">തീയതി<input id="ppf_d2" type="number" min="1" max="31" placeholder="1-31" style="'+inpCss+'"></label></div></div>'
+    +'<div id="ppf_kul_dates" style="display:none;flex-direction:column;gap:8px">'
+    +'<label style="font-size:12px;font-weight:700">പുതിയെടുക്കൽ (പുത്തരി) തീയതി<input id="ppf_kd1" type="text" placeholder="ഉദാ: മാർച്ച് 12, 13" style="'+inpCss+'"></label>'
+    +'<label style="font-size:12px;font-weight:700">തെയ്യാട്ടിക്കൽ / തെയ്യം തീയതി (ഓപ്ഷണൽ)<input id="ppf_kd2" type="text" placeholder="ഉദാ: മാർച്ച് 14" style="'+inpCss+'"></label></div>'
     +'<label style="font-size:12px;font-weight:700"><span id="ppf_name_lbl">ക്ഷേത്രം / തറവാട് / വിശേഷത്തിന്റെ പേര്</span><input id="ppf_name" type="text" style="'+inpCss+'"></label>'
-    +'<label id="ppf_kazh_wrap" style="display:none;font-size:12px;font-weight:700">ഏത് കഴക പരിധി<input id="ppf_kazh" type="text" placeholder="ഉദാഹരണത്തിന്: പാലക്കുന്ന് കഴകം" style="'+inpCss+'"></label>'
+    +'<label id="ppf_kazh_wrap" style="display:none;font-size:12px;font-weight:700">ഏത് കഴക പരിധി<select id="ppf_kazh" onchange="ppToggleKazhOther()" style="'+inpCss+'">'+kopts+'</select></label>'
+    +'<label id="ppf_kazh_other_wrap" style="display:none;font-size:12px;font-weight:700">കഴകത്തിന്റെ പേര്<input id="ppf_kazh_other" type="text" placeholder="കഴകത്തിന്റെ പേര് എഴുതുക" style="'+inpCss+'"></label>'
     +'<label style="font-size:12px;font-weight:700">സ്ഥലം / കൂടുതൽ വിവരം (ഓപ്ഷണൽ)<input id="ppf_detail" type="text" style="'+inpCss+'"></label>'
     +'<label id="ppf_subname_wrap" style="display:none;font-size:12px;font-weight:700">നിർദ്ദേശിക്കുന്നയാളുടെ പേര്<input id="ppf_subname" type="text" style="'+inpCss+'"></label>'
     +'<label style="font-size:12px;font-weight:700"><span id="ppf_phone_lbl">നിർദ്ദേശിക്കുന്നയാളുടെ പേര് / ഫോൺ (ഓപ്ഷണൽ)</span><input id="ppf_phone" type="text" style="'+inpCss+'"></label>'
@@ -3824,11 +3853,17 @@ function ppEnsureFestDlg(){
   document.body.appendChild(d);
   return d;
 }
+function ppToggleKazhOther(){
+  var sel=$("ppf_kazh"),ow=$("ppf_kazh_other_wrap");
+  if(!sel||!ow)return;
+  ow.style.display=(sel.value==="മറ്റുള്ളവ (Other)")?"block":"none";
+}
 function ppSetFestMode(tp){
   var isK=(tp==="kulavan");
-  $("ppf_d1_lbl").style.display=isK?"block":"none";
-  $("ppf_kul_extra1").style.display=isK?"flex":"none";
+  $("ppf_std_dates").style.display=isK?"none":"flex";
+  $("ppf_kul_dates").style.display=isK?"flex":"none";
   $("ppf_kazh_wrap").style.display=isK?"block":"none";
+  $("ppf_kazh_other_wrap").style.display="none";
   $("ppf_subname_wrap").style.display=isK?"block":"none";
   $("ppf_name_lbl").textContent=isK?"തറവാടിന്റെ പേര്":"ക്ഷേത്രം / തറവാട് / വിശേഷത്തിന്റെ പേര്";
   $("ppf_name").placeholder=isK?"ഉദാഹരണത്തിന്: നെല്ലിക്കാ തറവാട്":"";
@@ -3847,10 +3882,11 @@ function ppOpenAddFestival(tp,m,d){
   $("ppf_title").textContent=title;
   $("ppf_m").value=String(m||(typeof mo==="number"?mo+1:1));
   $("ppf_d").value=d?String(d):"";
-  $("ppf_m2").value="";
-  $("ppf_d2").value="";
+  $("ppf_kd1").value="";
+  $("ppf_kd2").value="";
   $("ppf_name").value="";
   $("ppf_kazh").value="";
+  $("ppf_kazh_other").value="";
   $("ppf_detail").value="";
   $("ppf_subname").value="";
   $("ppf_phone").value="";
@@ -3871,10 +3907,11 @@ function ppOpenEditFestival(btn){
   $("ppf_title").textContent="✏️ തിരുത്തുക ("+lbl+")";
   $("ppf_m").value=String(btn.getAttribute("data-m")||1);
   $("ppf_d").value=String(btn.getAttribute("data-d")||"");
-  $("ppf_m2").value="";
-  $("ppf_d2").value="";
+  $("ppf_kd1").value="";
+  $("ppf_kd2").value="";
   $("ppf_name").value=btn.getAttribute("data-name")||"";
   $("ppf_kazh").value="";
+  $("ppf_kazh_other").value="";
   $("ppf_detail").value=btn.getAttribute("data-det")||btn.getAttribute("data-pl")||"";
   $("ppf_subname").value="";
   $("ppf_phone").value="";
@@ -3887,41 +3924,63 @@ function ppSubmitFestDlg(){
   if(!PP_FEST_CTX)return;
   var tp=PP_FEST_CTX.type||"pudavanadu";
   var isK=(tp==="kulavan");
-  var m=+$("ppf_m").value,d=+$("ppf_d").value;
-  var m2=+$("ppf_m2").value||0,d2=+$("ppf_d2").value||0;
   var nm=($("ppf_name").value||"").trim();
-  var kz=($("ppf_kazh").value||"").trim();
   var det=($("ppf_detail").value||"").trim();
-  var snm=($("ppf_subname").value||"").trim();
   var ph=($("ppf_phone").value||"").trim();
   var msg=$("ppf_msg");
-  if(!nm||m<1||m>12||d<1||d>31){
-    msg.style.color="#b91c1c";
-    msg.textContent="ദയവായി ശരിയായ മാസം, തീയതി, പേര് എന്നിവ നൽകുക.";
-    return;
-  }
-  var sub=$("ppf_sub");sub.disabled=true;
-  msg.style.color="#555";msg.textContent="സമർപ്പിക്കുന്നു...";
   var payload={
     action:PP_FEST_CTX.action||"Add",
     type:tp,
     section:tp,
-    month:m,day:d,
-    name:nm,detail:det,place:det,phone:ph,
+    name:nm,
     origName:PP_FEST_CTX.origName||"",
     ts:new Date().toISOString()
   };
   if(isK){
-    payload.puthariMonth=m;
-    payload.puthariDay=d;
-    payload.theyyamMonth=m2||"";
-    payload.theyyamDay=d2||"";
-    payload.theyyamDate=(m2&&d2)?(d2+" "+MN[m2-1]):"";
+    var kd1=($("ppf_kd1").value||"").trim();
+    var kd2=($("ppf_kd2").value||"").trim();
+    var kzSel=($("ppf_kazh").value||"").trim();
+    var kzOth=($("ppf_kazh_other").value||"").trim();
+    var kz=(kzSel==="മറ്റുള്ളവ (Other)")?(kzOth||"മറ്റുള്ളവ"):kzSel;
+    var snm=($("ppf_subname").value||"").trim();
+    if(!nm||!kd1){
+      msg.style.color="#b91c1c";
+      msg.textContent="ദയവായി പുത്തരി തീയതിയും തറവാടിന്റെ പേരും നൽകുക.";
+      return;
+    }
+    var dateParts=["പുത്തരി: "+kd1];
+    if(kd2)dateParts.push("തെയ്യം: "+kd2);
+    var detParts=[];
+    if(kz)detParts.push("കഴകം: "+kz);
+    if(det)detParts.push("സ്ഥലം: "+det);
+    if(snm)detParts.push("നിർദ്ദേശിച്ചത്: "+snm);
+    if(ph)detParts.push("മൊബൈൽ: "+ph);
+    payload.dateText=dateParts.join(" | ");
+    payload.details=detParts.join(" | ");
+    payload.detail=payload.details;
+    payload.place=det;
     payload.tharavad=nm;
     payload.kazhakam=kz;
     payload.submitterName=snm;
+    payload.phone=ph;
     payload.mobile=ph;
+  }else{
+    var m=+$("ppf_m").value,d=+$("ppf_d").value;
+    if(!nm||m<1||m>12||d<1||d>31){
+      msg.style.color="#b91c1c";
+      msg.textContent="ദയവായി ശരിയായ മാസം, തീയതി, പേര് എന്നിവ നൽകുക.";
+      return;
+    }
+    payload.month=m;
+    payload.day=d;
+    payload.dateText=d+" "+MN[m-1];
+    payload.detail=det;
+    payload.details=det;
+    payload.place=det;
+    payload.phone=ph;
   }
+  var sub=$("ppf_sub");sub.disabled=true;
+  msg.style.color="#555";msg.textContent="സമർപ്പിക്കുന്നു...";
   ppPostToSheet(payload,function(ok,text){
     msg.style.color=ok?"#15803d":"#b91c1c";
     msg.textContent=text;
