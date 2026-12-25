@@ -44,7 +44,7 @@ jobs:
       - name: Install npm dependencies
         run: npm ci
 
-      - name: Configure ephemeral Pudavanadu Admin app (does not modify repo)
+      - name: Configure ephemeral Admin പുടവനാട് app (does not modify repo)
         run: |
           rm -rf www
           mkdir -p www
@@ -53,7 +53,7 @@ jobs:
             const fs = require("fs");
             const cfg = JSON.parse(fs.readFileSync("capacitor.config.json", "utf8"));
             cfg.appId = "com.pudavanadu.admin";
-            cfg.appName = "Pudavanadu Admin";
+            cfg.appName = "Admin പുടവനാട്";
             fs.writeFileSync("capacitor.config.json", JSON.stringify(cfg, null, 2));
           '
           sed -i 's/applicationId "[^"]*"/applicationId "com.pudavanadu.admin"/g' android/app/build.gradle
@@ -61,11 +61,17 @@ jobs:
             const fs = require("fs");
             const p = "android/app/src/main/res/values/strings.xml";
             let s = fs.readFileSync(p, "utf8");
-            s = s.replace(/<string name="app_name">[^<]*<\/string>/, "<string name=\"app_name\">Pudavanadu Admin</string>");
-            s = s.replace(/<string name="title_activity_main">[^<]*<\/string>/, "<string name=\"title_activity_main\">Pudavanadu Admin</string>");
+            s = s.replace(/<string name="app_name">[^<]*<\/string>/, "<string name=\"app_name\">Admin പുടവനാട്</string>");
+            s = s.replace(/<string name="title_activity_main">[^<]*<\/string>/, "<string name=\"title_activity_main\">Admin പുടവനാട്</string>");
             s = s.replace(/<string name="package_name">[^<]*<\/string>/, "<string name=\"package_name\">com.pudavanadu.admin</string>");
             s = s.replace(/<string name="custom_url_scheme">[^<]*<\/string>/, "<string name=\"custom_url_scheme\">com.pudavanadu.admin</string>");
             fs.writeFileSync(p, s);
+            const bgPath = "android/app/src/main/res/values/ic_launcher_background.xml";
+            if (fs.existsSync(bgPath)) {
+              let bg = fs.readFileSync(bgPath, "utf8");
+              bg = bg.replace(/#[0-9a-fA-F]{6}/g, "#14532D");
+              fs.writeFileSync(bgPath, bg);
+            }
           '
 
       - name: Sync Capacitor web assets to Android
