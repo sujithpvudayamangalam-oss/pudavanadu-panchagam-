@@ -219,10 +219,12 @@
 <div id="gate">
   <div class="gate-card">
     <div class="gate-badge">🛡️</div>
-    <h1>Pudavanadu Admin</h1>
-    <p>അഡ്‌മിൻ പാസ്‌വേഡ് നൽകുക</p>
-    <input id="pinIn" class="gate-in" type="password" inputmode="text" placeholder="••••••••" autocomplete="current-password">
-    <button id="pinBtn" class="gate-btn" type="button">തുറക്കുക (Unlock)</button>
+    <h1>Admin പുടവനാട്</h1>
+    <p>പാസ്‌വേഡ് അല്ലെങ്കിൽ ഫിംഗർപ്രിന്റ് ഉപയോഗിച്ച് തുറക്കുക</p>
+    <input id="pinIn" class="gate-in" type="password" inputmode="text" placeholder="പാസ്‌വേഡ് നൽകുക" autocomplete="current-password">
+    <button id="pinBtn" class="gate-btn" type="button">ലോഗിൻ</button>
+    <div style="margin:12px 0 8px;font-size:11.5px;color:var(--muted);font-weight:700">——— അല്ലെങ്കിൽ ———</div>
+    <button id="bioBtn" class="gate-btn" type="button" style="background:#14532D;margin-top:0;padding:13px 10px;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:6px">👆 ഫിംഗർപ്രിന്റ് (Fingerprint) ഉപയോഗിച്ച് തുറക്കുക</button>
     <div id="pinErr" class="gate-err"></div>
   </div>
 </div>
@@ -345,9 +347,54 @@
       return;
     }
     $("pinErr").textContent="";
+    try{localStorage.setItem("pp_admin_bio_enabled","1");}catch(e){}
     unlock();
   }
+  function tryBioLogin(){
+    var err=$("pinErr");
+    var bioOn=false;
+    try{bioOn=localStorage.getItem("pp_admin_bio_enabled")==="1";}catch(e){}
+    if(!bioOn){
+      err.textContent="ആദ്യം ഒരു തവണ പാസ്‌വേഡ് നൽകി ലോഗിൻ ചെയ്യുക; തുടർന്ന് ഫിംഗർപ്രിന്റ് ഉപയോഗിച്ച് തുറക്കാം.";
+      return;
+    }
+    var P=(window.Capacitor&&window.Capacitor.Plugins)||{};
+    var ba=P.BiometricAuth;
+    var nb=P.NativeBiometric;
+    if(ba&&typeof ba.authenticate==="function"){
+      err.textContent="";
+      ba.authenticate({
+        reason:"Admin പുടവനാട് തുറക്കാൻ ഫിംഗർപ്രിന്റ് നൽകുക",
+        cancelTitle:"റദ്ദാക്കുക",
+        allowDeviceCredential:true,
+        iosFallbackTitle:"പാസ്‌വേഡ് ഉപയോഗിക്കുക",
+        androidTitle:"Admin പുടവനാട്",
+        androidSubtitle:"ഫിംഗർപ്രിന്റ് പരിശോധന"
+      }).then(function(){
+        unlock();
+      }).catch(function(e){
+        err.textContent="ഫിംഗർപ്രിന്റ് സ്ഥിരീകരിക്കാനായില്ല. പാസ്‌വേഡ് ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക.";
+      });
+      return;
+    }
+    if(nb&&typeof nb.verifyIdentity==="function"){
+      err.textContent="";
+      nb.verifyIdentity({
+        reason:"Admin പുടവനാട് തുറക്കാൻ ഫിംഗർപ്രിന്റ് നൽകുക",
+        title:"Admin പുടവനാട്",
+        subtitle:"ഫിംഗർപ്രിന്റ് പരിശോധന",
+        description:"തുറക്കാൻ വിരലടയാളം നൽകുക"
+      }).then(function(){
+        unlock();
+      }).catch(function(){
+        err.textContent="ഫിംഗർപ്രിന്റ് സ്ഥിരീകരിക്കാനായില്ല. പാസ്‌വേഡ് ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക.";
+      });
+      return;
+    }
+    err.textContent="ഈ ഉപകരണത്തിൽ ഫിംഗർപ്രിന്റ് ലഭ്യമല്ല. പാസ്‌വേഡ് ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക.";
+  }
   $("pinBtn").onclick=tryLogin;
+  $("bioBtn").onclick=tryBioLogin;
   $("pinIn").addEventListener("keydown",function(e){if(e.key==="Enter")tryLogin();});
   $("btnLogout").onclick=function(){
     try{sessionStorage.removeItem("pp_admin_pwa_ok");}catch(e){}

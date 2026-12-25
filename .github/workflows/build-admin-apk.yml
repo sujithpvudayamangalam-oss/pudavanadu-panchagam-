@@ -94,6 +94,9 @@ jobs:
               print("Replaced icon:", path, (w, h))
           '
 
+      - name: Install biometric plugin ephemerally (Admin APK only)
+        run: npm install --no-save @aparajita/capacitor-biometric-auth
+
       - name: Sync Capacitor web assets to Android
         run: npx cap sync android
 
