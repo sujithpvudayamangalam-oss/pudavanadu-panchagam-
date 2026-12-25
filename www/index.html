@@ -3333,19 +3333,20 @@ function widgetStyleUI(){
 }
 try{thmApply(localStorage.getItem('pp_theme'))}catch(e){thmApply(null)}
 admSyncUi();
-var MKT_KEY="pp_mkt_cache";
+var MKT_KEY="pp_mkt_cache_v2";
 var MKT_DEF={
   ts:"ഏകദേശ മാതൃക നിരക്ക്",
   gold:[
-    ["22K സ്വർണ്ണം (1 പവൻ / 8 ഗ്രാം)","₹ 72,400"],
-    ["22K സ്വർണ്ണം (1 ഗ്രാം)","₹ 9,050"],
-    ["18K സ്വർണ്ണം (1 ഗ്രാം)","₹ 7,410"],
-    ["വെള്ളി (1 ഗ്രാം)","₹ 102"],
-    ["വെള്ളി (1 കിലോ)","₹ 1,02,000"]
+    ["22K സ്വർണ്ണം (1 പവൻ / 8 ഗ്രാം)","₹ 93,328"],
+    ["22K സ്വർണ്ണം (1 ഗ്രാം)","₹ 11,666"],
+    ["24K സ്വർണ്ണം (10 ഗ്രാം)","₹ 1,27,260"],
+    ["24K സ്വർണ്ണം (1 ഗ്രാം)","₹ 12,726"],
+    ["വെള്ളി (1 ഗ്രാം)","₹ 165"],
+    ["വെള്ളി (1 കിലോ)","₹ 1,65,000"]
   ],
   fuel:[
-    ["പെട്രോൾ (1 ലിറ്റർ)","₹ 106.20"],
-    ["ഡീസൽ (1 ലിറ്റർ)","₹ 95.30"],
+    ["പെട്രോൾ (1 ലിറ്റർ)","₹ 114.36"],
+    ["ഡീസൽ (1 ലിറ്റർ)","₹ 103.25"],
     ["ഗാർഹിക LPG സിലിണ്ടർ (14.2 kg)","₹ 862.50"]
   ],
   ev:[
@@ -3356,9 +3357,9 @@ var MKT_DEF={
   ],
   fx:{USD:84.90,AED:23.12,SAR:22.64,KWD:275.80,QAR:23.32,OMR:220.55,BHD:225.20},
   agri:[
-    ["പച്ചത്തേങ്ങ (1 കിലോ)","₹ 42 – ₹ 48"],
-    ["കൊപ്ര (1 കിലോ)","₹ 122 – ₹ 135"],
-    ["അടക്ക / പാക്ക് (1 കിലോ)","₹ 360 – ₹ 420"],
+    ["കൊപ്ര (1 കിലോ)","₹ 142"],
+    ["പച്ചത്തേങ്ങ (1 കിലോ)","₹ 54"],
+    ["അടക്ക / പാക്ക് (1 കിലോ)","₹ 380"],
     ["കുരുമുളക് (1 കിലോ)","₹ 660 – ₹ 710"],
     ["റബ്ബർ RSS-4 (1 കിലോ)","₹ 182 – ₹ 195"]
   ]
@@ -3372,6 +3373,7 @@ var MKT_FX_LIST=[
   ["OMR","🇴🇲","ഒമാനി റിയാൽ (OMR)"],
   ["BHD","🇧🇭","ബഹ്റൈനി ദിനാർ (BHD)"]
 ];
+function mktFmtINR(n){return"₹ "+Math.round(n).toLocaleString("en-IN")}
 function mktLoadCache(){try{var s=localStorage.getItem(MKT_KEY);if(s)return JSON.parse(s)}catch(e){}return null}
 function mktSaveCache(d){try{localStorage.setItem(MKT_KEY,JSON.stringify(d))}catch(e){}}
 function mktRows(arr){return arr.map(function(r){return'<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln)"><span style="font-size:13.5px;color:var(--tx)">'+r[0]+'</span><b style="font-size:14px;color:var(--red);white-space:nowrap;margin-left:8px">'+r[1]+'</b></div>'}).join("")}
@@ -3383,11 +3385,11 @@ function mktRender(data,status){
   }).join("");
   el.innerHTML=''
     +'<div class="bx" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
-    +'<div><h3 style="margin:0;border:0;padding:0">📈 വിപണി നിരക്കുകൾ</h3><div class="note" style="text-align:left;padding:2px 0 0">'+(status?esc(status)+' • ':'')+'അവസാനം പുതുക്കിയ സമയം: '+esc(data.ts||MKT_DEF.ts)+'</div></div>'
-    +'<button type="button" class="cp" onclick="mktEnter()">🔄 പുതുക്കുക</button>'
+    +'<div><h3 style="margin:0;border:0;padding:0">📈 വിപണി നിരക്കുകൾ</h3><div class="note" style="text-align:left;padding:2px 0 0">'+(status?esc(status)+' • ':'')+'അവസാനം അപ്‌ഡേറ്റ് ചെയ്തത്: '+esc(data.ts||MKT_DEF.ts)+'</div></div>'
+    +'<button type="button" class="cp" onclick="mktEnter()">🔄 നിരക്കുകൾ പുതുക്കുക</button>'
     +'</div>'
-    +'<div class="bx"><h3>🥇 1. സ്വർണ്ണം &amp; വെള്ളി (കേരള നിരക്ക്)</h3>'+mktRows(data.gold||MKT_DEF.gold)+'<div class="note" style="text-align:left;padding:6px 0 0">ഏകദേശ വിപണി നിരക്ക് (മാറ്റത്തിന് വിധേയം)</div></div>'
-    +'<div class="bx"><h3>⛽ 2. ഇന്ധനം &amp; ഗ്യാസ് (കാസർഗോഡ് നിരക്ക്)</h3>'+mktRows(data.fuel||MKT_DEF.fuel)+'<div class="note" style="text-align:left;padding:6px 0 0">ഏകദേശ വിപണി നിരക്ക് (മാറ്റത്തിന് വിധേയം)</div></div>'
+    +'<div class="bx"><h3>🥇 1. സ്വർണ്ണം &amp; വെള്ളി (കേരള നിരക്ക്)</h3>'+mktRows(data.gold||MKT_DEF.gold)+'<div class="note" style="text-align:left;padding:6px 0 0">തത്സമയ അന്താരാഷ്ട്ര നിരക്ക് + തീരുവ &amp; 3% GST അടിസ്ഥാനമാക്കി</div></div>'
+    +'<div class="bx"><h3>⛽ 2. ഇന്ധനം &amp; ഗ്യാസ് (കാസർഗോഡ് നിരക്ക്)</h3>'+mktRows(data.fuel||MKT_DEF.fuel)+'<div class="note" style="text-align:left;padding:6px 0 0">കാസർഗോഡ് ജില്ലയിലെ ഏകദേശ നിരക്ക് (മാറ്റത്തിന് വിധേയം)</div></div>'
     +'<div class="bx"><h3>⚡ 3. ഇ.വി (EV) ചാർജിംഗ് നിരക്ക്</h3>'+mktRows(data.ev||MKT_DEF.ev)+'<div class="note" style="text-align:left;padding:6px 0 0">KSEB &amp; പബ്ലിക് സ്റ്റേഷനുകൾ (GST പുറമെ)</div></div>'
     +'<div class="bx"><h3>💱 4. വിനിമയ നിരക്കുകൾ (1 യൂണിറ്റ് → INR)</h3>'+fxRows+'<div class="note" style="text-align:left;padding:6px 0 0">തത്സമയ നിരക്ക്: open.er-api.com</div></div>'
     +'<div class="bx"><h3>🌴 5. കാസർഗോഡ് കാർഷിക വിപണി</h3>'+mktRows(data.agri||MKT_DEF.agri)+'<div class="note" style="text-align:left;padding:6px 0 0">ഏകദേശ പ്രാദേശിക നിരക്ക് (മാറ്റത്തിന് വിധേയം)</div></div>';
@@ -3396,22 +3398,47 @@ function mktEnter(){
   var cached=mktLoadCache();
   var base=cached||{ts:MKT_DEF.ts,gold:MKT_DEF.gold,fuel:MKT_DEF.fuel,ev:MKT_DEF.ev,fx:MKT_DEF.fx,agri:MKT_DEF.agri};
   mktRender(base,"⏳ പുതുക്കുന്നു...");
-  fetch("https://open.er-api.com/v6/latest/USD",{cache:"no-store"})
+  var nowTs=Date.now();
+  var pFx=fetch("https://open.er-api.com/v6/latest/USD?t="+nowTs,{cache:"no-store"})
     .then(function(r){if(!r.ok)throw 0;return r.json()})
     .then(function(j){
-      if(!j||!j.rates||!j.rates.INR)throw 0;
-      var inr=+j.rates.INR;
-      var fx={USD:inr};
+      if(!j||!j.rates||!j.rates.INR)return null;
+      var inr=+j.rates.INR,fx={USD:inr};
       MKT_FX_LIST.forEach(function(f){if(f[0]!=="USD"&&j.rates[f[0]])fx[f[0]]=inr/(+j.rates[f[0]])});
-      var now=new Date();
-      var ts=now.toLocaleString("ml-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
-      var updated={ts:ts,gold:MKT_DEF.gold,fuel:MKT_DEF.fuel,ev:MKT_DEF.ev,fx:fx,agri:MKT_DEF.agri};
-      mktSaveCache(updated);
-      mktRender(updated,"✓ തത്സമയം");
-    })
-    .catch(function(){
+      return fx;
+    }).catch(function(){return null});
+  var pGold=fetch("https://data-asg.goldprice.org/dbXRates/INR?t="+nowTs,{cache:"no-store"})
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(g){
+      var it=g&&Array.isArray(g.items)&&g.items[0];
+      if(!it||!it.xauPrice)return null;
+      var oz=31.1034768,dutyGst=1.0918;
+      var g24=(+it.xauPrice/oz)*dutyGst;
+      var g22=g24*(22/24);
+      var s1=it.xagPrice?((+it.xagPrice/oz)*dutyGst):165;
+      return[
+        ["22K സ്വർണ്ണം (1 പവൻ / 8 ഗ്രാം)",mktFmtINR(g22*8)],
+        ["22K സ്വർണ്ണം (1 ഗ്രാം)",mktFmtINR(g22)],
+        ["24K സ്വർണ്ണം (10 ഗ്രാം)",mktFmtINR(g24*10)],
+        ["24K സ്വർണ്ണം (1 ഗ്രാം)",mktFmtINR(g24)],
+        ["വെള്ളി (1 ഗ്രാം)",mktFmtINR(s1)],
+        ["വെള്ളി (1 കിലോ)",mktFmtINR(s1*1000)]
+      ];
+    }).catch(function(){return null});
+  Promise.all([pFx,pGold]).then(function(res){
+    var fx=res[0],gold=res[1];
+    if(!fx&&!gold){
       mktRender(base,"ഓഫ്‌ലൈൻ (സേവ് ചെയ്തത്)");
-    });
+      return;
+    }
+    var now=new Date();
+    var ts=now.toLocaleString("ml-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+    var updated={ts:ts,gold:gold||base.gold||MKT_DEF.gold,fuel:MKT_DEF.fuel,ev:MKT_DEF.ev,fx:fx||base.fx||MKT_DEF.fx,agri:MKT_DEF.agri};
+    mktSaveCache(updated);
+    mktRender(updated,"✓ തത്സമയം");
+  }).catch(function(){
+    mktRender(base,"ഓഫ്‌ലൈൻ (സേവ് ചെയ്തത്)");
+  });
 }
 window.PP_OFFLINE=false;
 (function(){
