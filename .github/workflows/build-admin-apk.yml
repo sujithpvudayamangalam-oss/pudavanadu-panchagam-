@@ -94,8 +94,100 @@ jobs:
               print("Replaced icon:", path, (w, h))
           '
 
-      - name: Install biometric plugin ephemerally (Admin APK only)
-        run: npm install --no-save @aparajita/capacitor-biometric-auth
+      - name: Add native Android BiometricPrompt bridge (Admin APK only)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const gPath = "android/app/build.gradle";
+            let g = fs.readFileSync(gPath, "utf8");
+            if (!g.includes("androidx.biometric:biometric")) {
+              g = g.replace(/dependencies\s*\{/, "dependencies {\n    implementation \"androidx.biometric:biometric:1.1.0\"");
+              fs.writeFileSync(gPath, g);
+            }
+          '
+          cat <<'EOF' > android/app/src/main/java/com/putavanad/panchangam/MainActivity.java
+          package com.putavanad.panchangam;
+
+          import android.os.Bundle;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import androidx.annotation.NonNull;
+          import androidx.biometric.BiometricManager;
+          import androidx.biometric.BiometricPrompt;
+          import androidx.core.content.ContextCompat;
+          import com.getcapacitor.BridgeActivity;
+          import java.util.concurrent.Executor;
+
+          public class MainActivity extends BridgeActivity {
+              private WebView webViewRef;
+
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  if (getBridge() != null && getBridge().getWebView() != null) {
+                      webViewRef = getBridge().getWebView();
+                      WebSettings ws = webViewRef.getSettings();
+                      ws.setJavaScriptEnabled(true);
+                      ws.setMinimumFontSize(1);
+                      ws.setMinimumLogicalFontSize(1);
+                      ws.setTextZoom(100);
+                      webViewRef.addJavascriptInterface(new BiometricBridge(), "AndroidBiometric");
+                  }
+              }
+
+              private void notifyJs(final String js) {
+                  runOnUiThread(() -> {
+                      if (webViewRef != null) {
+                          webViewRef.evaluateJavascript(js, null);
+                      }
+                  });
+              }
+
+              private class BiometricBridge {
+                  @JavascriptInterface
+                  public void authenticate() {
+                      runOnUiThread(() -> {
+                          BiometricManager bm = BiometricManager.from(MainActivity.this);
+                          int authenticators = BiometricManager.Authenticators.BIOMETRIC_STRONG
+                                  | BiometricManager.Authenticators.BIOMETRIC_WEAK
+                                  | BiometricManager.Authenticators.DEVICE_CREDENTIAL;
+                          int canAuth = bm.canAuthenticate(authenticators);
+                          if (canAuth != BiometricManager.BIOMETRIC_SUCCESS) {
+                              notifyJs("if(typeof window.onBiometricError==='function')window.onBiometricError('ഈ ഉപകരണത്തിൽ ഫിംഗർപ്രിന്റ് / സ്ക്രീൻ ലോക്ക് സജ്ജമാക്കിയിട്ടില്ല.');");
+                              return;
+                          }
+                          Executor executor = ContextCompat.getMainExecutor(MainActivity.this);
+                          BiometricPrompt prompt = new BiometricPrompt(MainActivity.this, executor,
+                                  new BiometricPrompt.AuthenticationCallback() {
+                                      @Override
+                                      public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                                          super.onAuthenticationSucceeded(result);
+                                          notifyJs("if(typeof window.onBiometricSuccess==='function')window.onBiometricSuccess();");
+                                      }
+
+                                      @Override
+                                      public void onAuthenticationError(int errorCode, @NonNull CharSequence errString) {
+                                          super.onAuthenticationError(errorCode, errString);
+                                          notifyJs("if(typeof window.onBiometricError==='function')window.onBiometricError('ഫിംഗർപ്രിന്റ് റദ്ദാക്കി. പാസ്‌വേഡ് ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യാം.');");
+                                      }
+
+                                      @Override
+                                      public void onAuthenticationFailed() {
+                                          super.onAuthenticationFailed();
+                                      }
+                                  });
+                          BiometricPrompt.PromptInfo info = new BiometricPrompt.PromptInfo.Builder()
+                                  .setTitle("Admin പുടവനാട്")
+                                  .setSubtitle("ഫിംഗർപ്രിന്റ് അല്ലെങ്കിൽ സ്ക്രീൻ ലോക്ക് ഉപയോഗിച്ച് തുറക്കുക")
+                                  .setAllowedAuthenticators(authenticators)
+                                  .build();
+                          prompt.authenticate(info);
+                      });
+                  }
+              }
+          }
+          EOF
 
       - name: Sync Capacitor web assets to Android
         run: npx cap sync android

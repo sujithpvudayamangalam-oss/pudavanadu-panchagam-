@@ -218,13 +218,35 @@
 
 <div id="gate">
   <div class="gate-card">
-    <div class="gate-badge">🛡️</div>
+    <div class="gate-badge" style="width:68px;height:68px;background:linear-gradient(135deg,#082E21,#14532D);border:2px solid #eab308;box-shadow:0 8px 22px rgba(8,46,33,.45)">
+      <svg viewBox="0 0 64 64" width="40" height="40" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 32c0-9.5 7-17 16-17s16 7.5 16 17c0 6-1.2 11.5-3.2 16"/>
+        <path d="M21.5 32c0-6.4 4.7-11.5 10.5-11.5S42.5 25.6 42.5 32c0 7.2-1.8 13.8-4.7 19"/>
+        <path d="M27 32c0-3.2 2.2-5.8 5-5.8s5 2.6 5 5.8c0 6.5-1.6 12.6-4.4 18"/>
+        <path d="M32 31.5c0 5.5-1.2 10.8-3.5 15.8"/>
+        <path d="M18.8 42.5c1.1-3.3 1.7-6.8 1.7-10.5"/>
+        <path d="M24 46.5c1.5-4.3 2.4-9.2 2.4-14.5"/>
+        <path d="M11.5 27C13.5 16.5 22 9 32 9s18.5 7.5 20.5 18"/>
+        <path d="M12.2 38c.4-2 .7-4 .7-6"/>
+        <path d="M51 32c0 3.2-.3 6.2-.9 9.2"/>
+      </svg>
+    </div>
     <h1>Admin പുടവനാട്</h1>
     <p>പാസ്‌വേഡ് അല്ലെങ്കിൽ ഫിംഗർപ്രിന്റ് ഉപയോഗിച്ച് തുറക്കുക</p>
     <input id="pinIn" class="gate-in" type="password" inputmode="text" placeholder="പാസ്‌വേഡ് നൽകുക" autocomplete="current-password">
     <button id="pinBtn" class="gate-btn" type="button">ലോഗിൻ</button>
     <div style="margin:12px 0 8px;font-size:11.5px;color:var(--muted);font-weight:700">——— അല്ലെങ്കിൽ ———</div>
-    <button id="bioBtn" class="gate-btn" type="button" style="background:#14532D;margin-top:0;padding:13px 10px;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:6px">👆 ഫിംഗർപ്രിന്റ് (Fingerprint) ഉപയോഗിച്ച് തുറക്കുക</button>
+    <button id="bioBtn" class="gate-btn" type="button" style="background:linear-gradient(135deg,#082E21,#14532D);border:1.5px solid #ca8a04;margin-top:0;padding:12px 10px;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 14px rgba(8,46,33,.28)">
+      <svg viewBox="0 0 64 64" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 32c0-9.5 7-17 16-17s16 7.5 16 17c0 6-1.2 11.5-3.2 16"/>
+        <path d="M21.5 32c0-6.4 4.7-11.5 10.5-11.5S42.5 25.6 42.5 32c0 7.2-1.8 13.8-4.7 19"/>
+        <path d="M27 32c0-3.2 2.2-5.8 5-5.8s5 2.6 5 5.8c0 6.5-1.6 12.6-4.4 18"/>
+        <path d="M32 31.5c0 5.5-1.2 10.8-3.5 15.8"/>
+        <path d="M18.8 42.5c1.1-3.3 1.7-6.8 1.7-10.5"/>
+        <path d="M24 46.5c1.5-4.3 2.4-9.2 2.4-14.5"/>
+      </svg>
+      <span>ഫിംഗർപ്രിന്റ് ഉപയോഗിച്ച് തുറക്കുക</span>
+    </button>
     <div id="pinErr" class="gate-err"></div>
   </div>
 </div>
@@ -350,45 +372,23 @@
     try{localStorage.setItem("pp_admin_bio_enabled","1");}catch(e){}
     unlock();
   }
+  window.onBiometricSuccess=function(){
+    var err=$("pinErr");
+    if(err)err.textContent="";
+    try{localStorage.setItem("pp_admin_bio_enabled","1");}catch(e){}
+    unlock();
+  };
+  window.onBiometricError=function(msg){
+    var err=$("pinErr");
+    if(err&&msg)err.textContent=msg;
+  };
   function tryBioLogin(){
     var err=$("pinErr");
-    var bioOn=false;
-    try{bioOn=localStorage.getItem("pp_admin_bio_enabled")==="1";}catch(e){}
-    if(!bioOn){
-      err.textContent="ആദ്യം ഒരു തവണ പാസ്‌വേഡ് നൽകി ലോഗിൻ ചെയ്യുക; തുടർന്ന് ഫിംഗർപ്രിന്റ് ഉപയോഗിച്ച് തുറക്കാം.";
-      return;
-    }
-    var P=(window.Capacitor&&window.Capacitor.Plugins)||{};
-    var ba=P.BiometricAuth;
-    var nb=P.NativeBiometric;
-    if(ba&&typeof ba.authenticate==="function"){
+    if(window.AndroidBiometric&&typeof window.AndroidBiometric.authenticate==="function"){
       err.textContent="";
-      ba.authenticate({
-        reason:"Admin പുടവനാട് തുറക്കാൻ ഫിംഗർപ്രിന്റ് നൽകുക",
-        cancelTitle:"റദ്ദാക്കുക",
-        allowDeviceCredential:true,
-        iosFallbackTitle:"പാസ്‌വേഡ് ഉപയോഗിക്കുക",
-        androidTitle:"Admin പുടവനാട്",
-        androidSubtitle:"ഫിംഗർപ്രിന്റ് പരിശോധന"
-      }).then(function(){
-        unlock();
-      }).catch(function(e){
-        err.textContent="ഫിംഗർപ്രിന്റ് സ്ഥിരീകരിക്കാനായില്ല. പാസ്‌വേഡ് ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക.";
-      });
-      return;
-    }
-    if(nb&&typeof nb.verifyIdentity==="function"){
-      err.textContent="";
-      nb.verifyIdentity({
-        reason:"Admin പുടവനാട് തുറക്കാൻ ഫിംഗർപ്രിന്റ് നൽകുക",
-        title:"Admin പുടവനാട്",
-        subtitle:"ഫിംഗർപ്രിന്റ് പരിശോധന",
-        description:"തുറക്കാൻ വിരലടയാളം നൽകുക"
-      }).then(function(){
-        unlock();
-      }).catch(function(){
-        err.textContent="ഫിംഗർപ്രിന്റ് സ്ഥിരീകരിക്കാനായില്ല. പാസ്‌വേഡ് ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക.";
-      });
+      try{window.AndroidBiometric.authenticate();}catch(e){
+        err.textContent="ഫിംഗർപ്രിന്റ് തുറക്കാനായില്ല. പാസ്‌വേഡ് ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക.";
+      }
       return;
     }
     err.textContent="ഈ ഉപകരണത്തിൽ ഫിംഗർപ്രിന്റ് ലഭ്യമല്ല. പാസ്‌വേഡ് ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക.";
@@ -396,6 +396,12 @@
   $("pinBtn").onclick=tryLogin;
   $("bioBtn").onclick=tryBioLogin;
   $("pinIn").addEventListener("keydown",function(e){if(e.key==="Enter")tryLogin();});
+  // Auto-open native BiometricPrompt on launch if available and still locked
+  setTimeout(function(){
+    if(!$("gate").hidden&&window.AndroidBiometric&&typeof window.AndroidBiometric.authenticate==="function"){
+      tryBioLogin();
+    }
+  },450);
   $("btnLogout").onclick=function(){
     try{sessionStorage.removeItem("pp_admin_pwa_ok");}catch(e){}
     $("app").hidden=true;
