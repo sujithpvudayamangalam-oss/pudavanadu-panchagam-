@@ -4284,11 +4284,40 @@ function ppParseMlDates(txt){
   }
   return out;
 }
+var PP_BASE_TE=null,PP_BASE_PH=null;
+function ppResetSheetEntries(){
+  if(typeof TE!=="undefined"&&TE){
+    if(!PP_BASE_TE){PP_BASE_TE=Object.assign({},TE)}
+    else{
+      Object.keys(TE).forEach(function(k){delete TE[k]});
+      Object.keys(PP_BASE_TE).forEach(function(k){TE[k]=PP_BASE_TE[k]});
+    }
+  }
+  if(typeof PH!=="undefined"&&Array.isArray(PH)){
+    if(!PP_BASE_PH){PP_BASE_PH=JSON.parse(JSON.stringify(PH))}
+    else{
+      PH.length=0;
+      JSON.parse(JSON.stringify(PP_BASE_PH)).forEach(function(g){PH.push(g)});
+    }
+  }
+  if(typeof DATA!=="undefined"&&DATA){
+    if(Array.isArray(DATA.PU)){
+      DATA.PU=DATA.PU.filter(function(x){return !(x&&(x.approved||x._ppSheet))});
+    }
+    if(Array.isArray(DATA.XS)){
+      DATA.XS=DATA.XS.filter(function(x){return !(x&&x._ppSheet)});
+    }
+  }
+  if(typeof SV_USER!=="undefined"&&Array.isArray(SV_USER)){
+    SV_USER=SV_USER.filter(function(x){return !(x&&x.id&&String(x.id).indexOf("pp_sh_")===0)});
+    try{if(typeof svSave==="function")svSave()}catch(e){}
+  }
+}
 var _ppOrigApply=ppApplyApproved;
 ppApplyApproved=function(rows){
-  if(typeof _ppOrigApply==="function")_ppOrigApply(rows);
-  if(!Array.isArray(rows)||!rows.length)return;
-  var teCh=false,puCh=false,xsCh=false;
+  ppResetSheetEntries();
+  if(!Array.isArray(rows))rows=[];
+  if(rows.length&&typeof _ppOrigApply==="function")_ppOrigApply(rows);
   rows.forEach(function(r){
     if(!r)return;
     var st=String(r.status||r.Status||"").toLowerCase().trim();
@@ -4307,47 +4336,45 @@ ppApplyApproved=function(rows){
       var k=(m-1)+"-"+d,txt=nm+(det?" ("+det+")":"");
       if(typeof TE!=="undefined"&&(!TE[k]||TE[k].indexOf(nm)<0)){
         TE[k]=TE[k]?TE[k]+", "+txt:txt;
-        teCh=true;
       }
     }else if(isK){
       var fullDet=det;
       if(dTxt&&dTxt.indexOf("കളിയാട്ടം")>=0)fullDet=(fullDet?fullDet+" | ":"")+dTxt;
       if(typeof DATA!=="undefined"&&Array.isArray(DATA.PU)){
         if(!DATA.PU.some(function(x){return +x.m===m&&+x.d===d&&x.n===nm})){
-          DATA.PU.push({m:m,d:d,n:nm,t:fullDet,l:"",approved:true});
-          puCh=true;
+          DATA.PU.push({m:m,d:d,n:nm,t:fullDet,l:"",approved:true,_ppSheet:true});
         }
       }
       if(typeof TE!=="undefined"){
         var pk=(m-1)+"-"+d,ptxt="🔥 പുത്തരി: "+nm+(det?" ("+det+")":"");
         if(!TE[pk]||TE[pk].indexOf(nm)<0){
           TE[pk]=TE[pk]?TE[pk]+", "+ptxt:ptxt;
-          teCh=true;
         }
         if(parsed.length>1){
           var m2=parsed[1].m,d2=parsed[1].d,pk2=(m2-1)+"-"+d2;
           var ptxt2="🔥 കളിയാട്ടം / തെയ്യാടിക്കൽ: "+nm+(det?" ("+det+")":"");
           if(!TE[pk2]||TE[pk2].indexOf(nm)<0){
             TE[pk2]=TE[pk2]?TE[pk2]+", "+ptxt2:ptxt2;
-            teCh=true;
           }
         }
       }
     }else if(tp==="swaroopam"){
       if(typeof DATA!=="undefined"&&Array.isArray(DATA.XS)){
         if(!DATA.XS.some(function(x){return +x.m===m&&+x.d===d&&x.n===nm})){
-          DATA.XS.push({m:m,d:d,n:nm,p:det,t:det,l:""});
-          xsCh=true;
+          DATA.XS.push({m:m,d:d,n:nm,p:det,t:det,l:"",_ppSheet:true});
         }
       }
     }
   });
-  if(teCh||puCh||xsCh){
-    try{if(typeof drawM==="function")drawM()}catch(e){}
-    try{if(puCh&&$("pu")&&typeof pul==="function")pul()}catch(e){}
-    try{if(xsCh&&$("xs")&&typeof xsl==="function")xsl()}catch(e){}
-  }
+  try{if(typeof drawM==="function")drawM()}catch(e){}
+  try{if($("pu")&&typeof pul==="function")pul()}catch(e){}
+  try{if($("xs")&&typeof xsl==="function")xsl()}catch(e){}
+  try{if($("sv")&&typeof svRender==="function")svRender()}catch(e){}
+  try{if($("pl")&&typeof phl==="function")phl()}catch(e){}
 };
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden&&typeof ppSyncFromSheet==="function")ppSyncFromSheet(true);
+});
 ppRenderDailyThought();
 
 ppSyncFromSheet();
