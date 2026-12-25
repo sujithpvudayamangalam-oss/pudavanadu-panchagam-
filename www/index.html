@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ml"><head><meta charset="utf-8"><meta name="theme-color" content="#4a090c"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>പുടവനാട് പഞ്ചാംഗം 2027</title><style id="css">[hidden]{display:none!important}
+<html lang="ml"><head><meta charset="utf-8"><meta name="theme-color" content="#4a090c"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>പുടവനാട് പഞ്ചാംഗം 2027</title><style id="css">[hidden]{display:none!important}#adm,.adm{display:none!important}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--card:#fff;--ink:#1c1c1c;--muted:#777;--red:#d9342b;--pink:#fdeaea;--teal:#5cc6b8;--line:#cfcfcf}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15110f;--card:#1f1a17;--ink:#f1e9e2;--muted:#a99d93;--red:#ff6a5e;--pink:#2c1b1a;--teal:#2f8f83;--line:#4a403a}}
 :root[data-theme="dark"]{--bg:#15110f;--card:#1f1a17;--ink:#f1e9e2;--muted:#a99d93;--red:#ff6a5e;--pink:#2c1b1a;--teal:#2f8f83;--line:#3a312c}
@@ -4428,24 +4428,35 @@ function nzb(a){var r=function(t,z){var lt=LMAP("nk",t);if(lt===t)lt=thFmt(t);re
   function isUdma(t){t=String(t||"");for(var i=0;i<FN_KW.length;i++)if(t.indexOf(FN_KW[i])>=0)return true;return false}
   var FN_KSD=["കാസർഗോഡ്","കാസർകോട്","Kasaragod","കാഞ്ഞങ്ങാട്","നീലേശ്വരം"];
   function isKsd(t){t=String(t||"");for(var i=0;i<FN_KSD.length;i++)if(t.indexOf(FN_KSD[i])>=0)return true;return false}
+  function fnShuffle(a){
+    a=a.slice();
+    for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}
+    return a;
+  }
+  function fnTodayMl(){
+    try{
+      var n=new Date(),m=n.getMonth(),d=n.getDate();
+      var mm=(typeof mp==="function")?mp(m,d):null;
+      var ast=(typeof astro==="function")?astro(m,d):null;
+      if(mm&&ast&&ast.n)return"ഇന്ന്: "+mm[1]+" "+mm[0]+" • നക്ഷത്രം: "+ast.n;
+      return n.toLocaleDateString("ml-IN",{weekday:"long",day:"numeric",month:"long"});
+    }catch(e){return""}
+  }
   function fnSort(arr){
-    var p=[],k=[],g=[],seen={};
+    var all=[],seen={};
     (arr||[]).forEach(function(it){
       if(!it||!it.title)return;
       var ttl=String(it.title).trim();
       if(!ttl||seen[ttl])return;
       seen[ttl]=1;
-      var pri=it.rank===1||isUdma(ttl)||(it.priority===true&&!isKsd(ttl));
-      var ksd=!pri&&(it.rank===2||isKsd(ttl));
-      var o={title:ttl,link:String(it.link||"").trim(),source:String(it.source||"").trim(),priority:pri,rank:pri?1:(ksd?2:3)};
-      if(pri)p.push(o);else if(ksd)k.push(o);else g.push(o);
+      all.push({title:ttl,link:String(it.link||"").trim(),source:String(it.source||"").trim(),priority:isUdma(ttl)});
     });
-    return p.concat(k,g).slice(0,25);
+    return fnShuffle(all).slice(0,15);
   }
   function fnRender(msg){
     var tr=document.getElementById("fn_track");if(!tr)return;
     if(!FN_ITEMS.length){
-      var txt=escH(msg||"ഉദുമ • കാസർഗോഡ് • കാഞ്ഞങ്ങാട് ലൈവ് വാർത്തകൾ ലഭിക്കുന്നു...");
+      var txt=escH(msg||fnTodayMl());
       var one='<span class="fn-set"><span class="fn-it" style="cursor:default">'+txt+'</span><span class="fn-sep"></span></span>';
       tr.innerHTML=one+one;
       tr.style.animationDuration="58s";
@@ -4539,13 +4550,13 @@ function nzb(a){var r=function(t,z){var lt=LMAP("nk",t);if(lt===t)lt=thFmt(t);re
         fnRender();
         if(manual){fnPtr("✓ "+FN_ITEMS.length+" വാർത്തകൾ പുതുക്കി",true);setTimeout(function(){fnPtr("",false)},1500)}
       }else{
-        if(!FN_ITEMS.length)fnRender("ഉദുമ • പാലക്കുന്ന് • കാസർഗോഡ് ലൈവ് വാർത്തകൾ ലഭ്യമല്ല");
+        if(!FN_ITEMS.length)fnRender(fnTodayMl());
         if(manual)fnPtr("",false);
       }
     }).catch(function(){
       FN_BUSY=false;
       if(rf)rf.classList.remove("spin");
-      if(!FN_ITEMS.length)fnRender("ഓഫ്‌ലൈൻ — ഇന്റർനെറ്റ് ഓണാക്കി താഴേക്ക് വലിക്കുക");
+      if(!FN_ITEMS.length)fnRender(fnTodayMl());
       if(manual){fnPtr("⚠ വാർത്തകൾ ലഭിച്ചില്ല (ഓഫ്‌ലൈൻ)",true);setTimeout(function(){fnPtr("",false)},2000)}
     });
   };
