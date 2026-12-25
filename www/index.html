@@ -3459,7 +3459,6 @@ function netTgl(){
 // AIR Kannur 101.5 FM Live Radio Toggle (Always OFF/Muted on app open)
 // Uses hls.js for direct in-app playback of official AIR HLS (.m3u8) streams
 // =========================================================================
-var AIR_PORTAL_URL="https://akashvani.gov.in/radio/live.php";
 var AIR_STREAM_URLS=[
   "https://air.pc.cdn.bitgravity.com/air/live/pbaudio022/playlist.m3u8",
   "https://air.pc.cdn.bitgravity.com/air/live/pbaudio032/playlist.m3u8"
@@ -3488,23 +3487,25 @@ function airStop(silent){
   if(!silent&&typeof netToast==="function")netToast("🔇 ആകാശവാണി കണ്ണൂർ നിർത്തി");
 }
 function airShowFallback(msg){
+  var txt=msg||"റേഡിയോ സ്ട്രീം ഇപ്പോൾ ലഭ്യമല്ല";
+  if(typeof netToast==="function"){netToast(txt);return}
   var t=$("pp_air_fb");
   if(!t){
     t=document.createElement("div");
     t.id="pp_air_fb";
-    t.style.cssText="position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:1100;background:rgba(20,20,20,.95);color:#fff;padding:10px 14px;border-radius:14px;font-size:12.5px;max-width:320px;width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:space-between;gap:10px";
+    t.style.cssText="position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:1100;background:rgba(20,20,20,.95);color:#fff;padding:9px 14px;border-radius:999px;font-size:12.5px;max-width:300px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.4)";
     document.body.appendChild(t);
   }
-  t.innerHTML='<span>'+esc(msg)+'</span><a href="'+AIR_PORTAL_URL+'" target="_blank" rel="noopener" style="background:#7c1d24;color:#fff;text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:700;font-size:11.5px;white-space:nowrap">തുറക്കുക</a>';
-  t.style.display="flex";
+  t.textContent=txt;
+  t.style.display="block";
   clearTimeout(window.__ppAirFbT);
-  window.__ppAirFbT=setTimeout(function(){t.style.display="none"},6000);
+  window.__ppAirFbT=setTimeout(function(){t.style.display="none"},3000);
 }
 function airPlayAt(idx){
   if(!AIR_ON)return;
   if(idx>=AIR_STREAM_URLS.length){
     airStop(true);
-    airShowFallback("സ്ട്രീം ഇപ്പോൾ ലഭ്യമല്ല. ഔദ്യോഗിക പോർട്ടൽ തുറക്കുക:");
+    airShowFallback("റേഡിയോ സ്ട്രീം ഇപ്പോൾ ലഭ്യമല്ല");
     return;
   }
   var url=AIR_STREAM_URLS[idx];
@@ -3539,14 +3540,14 @@ function airPlayAt(idx){
     if(p&&typeof p.catch==="function")p.catch(function(){next()});
   }else{
     airStop(true);
-    airShowFallback("ഈ ബ്രൗസർ HLS പിന്തുണയ്ക്കുന്നില്ല. ഔദ്യോഗിക പോർട്ടൽ തുറക്കുക:");
+    airShowFallback("റേഡിയോ സ്ട്രീം ഇപ്പോൾ ലഭ്യമല്ല");
   }
 }
 function airTgl(){
   if(AIR_ON){airStop(false);return}
   if(window.PP_OFFLINE){
     airStop(true);
-    airShowFallback("ഓഫ്‌ലൈൻ മോഡ് ഓൺ ആണ്. റേഡിയോ കേൾക്കാൻ ഡാറ്റ ഓൺ ചെയ്യുക.");
+    airShowFallback("റേഡിയോ സ്ട്രീം ഇപ്പോൾ ലഭ്യമല്ല");
     return;
   }
   AIR_ON=true;
