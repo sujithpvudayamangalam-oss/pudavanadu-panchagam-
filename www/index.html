@@ -3957,10 +3957,10 @@ function ppEnsureFestDlg(){
   d.style.cssText="position:fixed;inset:0;z-index:1250;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px";
   var mopts="";for(var i=1;i<=12;i++)mopts+='<option value="'+i+'">'+MN[i-1]+'</option>';
   var kmList=["നവംബർ","ഡിസംബർ","ജനുവരി","ഫെബ്രുവരി","മാർച്ച്","ഏപ്രിൽ","മേയ്","ജൂൺ"];
-  var kmOpts='<option value="">മാസം</option>',kmOpts2='<option value="">തിരഞ്ഞെടുക്കേണ്ടതില്ല</option>';
-  for(var mi=0;mi<kmList.length;mi++){kmOpts+='<option value="'+kmList[mi]+'">'+kmList[mi]+'</option>';kmOpts2+='<option value="'+kmList[mi]+'">'+kmList[mi]+'</option>'}
-  var kdOpts='<option value="">തീയതി</option>',kdOpts2='<option value="">ഇല്ല</option>';
-  for(var di=1;di<=31;di++){kdOpts+='<option value="'+di+'">'+di+'</option>';kdOpts2+='<option value="'+di+'">'+di+'</option>'}
+  var kmOpts='<option value="">മാസം</option>';
+  for(var mi=0;mi<kmList.length;mi++)kmOpts+='<option value="'+kmList[mi]+'">'+kmList[mi]+'</option>';
+  var kdOpts='<option value="">തീയതി</option>';
+  for(var di=1;di<=31;di++)kdOpts+='<option value="'+di+'">'+di+'</option>';
   var kopts='<option value="">കഴക പരിധി തിരഞ്ഞെടുക്കുക</option>';
   for(var j=0;j<PP_KAZHAKAMS.length;j++)kopts+='<option value="'+esc(PP_KAZHAKAMS[j])+'">'+esc(PP_KAZHAKAMS[j])+'</option>';
   var inpCss="width:100%;box-sizing:border-box;margin-top:3px;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#f9f9f9);color:var(--ink,#1a1a1a);font-size:13px";
@@ -3973,10 +3973,8 @@ function ppEnsureFestDlg(){
     +'<label style="width:82px;font-size:12px;font-weight:700">തീയതി<input id="ppf_d" type="number" min="1" max="31" placeholder="1-31" style="'+inpCss+'"></label></div>'
     +'<div id="ppf_kul_dates" style="display:none;flex-direction:column;gap:8px">'
     +'<div><div style="font-size:12px;font-weight:700;margin-bottom:2px">പുതിയെടുക്കൽ (പുത്തരി) തീയതി</div>'
-    +'<div style="display:flex;gap:6px"><select id="ppf_km1" style="'+inpCss+';flex:1.4">'+kmOpts+'</select><select id="ppf_kd1" style="'+inpCss+';flex:1">'+kdOpts+'</select></div>'
-    +'<label style="display:block;font-size:11px;color:var(--muted,#666);margin-top:4px">രണ്ടാം ദിവസം (ഓപ്ഷണൽ)<select id="ppf_kd1b" style="'+inpCss+';margin-top:2px">'+kdOpts2+'</select></label></div>'
-    +'<div><div style="font-size:12px;font-weight:700;margin-bottom:2px">തെയ്യാട്ടിക്കൽ / തെയ്യം തീയതി (ഓപ്ഷണൽ)</div>'
-    +'<div style="display:flex;gap:6px"><select id="ppf_km2" style="'+inpCss+';flex:1.4">'+kmOpts2+'</select><select id="ppf_kd2" style="'+inpCss+';flex:1">'+kdOpts2+'</select></div></div></div>'
+    +'<div style="display:flex;gap:6px"><select id="ppf_km1" style="'+inpCss+';flex:1.4">'+kmOpts+'</select><select id="ppf_kd1" style="'+inpCss+';flex:1">'+kdOpts+'</select></div></div>'
+    +'<label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;cursor:pointer;padding:6px 8px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#f9f9f9)"><input type="checkbox" id="ppf_kt_chk" style="width:16px;height:16px;margin:0"><span>കളിയാട്ടം / തെയ്യാടിക്കൽ ഉണ്ട് (തൊട്ടടുത്ത ദിവസം)</span></label></div>'
     +'<label style="font-size:12px;font-weight:700"><span id="ppf_name_lbl">ക്ഷേത്രം / തറവാട് / വിശേഷത്തിന്റെ പേര്</span><input id="ppf_name" type="text" style="'+inpCss+'"></label>'
     +'<label id="ppf_kazh_wrap" style="display:none;font-size:12px;font-weight:700">ഏത് കഴക പരിധി<select id="ppf_kazh" onchange="ppToggleKazhOther()" style="'+inpCss+'">'+kopts+'</select></label>'
     +'<label id="ppf_kazh_other_wrap" style="display:none;font-size:12px;font-weight:700">കഴകത്തിന്റെ പേര്<input id="ppf_kazh_other" type="text" placeholder="കഴകത്തിന്റെ പേര് എഴുതുക" style="'+inpCss+'"></label>'
@@ -4023,9 +4021,7 @@ function ppOpenAddFestival(tp,m,d){
   $("ppf_d").value=d?String(d):"";
   $("ppf_km1").value="";
   $("ppf_kd1").value="";
-  $("ppf_kd1b").value="";
-  $("ppf_km2").value="";
-  $("ppf_kd2").value="";
+  $("ppf_kt_chk").checked=false;
   $("ppf_name").value="";
   $("ppf_kazh").value="";
   $("ppf_kazh_other").value="";
@@ -4051,9 +4047,7 @@ function ppOpenEditFestival(btn){
   $("ppf_d").value=String(btn.getAttribute("data-d")||"");
   $("ppf_km1").value="";
   $("ppf_kd1").value="";
-  $("ppf_kd1b").value="";
-  $("ppf_km2").value="";
-  $("ppf_kd2").value="";
+  $("ppf_kt_chk").checked=false;
   $("ppf_name").value=btn.getAttribute("data-name")||"";
   $("ppf_kazh").value="";
   $("ppf_kazh_other").value="";
@@ -4083,10 +4077,8 @@ function ppSubmitFestDlg(){
   };
   if(isK){
     var km1=($("ppf_km1").value||"").trim();
-    var kd1=($("ppf_kd1").value||"").trim();
-    var kd1b=($("ppf_kd1b").value||"").trim();
-    var km2=($("ppf_km2").value||"").trim();
-    var kd2=($("ppf_kd2").value||"").trim();
+    var kd1=+$("ppf_kd1").value||0;
+    var hasKt=$("ppf_kt_chk")&&$("ppf_kt_chk").checked;
     var kzSel=($("ppf_kazh").value||"").trim();
     var kzOth=($("ppf_kazh_other").value||"").trim();
     var kz=(kzSel==="മറ്റുള്ളവ (Other)")?(kzOth||"മറ്റുള്ളവ"):kzSel;
@@ -4096,9 +4088,17 @@ function ppSubmitFestDlg(){
       msg.textContent="ദയവായി പുത്തരി മാസം, തീയതി, തറവാടിന്റെ പേര് എന്നിവ നൽകുക.";
       return;
     }
-    var pTxt=km1+" "+kd1+(kd1b?", "+kd1b:"");
-    var dateParts=["പുത്തരി: "+pTxt];
-    if(km2&&kd2)dateParts.push("തെയ്യം: "+km2+" "+kd2);
+    var pTxt=km1+" "+kd1;
+    var dateTxt=pTxt;
+    if(hasKt){
+      var mOrder=["ജനുവരി","ഫെബ്രുവരി","മാർച്ച്","ഏപ്രിൽ","മേയ്","ജൂൺ","ജൂലൈ","ഓഗസ്റ്റ്","സെപ്റ്റംബർ","ഒക്ടോബർ","നവംബർ","ഡിസംബർ"];
+      var mDays=[31,28,31,30,31,30,31,31,30,31,30,31];
+      var mi=mOrder.indexOf(km1);
+      var nm2=km1,nd2=kd1+1;
+      if(mi>=0&&nd2>mDays[mi]){nd2=1;nm2=mOrder[(mi+1)%12]}
+      dateTxt=pTxt+" (കളിയാട്ടം / തെയ്യാടിക്കൽ: "+nm2+" "+nd2+")";
+    }
+    var dateParts=[dateTxt];
     var detParts=[];
     if(kz)detParts.push("കഴകം: "+kz);
     if(det)detParts.push("സ്ഥലം: "+det);
@@ -4140,6 +4140,35 @@ function ppSubmitFestDlg(){
     }
   });
 }
+function ppParseMlDates(txt){
+  var s=String(txt||""),out=[];
+  var ms=[
+    ["ജനുവരി",1],["january",1],["jan",1],
+    ["ഫെബ്രുവരി",2],["february",2],["feb",2],
+    ["മാർച്ച്",3],["march",3],["mar",3],
+    ["ഏപ്രിൽ",4],["april",4],["apr",4],
+    ["മേയ്",5],["മെയ്",5],["may",5],
+    ["ജൂൺ",6],["june",6],["jun",6],
+    ["ജൂലൈ",7],["july",7],["jul",7],
+    ["ഓഗസ്റ്റ്",8],["ആഗസ്റ്റ്",8],["august",8],["aug",8],
+    ["സെപ്റ്റംബർ",9],["september",9],["sep",9],
+    ["ഒക്ടോബർ",10],["october",10],["oct",10],
+    ["നവംബർ",11],["november",11],["nov",11],
+    ["ഡിസംബർ",12],["december",12],["dec",12]
+  ];
+  var lower=s.toLowerCase();
+  var re=/([a-zA-Z\u0D00-\u0D7F]+)\s*(\d{1,2})/g,mt;
+  while((mt=re.exec(s))!==null){
+    var mw=mt[1].toLowerCase(),dy=+mt[2];
+    if(dy<1||dy>31)continue;
+    for(var i=0;i<ms.length;i++){
+      if(mw.indexOf(ms[i][0])===0||lower.indexOf(ms[i][0])>=0&&mw===ms[i][0]){
+        out.push({m:ms[i][1],d:dy});break;
+      }
+    }
+  }
+  return out;
+}
 var _ppOrigApply=ppApplyApproved;
 ppApplyApproved=function(rows){
   if(typeof _ppOrigApply==="function")_ppOrigApply(rows);
@@ -4147,12 +4176,17 @@ ppApplyApproved=function(rows){
   var teCh=false,puCh=false,xsCh=false;
   rows.forEach(function(r){
     if(!r)return;
-    var st=String(r.status||r.Status||"").toLowerCase();
+    var st=String(r.status||r.Status||"").toLowerCase().trim();
     if(st&&st!=="approved")return;
     var tp=String(r.type||r.Type||r.section||r.Section||"").toLowerCase().trim();
+    var sub=String(r.subType||r.SubType||r.subtype||"").toLowerCase().trim();
+    var isK=(tp==="kulavan"||tp.indexOf("കുലവൻ")>=0||sub.indexOf("puthi")>=0);
     var m=+(r.month||r.Month||r.m||0),d=+(r.day||r.Day||r.d||0);
-    var nm=String(r.name||r.Name||"").trim();
-    var det=String(r.detail||r.Detail||r.place||r.Place||"").trim();
+    var dTxt=String(r.dateText||r.DateText||r.date||r.Date||"").trim();
+    var parsed=ppParseMlDates(dTxt);
+    if((m<1||m>12||d<1||d>31)&&parsed.length){m=parsed[0].m;d=parsed[0].d}
+    var nm=String(r.name||r.Name||r.tharavad||r.Tharavad||"").trim();
+    var det=String(r.details||r.Details||r.detail||r.Detail||r.place||r.Place||"").trim();
     if(!nm||m<1||m>12||d<1||d>31)return;
     if(tp==="pudavanadu"){
       var k=(m-1)+"-"+d,txt=nm+(det?" ("+det+")":"");
@@ -4160,11 +4194,28 @@ ppApplyApproved=function(rows){
         TE[k]=TE[k]?TE[k]+", "+txt:txt;
         teCh=true;
       }
-    }else if(tp==="kulavan"){
+    }else if(isK){
+      var fullDet=det;
+      if(dTxt&&dTxt.indexOf("കളിയാട്ടം")>=0)fullDet=(fullDet?fullDet+" | ":"")+dTxt;
       if(typeof DATA!=="undefined"&&Array.isArray(DATA.PU)){
         if(!DATA.PU.some(function(x){return +x.m===m&&+x.d===d&&x.n===nm})){
-          DATA.PU.push({m:m,d:d,n:nm,t:det,l:""});
+          DATA.PU.push({m:m,d:d,n:nm,t:fullDet,l:""});
           puCh=true;
+        }
+      }
+      if(typeof TE!=="undefined"){
+        var pk=(m-1)+"-"+d,ptxt="🔥 പുത്തരി: "+nm+(det?" ("+det+")":"");
+        if(!TE[pk]||TE[pk].indexOf(nm)<0){
+          TE[pk]=TE[pk]?TE[pk]+", "+ptxt:ptxt;
+          teCh=true;
+        }
+        if(parsed.length>1){
+          var m2=parsed[1].m,d2=parsed[1].d,pk2=(m2-1)+"-"+d2;
+          var ptxt2="🔥 കളിയാട്ടം / തെയ്യാടിക്കൽ: "+nm+(det?" ("+det+")":"");
+          if(!TE[pk2]||TE[pk2].indexOf(nm)<0){
+            TE[pk2]=TE[pk2]?TE[pk2]+", "+ptxt2:ptxt2;
+            teCh=true;
+          }
         }
       }
     }else if(tp==="swaroopam"){
