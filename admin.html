@@ -266,6 +266,7 @@
     <div class="tabs">
       <button class="tab on" data-tab="manage" type="button">📋 Approve / Delete</button>
       <button class="tab" data-tab="bulk" type="button">📥 Bulk Import (പത്ര ലിസ്റ്റ്)</button>
+      <button class="tab" data-tab="caledit" type="button">📅 കലണ്ടർ പ്ലേറ്റ് &amp; വിശേഷങ്ങൾ</button>
     </div>
   </header>
 
@@ -314,6 +315,42 @@
         </div>
         <div id="bulkRows"></div>
         <button id="btnBulkSend" class="btn-go" hidden type="button">✅ നേരിട്ട് Approve ചെയ്ത് ചേർക്കുക</button>
+      </div>
+    </section>
+
+    <!-- Tab 3: Calendar Plate & Events -->
+    <section id="tab-caledit" hidden>
+      <div class="bulk-box">
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:8px">📅 കലണ്ടർ പ്ലേറ്റ് &amp; വിശേഷങ്ങൾ</div>
+        <div style="display:flex;gap:6px;margin-bottom:8px">
+          <select id="ceYear" style="flex:1;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:#faf8f5;color:var(--ink);font-size:13px">
+            <option value="2027" selected>2027</option>
+            <option value="2026">2026</option>
+          </select>
+          <select id="ceMonth" style="flex:1.5;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:#faf8f5;color:var(--ink);font-size:13px">
+            <option value="1">ജനുവരി</option><option value="2">ഫെബ്രുവരി</option><option value="3">മാർച്ച്</option>
+            <option value="4">ഏപ്രിൽ</option><option value="5">മേയ്</option><option value="6">ജൂൺ</option>
+            <option value="7">ജൂലൈ</option><option value="8">ഓഗസ്റ്റ്</option><option value="9">സെപ്റ്റംബർ</option>
+            <option value="10">ഒക്ടോബർ</option><option value="11">നവംബർ</option><option value="12">ഡിസംബർ</option>
+          </select>
+          <select id="ceDay" style="flex:0.8;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:#faf8f5;color:var(--ink);font-size:13px"></select>
+        </div>
+        <input id="ceText" type="text" placeholder="പുതിയ വിശേഷം / തിരുത്തിയ വിശേഷം" style="width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:#faf8f5;color:var(--ink);font-size:13px;box-sizing:border-box;margin-bottom:8px">
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px">പ്ലേറ്റിന്റെ നിറം (Plate Color)</div>
+        <div id="ceColors" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+          <button type="button" class="ce-clr" data-clr="#FDE047" style="padding:8px;border:2px solid transparent;border-radius:9px;background:#FDE047;color:#111;font-size:12px;font-weight:800;cursor:pointer">മഞ്ഞ (Yellow)</button>
+          <button type="button" class="ce-clr" data-clr="#DC2626" style="padding:8px;border:2px solid transparent;border-radius:9px;background:#DC2626;color:#fff;font-size:12px;font-weight:800;cursor:pointer">ചുവപ്പ് (Red)</button>
+          <button type="button" class="ce-clr" data-clr="#16A34A" style="padding:8px;border:2px solid transparent;border-radius:9px;background:#16A34A;color:#fff;font-size:12px;font-weight:800;cursor:pointer">പച്ച (Green)</button>
+          <button type="button" class="ce-clr" data-clr="#2563EB" style="padding:8px;border:2px solid transparent;border-radius:9px;background:#2563EB;color:#fff;font-size:12px;font-weight:800;cursor:pointer">നീല (Blue)</button>
+          <button type="button" class="ce-clr" data-clr="#EA580C" style="padding:8px;border:2px solid transparent;border-radius:9px;background:#EA580C;color:#fff;font-size:12px;font-weight:800;cursor:pointer">ഓറഞ്ച് (Orange)</button>
+          <button type="button" class="ce-clr" data-clr="default" style="padding:8px;border:2px solid transparent;border-radius:9px;background:#1e1b18;color:#fff;font-size:11.5px;font-weight:800;cursor:pointer">കറുപ്പ് / ഒഴിവാക്കുക</button>
+        </div>
+        <button id="ceSaveBtn" class="btn-go" type="button" style="margin-top:0">സേവ് / അപ്‌ഡേറ്റ് ചെയ്യുക</button>
+        <div id="ceMsg" class="msg"></div>
+      </div>
+      <div style="margin-top:12px">
+        <div style="font-size:13px;font-weight:800;margin-bottom:6px">മാറ്റം വരുത്തിയ തീയതികൾ</div>
+        <div id="ceList"><div class="empty">മാറ്റം വരുത്തിയ തീയതികളൊന്നുമില്ല.</div></div>
       </div>
     </section>
   </main>
@@ -417,6 +454,8 @@
       var t=b.getAttribute("data-tab");
       $("tab-manage").hidden=(t!=="manage");
       $("tab-bulk").hidden=(t!=="bulk");
+      $("tab-caledit").hidden=(t!=="caledit");
+      if(t==="caledit")ceRenderList();
     };
   });
 
@@ -566,13 +605,84 @@
       .then(function(r){return r.json();})
       .then(function(d){
         ALL_ROWS=normalizeResponse(d);
+        CAL_OV=(d&&d.calendarOverrides&&typeof d.calendarOverrides==="object")?d.calendarOverrides:{};
         renderChips();
         renderList();
+        ceRenderList();
       })
       .catch(function(){
         $("listBox").innerHTML='<div class="empty">⚠ വിവരങ്ങൾ ലഭിച്ചില്ല. ഇന്റർനെറ്റ് കണക്ഷനും Google Apps Script URL-ഉം പരിശോധിക്കുക.</div>';
       });
   }
+
+  // Calendar Plate & Events Editor
+  var CAL_OV={};
+  var CE_COLOR="#FDE047";
+  (function(){
+    var dSel=$("ceDay");
+    if(dSel){for(var i=1;i<=31;i++){var o=document.createElement("option");o.value=String(i);o.textContent=String(i);dSel.appendChild(o);}}
+    document.querySelectorAll(".ce-clr").forEach(function(b){
+      b.onclick=function(){
+        CE_COLOR=b.getAttribute("data-clr")||"#FDE047";
+        document.querySelectorAll(".ce-clr").forEach(function(x){x.style.borderColor="transparent";x.style.boxShadow="none";});
+        b.style.borderColor="#111";b.style.boxShadow="0 0 0 2px #fff inset";
+      };
+    });
+    var first=document.querySelector('.ce-clr[data-clr="#FDE047"]');
+    if(first){first.style.borderColor="#111";first.style.boxShadow="0 0 0 2px #fff inset";}
+  })();
+  function cePad(n){return(n<10?"0":"")+n;}
+  function cePost(payload,cb){
+    fetch(SHEET_URL,{
+      method:"POST",mode:"no-cors",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(payload)
+    }).then(function(){cb(true);}).catch(function(){cb(false);});
+  }
+  function ceRenderList(){
+    var box=$("ceList");if(!box)return;
+    var keys=Object.keys(CAL_OV||{}).filter(function(k){var v=CAL_OV[k];return v&&!v.hidden&&(v.text||v.color);}).sort();
+    if(!keys.length){box.innerHTML='<div class="empty">മാറ്റം വരുത്തിയ തീയതികളൊന്നുമില്ല.</div>';return;}
+    box.innerHTML=keys.map(function(k){
+      var v=CAL_OV[k],bg=v.color||"#1e1b18",fg=(bg==="#FDE047")?"#111":"#fff";
+      return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;margin-bottom:6px;background:var(--card);border:1px solid var(--line);border-radius:10px">'
+        +'<div style="min-width:0;flex:1"><span style="display:inline-block;padding:2px 6px;border-radius:5px;background:'+esc(bg)+';color:'+fg+';font-size:11px;font-weight:800;margin-right:6px">'+esc(k)+'</span>'
+        +'<span style="font-size:12.5px;font-weight:700">'+esc(v.text||"")+'</span></div>'
+        +'<button type="button" class="btn-del ce-rst" data-k="'+esc(k)+'" style="padding:5px 9px;font-size:11.5px;border-radius:8px;flex:0 0 auto">Reset / Delete</button></div>';
+    }).join("");
+    box.querySelectorAll(".ce-rst").forEach(function(btn){
+      btn.onclick=function(){
+        var k=btn.getAttribute("data-k");
+        btn.disabled=true;
+        cePost({type:"calendar_edit",dateKey:k,text:"",color:"",hidden:true},function(ok){
+          if(ok){delete CAL_OV[k];ceRenderList();toast("✓ Reset ചെയ്തു: "+k);}
+          else{btn.disabled=false;toast("⚠ പരാജയപ്പെട്ടു");}
+        });
+      };
+    });
+  }
+  if($("ceSaveBtn"))$("ceSaveBtn").onclick=function(){
+    var y=$("ceYear").value,m=+$("ceMonth").value,d=+$("ceDay").value;
+    var key=y+"-"+cePad(m)+"-"+cePad(d);
+    var txt=($("ceText").value||"").trim();
+    var isDef=(CE_COLOR==="default");
+    var msg=$("ceMsg"),btn=$("ceSaveBtn");
+    btn.disabled=true;
+    if(msg){msg.style.color="var(--muted)";msg.textContent="സേവ് ചെയ്യുന്നു...";}
+    var payload={type:"calendar_edit",dateKey:key,text:isDef?"":txt,color:isDef?"":CE_COLOR,hidden:isDef};
+    cePost(payload,function(ok){
+      btn.disabled=false;
+      if(ok){
+        if(isDef)delete CAL_OV[key];
+        else CAL_OV[key]={text:txt,color:CE_COLOR,hidden:false};
+        ceRenderList();
+        if(msg){msg.style.color="var(--ok)";msg.textContent="✓ സേവ് ചെയ്തു ("+key+")";}
+        toast("✓ കലണ്ടർ പ്ലേറ്റ് അപ്‌ഡേറ്റ് ചെയ്തു");
+      }else{
+        if(msg){msg.style.color="var(--del)";msg.textContent="⚠ സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല";}
+      }
+    });
+  };
   $("btnRefresh").onclick=function(){toast("പുതുക്കുന്നു...");loadAdminData();};
 
   function sendWidgetMsg(msg){
