@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#7c1d24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pudavanadu Admin">
+<title>Pudavanadu Admin PWA</title>
+<style>
+  :root{
+    --bg:#f6f3ee;
+    --card:#ffffff;
+    --ink:#1e1b18;
+    --muted:#6b6259;
+    --line:#e2d9cd;
+    --brand:#7c1d24;
+    --brand-2:#5c1419;
+    --gold:#c8962e;
+    --ok:#15803d;
+    --ok-bg:#dcfce7;
+    --warn:#b45309;
+    --warn-bg:#fef3c7;
+    --del:#b91c1c;
+    --del-bg:#fee2e2;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Malayalam",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none!important}
+  /* Login Gate */
+  #gate{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:linear-gradient(160deg,#4f1116 0%,#7c1d24 55%,#2b0b0e 100%);
+  }
+  .gate-card{
+    width:100%;
+    max-width:340px;
+    background:#fff;
+    border-radius:18px;
+    padding:24px 20px;
+    box-shadow:0 18px 45px rgba(0,0,0,.35);
+    text-align:center;
+  }
+  .gate-badge{
+    width:56px;height:56px;border-radius:50%;
+    background:linear-gradient(135deg,#7c1d24,#c8962e);
+    color:#fff;font-size:26px;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 12px;
+    box-shadow:0 6px 16px rgba(124,29,36,.35);
+  }
+  .gate-card h1{margin:0 0 4px;font-size:18px;color:var(--brand)}
+  .gate-card p{margin:0 0 16px;font-size:12.5px;color:var(--muted)}
+  .gate-in{
+    width:100%;padding:11px 12px;
+    border:1.5px solid var(--line);border-radius:12px;
+    font-size:15px;text-align:center;letter-spacing:2px;
+    background:#faf8f5;color:var(--ink);outline:none;
+  }
+  .gate-in:focus{border-color:var(--brand)}
+  .gate-btn{
+    width:100%;margin-top:12px;padding:11px;
+    border:0;border-radius:12px;
+    background:var(--brand);color:#fff;
+    font-size:14px;font-weight:700;cursor:pointer;
+  }
+  .gate-btn:active{background:var(--brand-2)}
+  .gate-err{min-height:18px;margin-top:8px;font-size:12px;color:var(--del);font-weight:600}
+
+  /* App Header */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:linear-gradient(135deg,#6f171e,#92252d);
+    color:#fff;
+    padding:12px 14px 10px;
+    box-shadow:0 2px 10px rgba(0,0,0,.18);
+  }
+  .hd-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .hd-title{font-size:16px;font-weight:800;letter-spacing:.2px}
+  .hd-sub{font-size:11px;opacity:.85;margin-top:1px}
+  .hd-acts{display:flex;gap:6px}
+  .hd-btn{
+    border:1px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.14);
+    color:#fff;border-radius:9px;
+    padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;
+  }
+  .hd-btn:active{background:rgba(255,255,255,.28)}
+  .tabs{display:flex;gap:6px;margin-top:10px}
+  .tab{
+    flex:1;padding:8px 6px;border:0;border-radius:10px;
+    background:rgba(255,255,255,.14);color:#fff;
+    font-size:12.5px;font-weight:700;cursor:pointer;
+  }
+  .tab.on{background:#fff;color:var(--brand)}
+
+  main{max-width:640px;margin:0 auto;padding:12px 12px 60px}
+
+  /* Stats & Filters */
+  .stats{display:flex;gap:6px;margin-bottom:10px}
+  .stat{
+    flex:1;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:8px;text-align:center;
+  }
+  .stat b{display:block;font-size:17px;color:var(--brand)}
+  .stat span{font-size:11px;color:var(--muted);font-weight:600}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    white-space:nowrap;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);
+    border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;
+  }
+  .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .st-row{display:flex;gap:6px;margin-bottom:10px}
+  .st-btn{
+    flex:1;padding:6px;border:1px solid var(--line);
+    background:var(--card);border-radius:9px;
+    font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;
+  }
+  .st-btn.on{border-color:var(--brand);color:var(--brand);background:#fdf2f3}
+
+  /* Cards */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:12px;
+    margin-bottom:10px;
+    box-shadow:0 2px 6px rgba(0,0,0,.04);
+  }
+  .card-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .badge{
+    display:inline-block;padding:2px 8px;border-radius:999px;
+    font-size:10.5px;font-weight:800;letter-spacing:.2px;
+  }
+  .b-cat{background:#efe8de;color:#5a4326}
+  .b-pend{background:var(--warn-bg);color:var(--warn)}
+  .b-app{background:var(--ok-bg);color:var(--ok)}
+  .card-nm{font-size:14.5px;font-weight:800;margin:2px 0;line-height:1.35}
+  .card-meta{font-size:12px;color:var(--muted);line-height:1.45;word-break:break-word}
+  .card-dt{font-size:12.5px;font-weight:700;color:var(--brand);margin:3px 0}
+  .card-acts{display:flex;gap:8px;margin-top:10px}
+  .btn-ok,.btn-del{
+    flex:1;padding:8px 10px;border:0;border-radius:10px;
+    font-size:12.5px;font-weight:800;cursor:pointer;
+  }
+  .btn-ok{background:var(--ok);color:#fff}
+  .btn-del{background:var(--del-bg);color:var(--del);border:1px solid #fecaca}
+  .btn-ok:disabled,.btn-del:disabled{opacity:.55;cursor:not-allowed}
+
+  .empty{
+    text-align:center;padding:30px 14px;color:var(--muted);
+    background:var(--card);border:1px dashed var(--line);border-radius:14px;
+    font-size:13px;
+  }
+
+  /* Bulk Import */
+  .bulk-box{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:12px;
+  }
+  .bulk-ta{
+    width:100%;min-height:150px;resize:vertical;
+    border:1.5px solid var(--line);border-radius:10px;
+    padding:10px;font-size:13px;line-height:1.5;
+    background:#faf8f5;color:var(--ink);font-family:inherit;
+  }
+  .bulk-ta:focus{outline:none;border-color:var(--brand)}
+  .bulk-row{display:flex;gap:8px;margin-top:8px}
+  .btn-pri{
+    flex:1;padding:10px;border:0;border-radius:10px;
+    background:#1d4ed8;color:#fff;font-size:13px;font-weight:700;cursor:pointer;
+  }
+  .btn-sec{
+    padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+    background:#f3efe9;color:var(--ink);font-size:12.5px;font-weight:700;cursor:pointer;
+  }
+  .btn-go{
+    width:100%;margin-top:10px;padding:11px;border:0;border-radius:11px;
+    background:var(--ok);color:#fff;font-size:13.5px;font-weight:800;cursor:pointer;
+  }
+  .btn-go:disabled{opacity:.55;cursor:not-allowed}
+  .b-item{
+    display:flex;gap:8px;align-items:flex-start;
+    padding:8px;margin-top:8px;
+    border:1px solid var(--line);border-radius:10px;background:#faf8f5;
+  }
+  .b-item input[type=checkbox]{margin-top:8px;width:18px;height:18px;accent-color:var(--ok)}
+  .b-fields{flex:1;display:flex;flex-direction:column;gap:5px}
+  .b-fields input{
+    width:100%;padding:6px 8px;border:1px solid var(--line);
+    border-radius:8px;font-size:12.5px;background:#fff;color:var(--ink);
+  }
+  .msg{font-size:12.5px;font-weight:700;margin-top:8px;min-height:18px;line-height:1.4}
+
+  /* Toast */
+  #toast{
+    position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
+    background:#1e1b18;color:#fff;padding:9px 16px;border-radius:999px;
+    font-size:12.5px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.3);
+    z-index:100;max-width:90vw;text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="gate-card">
+    <div class="gate-badge">🛡️</div>
+    <h1>Pudavanadu Admin</h1>
+    <p>അഡ്‌മിൻ പാസ്‌വേഡ് നൽകുക</p>
+    <input id="pinIn" class="gate-in" type="password" inputmode="text" placeholder="••••••••" autocomplete="current-password">
+    <button id="pinBtn" class="gate-btn" type="button">തുറക്കുക (Unlock)</button>
+    <div id="pinErr" class="gate-err"></div>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <div class="hd-top">
+      <div>
+        <div class="hd-title">Pudavanadu Admin PWA</div>
+        <div class="hd-sub">Approve • Delete • Bulk Import</div>
+      </div>
+      <div class="hd-acts">
+        <button class="hd-btn" id="btnRefresh" type="button">🔄 പുതുക്കുക</button>
+        <button class="hd-btn" id="btnLogout" type="button">Exit</button>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-tab="manage" type="button">📋 Approve / Delete</button>
+      <button class="tab" data-tab="bulk" type="button">📥 Bulk Import (പത്ര ലിസ്റ്റ്)</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Tab 1: Manage -->
+    <section id="tab-manage">
+      <div class="stats">
+        <div class="stat"><b id="stTotal">0</b><span>ആകെ</span></div>
+        <div class="stat"><b id="stPend" style="color:var(--warn)">0</b><span>Pending</span></div>
+        <div class="stat"><b id="stApp" style="color:var(--ok)">0</b><span>Approved</span></div>
+      </div>
+      <div class="chips" id="catChips"></div>
+      <div class="st-row">
+        <button class="st-btn on" data-st="All" type="button">എല്ലാം</button>
+        <button class="st-btn" data-st="Pending" type="button">⏳ Pending</button>
+        <button class="st-btn" data-st="Approved" type="button">✅ Approved</button>
+      </div>
+      <div id="listBox"><div class="empty">വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...</div></div>
+    </section>
+
+    <!-- Tab 2: Bulk Import -->
+    <section id="tab-bulk" hidden>
+      <div class="bulk-box">
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:4px">📥 പത്ര ലിസ്റ്റ് / വാട്സ്ആപ്പ് ലിസ്റ്റ് ഒട്ടിക്കുക</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">30-50 തറവാടുകളുടെ ലിസ്റ്റ് (തീയതിയും തറവാടിന്റെ പേരും) ഓരോ വരിയിലായി പേസ്റ്റ് ചെയ്യുക.</div>
+        <textarea id="bulkTa" class="bulk-ta" placeholder="ഉദാഹരണം:&#10;മാർച്ച് 12 - നെല്ലിക്കാ തറവാട്&#10;മാർച്ച് 14, 15 - പുത്തൻവീട് തറവാട്&#10;ഏപ്രിൽ 2 - മേലേവീട് തറവാട്"></textarea>
+        <div class="bulk-row">
+          <button id="btnParse" class="btn-pri" type="button">വേർതിരിക്കുക (Parse)</button>
+          <button id="btnBulkClear" class="btn-sec" type="button">ക്ലിയർ</button>
+        </div>
+        <div id="bulkMsg" class="msg"></div>
+        <div id="bulkTools" class="bulk-row" hidden>
+          <button id="btnSelAll" class="btn-sec" style="flex:1" type="button">☑ എല്ലാം ടിക്ക്</button>
+          <button id="btnSelNone" class="btn-sec" style="flex:1" type="button">☐ എല്ലാം മാറ്റുക</button>
+        </div>
+        <div id="bulkRows"></div>
+        <button id="btnBulkSend" class="btn-go" hidden type="button">✅ നേരിട്ട് Approve ചെയ്ത് ചേർക്കുക</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" hidden></div>
+
+<script>
+(function(){
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycbwAGBWPIiW1-bjEXlO6zm4hHfC04oSjQ8bZMLxkVzRrRXcpbj1QIOFspulZG_jko4dM/exec";
+  var DEF_PIN_H = "p_13671818";
+  var CATEGORIES = ["All","Kulavan","Swaroopam","Pudavanadu","Services","Contacts"];
+
+  function pinHash(p){
+    var s="pp2027:"+String(p||"").trim(),h1=2166136261,h2=5381,i,c;
+    for(i=0;i<s.length;i++){
+      c=s.charCodeAt(i);
+      h1=Math.imul(h1^c,16777619)>>>0;
+      h2=((h2<<5)+h2+c)>>>0;
+    }
+    return"p_"+((h1^h2)>>>0).toString(16);
+  }
+  function getPinH(){
+    try{return localStorage.getItem("pp_adm_pin")||DEF_PIN_H;}catch(e){return DEF_PIN_H;}
+  }
+  function $(id){return document.getElementById(id);}
+  function esc(s){
+    return String(s||"").replace(/[&<>"']/g,function(c){
+      return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  var toastT=null;
+  function toast(msg){
+    var el=$("toast");
+    el.textContent=msg;
+    el.hidden=false;
+    clearTimeout(toastT);
+    toastT=setTimeout(function(){el.hidden=true;},2400);
+  }
+
+  // Gate
+  function unlock(){
+    $("gate").hidden=true;
+    $("app").hidden=false;
+    try{sessionStorage.setItem("pp_admin_pwa_ok","1");}catch(e){}
+    loadAdminData();
+  }
+  function tryLogin(){
+    var v=($("pinIn").value||"").trim();
+    if(!v){$("pinErr").textContent="പാസ്‌വേഡ് നൽകുക.";return;}
+    if(pinHash(v)!==getPinH()){
+      $("pinErr").textContent="പാസ്‌വേഡ് തെറ്റാണ്. വീണ്ടും ശ്രമിക്കുക.";
+      return;
+    }
+    $("pinErr").textContent="";
+    unlock();
+  }
+  $("pinBtn").onclick=tryLogin;
+  $("pinIn").addEventListener("keydown",function(e){if(e.key==="Enter")tryLogin();});
+  $("btnLogout").onclick=function(){
+    try{sessionStorage.removeItem("pp_admin_pwa_ok");}catch(e){}
+    $("app").hidden=true;
+    $("gate").hidden=false;
+    $("pinIn").value="";
+  };
+
+  // Tabs
+  document.querySelectorAll(".tab").forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on");});
+      b.classList.add("on");
+      var t=b.getAttribute("data-tab");
+      $("tab-manage").hidden=(t!=="manage");
+      $("tab-bulk").hidden=(t!=="bulk");
+    };
+  });
+
+  // State
+  var ALL_ROWS=[];
+  var CUR_CAT="All";
+  var CUR_ST="All";
+
+  function normCat(sheetName, item){
+    var s=String(sheetName||item.sheet||item.section||item.type||"").toLowerCase();
+    if(s.indexOf("kulav")>=0||s.indexOf("കുലവ")>=0||s.indexOf("puthi")>=0)return "Kulavan";
+    if(s.indexOf("swar")>=0||s.indexOf("സ്വരൂപ")>=0)return "Swaroopam";
+    if(s.indexOf("puda")>=0||s.indexOf("പുടവ")>=0)return "Pudavanadu";
+    if(s.indexOf("serv")>=0||s.indexOf("സേവന")>=0)return "Services";
+    if(s.indexOf("cont")>=0||s.indexOf("phone")>=0||s.indexOf("നമ്പർ")>=0||s.indexOf("contact")>=0)return "Contacts";
+    return sheetName||"Other";
+  }
+
+  function normalizeResponse(d){
+    var out=[];
+    function pushItem(sheet, r, idx){
+      if(!r||typeof r!=="object")return;
+      var st=String(r.status||r.Status||"Pending").trim();
+      var stLow=st.toLowerCase();
+      var isApp=(stLow==="approved");
+      var rowNum=r.row||r.rowIndex||r._row||(idx+2);
+      var sh=r.sheet||r.Sheet||sheet||normCat(sheet,r);
+      out.push({
+        sheet:String(sh),
+        cat:normCat(sh,r),
+        row:rowNum,
+        status:isApp?"Approved":"Pending",
+        name:String(r.name||r.Name||r.tharavad||r.title||"").trim(),
+        dateText:String(r.dateText||r.date||r.Date||"").trim(),
+        detail:String(r.details||r.detail||r.Detail||"").trim(),
+        place:String(r.place||r.Place||r.kazhakam||"").trim(),
+        phone:String(r.phone||r.Phone||r.mobile||"").trim(),
+        raw:r
+      });
+    }
+    if(Array.isArray(d)){
+      d.forEach(function(r,i){pushItem(r&&r.sheet,r,i);});
+    }else if(d&&typeof d==="object"){
+      if(Array.isArray(d.data)){
+        d.data.forEach(function(r,i){pushItem(r&&r.sheet,r,i);});
+      }else if(Array.isArray(d.rows)){
+        d.rows.forEach(function(r,i){pushItem(r&&r.sheet,r,i);});
+      }else{
+        Object.keys(d).forEach(function(k){
+          if(Array.isArray(d[k])){
+            d[k].forEach(function(r,i){pushItem(k,r,i);});
+          }
+        });
+      }
+    }
+    return out;
+  }
+
+  function renderChips(){
+    $("catChips").innerHTML=CATEGORIES.map(function(c){
+      return '<button type="button" class="chip'+(CUR_CAT===c?' on':'')+'" data-c="'+esc(c)+'">'+esc(c==="All"?"എല്ലാം (All)":c)+'</button>';
+    }).join("");
+    $("catChips").querySelectorAll(".chip").forEach(function(b){
+      b.onclick=function(){CUR_CAT=b.getAttribute("data-c");renderChips();renderList();};
+    });
+  }
+
+  document.querySelectorAll(".st-btn").forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll(".st-btn").forEach(function(x){x.classList.remove("on");});
+      b.classList.add("on");
+      CUR_ST=b.getAttribute("data-st");
+      renderList();
+    };
+  });
+
+  function renderList(){
+    var pendCnt=0,appCnt=0;
+    ALL_ROWS.forEach(function(r){if(r.status==="Approved")appCnt++;else pendCnt++;});
+    $("stTotal").textContent=ALL_ROWS.length;
+    $("stPend").textContent=pendCnt;
+    $("stApp").textContent=appCnt;
+
+    var filtered=ALL_ROWS.filter(function(r){
+      if(CUR_CAT!=="All"&&r.cat!==CUR_CAT)return false;
+      if(CUR_ST!=="All"&&r.status!==CUR_ST)return false;
+      return true;
+    });
+    // Pending first
+    filtered.sort(function(a,b){
+      if(a.status===b.status)return 0;
+      return a.status==="Pending"?-1:1;
+    });
+
+    var box=$("listBox");
+    if(!filtered.length){
+      box.innerHTML='<div class="empty">ഈ വിഭാഗത്തിൽ വിവരങ്ങളൊന്നുമില്ല.</div>';
+      return;
+    }
+    box.innerHTML=filtered.map(function(r,idx){
+      var isP=(r.status==="Pending");
+      var meta=[];
+      if(r.place)meta.push("സ്ഥലം/കഴകം: "+r.place);
+      if(r.detail)meta.push(r.detail);
+      if(r.phone)meta.push("ഫോൺ: "+r.phone);
+      return '<div class="card">'
+        +'<div class="card-hd">'
+          +'<span class="badge b-cat">'+esc(r.cat)+'</span>'
+          +'<span class="badge '+(isP?'b-pend':'b-app')+'">'+(isP?'⏳ Pending':'✅ Approved')+'</span>'
+        +'</div>'
+        +'<div class="card-nm">'+esc(r.name||"(പേരില്ല)")+'</div>'
+        +(r.dateText?'<div class="card-dt">📅 '+esc(r.dateText)+'</div>':'')
+        +(meta.length?'<div class="card-meta">'+esc(meta.join(" • "))+'</div>':'')
+        +'<div class="card-meta" style="margin-top:4px;font-size:10.5px;opacity:.7">Sheet: '+esc(r.sheet)+' • Row: '+esc(r.row)+'</div>'
+        +'<div class="card-acts">'
+          +(isP?'<button type="button" class="btn-ok" data-act="approve" data-sh="'+esc(r.sheet)+'" data-row="'+esc(r.row)+'">✅ Approve</button>':'')
+          +'<button type="button" class="btn-del" data-act="delete" data-sh="'+esc(r.sheet)+'" data-row="'+esc(r.row)+'">🗑️ Delete</button>'
+        +'</div>'
+      +'</div>';
+    }).join("");
+
+    box.querySelectorAll("button[data-act]").forEach(function(btn){
+      btn.onclick=function(){
+        var act=btn.getAttribute("data-act");
+        var sh=btn.getAttribute("data-sh");
+        var row=btn.getAttribute("data-row");
+        if(act==="delete"&&!confirm("ഈ വിവരം പൂർണ്ണമായും ഒഴിവാക്കണോ? (Delete)"))return;
+        btn.disabled=true;
+        var url=SHEET_URL+"?action="+encodeURIComponent(act)+"&sheet="+encodeURIComponent(sh)+"&row="+encodeURIComponent(row)+"&t="+Date.now();
+        fetch(url,{cache:"no-store"})
+          .then(function(r){return r.text();})
+          .then(function(){
+            toast(act==="approve"?"✅ Approved!":"🗑️ Deleted!");
+            loadAdminData();
+          })
+          .catch(function(){
+            btn.disabled=false;
+            toast("⚠ പരാജയപ്പെട്ടു. ഇന്റർനെറ്റ് പരിശോധിക്കുക.");
+          });
+      };
+    });
+  }
+
+  function loadAdminData(){
+    $("listBox").innerHTML='<div class="empty">Google Sheet-ൽ നിന്ന് വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...</div>';
+    fetch(SHEET_URL+"?action=admin&t="+Date.now(),{cache:"no-store"})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        ALL_ROWS=normalizeResponse(d);
+        renderChips();
+        renderList();
+      })
+      .catch(function(){
+        $("listBox").innerHTML='<div class="empty">⚠ വിവരങ്ങൾ ലഭിച്ചില്ല. ഇന്റർനെറ്റ് കണക്ഷനും Google Apps Script URL-ഉം പരിശോധിക്കുക.</div>';
+      });
+  }
+  $("btnRefresh").onclick=function(){toast("പുതുക്കുന്നു...");loadAdminData();};
+
+  // Bulk Import
+  $("btnParse").onclick=function(){
+    var raw=($("bulkTa").value||"").split(/\r?\n/),out=[],i,line,parts,dt,nm;
+    for(i=0;i<raw.length;i++){
+      line=raw[i].trim().replace(/^\d+[\).\s]+/,"");
+      if(!line)continue;
+      parts=line.split(/\s*[-–—:|]\s*/);
+      if(parts.length>=2){dt=parts[0].trim();nm=parts.slice(1).join(" - ").trim();}
+      else{dt="";nm=line;}
+      if(!nm)continue;
+      out.push({d:dt,n:nm,k:"പാലക്കുന്ന് കഴകം"});
+    }
+    var box=$("bulkRows"),msg=$("bulkMsg"),send=$("btnBulkSend"),tools=$("bulkTools");
+    if(!out.length){
+      box.innerHTML="";send.hidden=true;tools.hidden=true;
+      msg.style.color="var(--del)";msg.textContent="വരികളൊന്നും കണ്ടെത്തിയില്ല.";
+      return;
+    }
+    box.innerHTML=out.map(function(it){
+      return '<div class="b-item">'
+        +'<input type="checkbox" class="b-chk" checked>'
+        +'<div class="b-fields">'
+          +'<input type="text" class="b-dt" value="'+esc(it.d)+'" placeholder="തീയതി (ഉദാ: മാർച്ച് 12)">'
+          +'<input type="text" class="b-nm" value="'+esc(it.n)+'" placeholder="തറവാടിന്റെ പേര്">'
+          +'<input type="text" class="b-kz" value="'+esc(it.k)+'" placeholder="കഴക പരിധി">'
+        +'</div></div>';
+    }).join("");
+    send.hidden=false;
+    tools.hidden=false;
+    msg.style.color="var(--ok)";
+    msg.textContent=out.length+" വരികൾ വേർതിരിച്ചു. ടിക്ക് ചെയ്തവ നേരിട്ട് Approve ചെയ്ത് ചേർക്കാം.";
+  };
+
+  $("btnBulkClear").onclick=function(){
+    $("bulkTa").value="";$("bulkRows").innerHTML="";
+    $("bulkMsg").textContent="";$("btnBulkSend").hidden=true;$("bulkTools").hidden=true;
+  };
+  $("btnSelAll").onclick=function(){
+    document.querySelectorAll("#bulkRows .b-chk").forEach(function(c){c.checked=true;});
+  };
+  $("btnSelNone").onclick=function(){
+    document.querySelectorAll("#bulkRows .b-chk").forEach(function(c){c.checked=false;});
+  };
+
+  $("btnBulkSend").onclick=function(){
+    var items=document.querySelectorAll("#bulkRows .b-item"),q=[];
+    items.forEach(function(el){
+      if(!el.querySelector(".b-chk").checked)return;
+      var dt=(el.querySelector(".b-dt").value||"").trim();
+      var nm=(el.querySelector(".b-nm").value||"").trim();
+      var kz=(el.querySelector(".b-kz").value||"").trim()||"പാലക്കുന്ന് കഴകം";
+      if(!nm)return;
+      q.push({
+        action:"Add",
+        type:"kulavan",
+        section:"kulavan",
+        subType:"Puthiyedukkal",
+        status:"Approved",
+        dateText:dt,
+        name:nm,
+        tharavad:nm,
+        kazhakam:kz,
+        details:"കഴകം: "+kz,
+        detail:"കഴകം: "+kz,
+        ts:new Date().toISOString()
+      });
+    });
+    var msg=$("bulkMsg"),btn=$("btnBulkSend");
+    if(!q.length){msg.style.color="var(--del)";msg.textContent="കുറഞ്ഞത് ഒരു വരിയെങ്കിലും ടിക്ക് ചെയ്യുക.";return;}
+    btn.disabled=true;
+    var done=0,okCnt=0;
+    function next(){
+      if(done>=q.length){
+        btn.disabled=false;
+        msg.style.color=okCnt===q.length?"var(--ok)":"var(--warn)";
+        msg.textContent="✅ "+okCnt+" / "+q.length+" എണ്ണം നേരിട്ട് Approve ചെയ്ത് ചേർത്തു!";
+        toast("✓ "+okCnt+" എണ്ണം ചേർത്തു");
+        loadAdminData();
+        return;
+      }
+      msg.style.color="var(--muted)";
+      msg.textContent="ചേർക്കുന്നു... ("+(done+1)+"/"+q.length+")";
+      fetch(SHEET_URL,{
+        method:"POST",
+        mode:"no-cors",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify(q[done])
+      }).then(function(){
+        okCnt++;done++;setTimeout(next,150);
+      }).catch(function(){
+        done++;setTimeout(next,150);
+      });
+    }
+    next();
+  };
+
+  renderChips();
+  try{if(sessionStorage.getItem("pp_admin_pwa_ok")==="1")unlock();}catch(e){}
+})();
+</script>
+</body>
+</html>

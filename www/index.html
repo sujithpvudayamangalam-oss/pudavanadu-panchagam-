@@ -3700,18 +3700,55 @@ function ppSubmitEditDlg(){
 }
 function ppApplyApproved(rows){
   if(!Array.isArray(rows)||!rows.length)return;
-  var svChanged=false,phChanged=false;
+  var svChanged=false,phChanged=false,puChanged=false;
+  var mNames=["ജനുവരി","ഫെബ്രുവരി","മാർച്ച്","ഏപ്രിൽ","മേയ്","ജൂൺ","ജൂലൈ","ഓഗസ്റ്റ്","സെപ്റ്റംബർ","ഒക്ടോബർ","നവംബർ","ഡിസംബർ"];
+  function parseMlDate(txt){
+    txt=String(txt||"").trim();
+    if(!txt)return null;
+    for(var mi=0;mi<mNames.length;mi++){
+      var idx=txt.indexOf(mNames[mi]);
+      if(idx>=0){
+        var rest=txt.slice(idx+mNames[mi].length);
+        var dm=rest.match(/(\d{1,2})/);
+        if(dm){var dd=+dm[1];if(dd>=1&&dd<=31)return{m:mi+1,d:dd}}
+      }
+    }
+    var nMatch=txt.match(/(\d{1,2})[\/\-](\d{1,2})/);
+    if(nMatch){var a=+nMatch[1],b=+nMatch[2];if(b>=1&&b<=12&&a>=1&&a<=31)return{m:b,d:a};if(a>=1&&a<=12&&b>=1&&b<=31)return{m:a,d:b}}
+    return null;
+  }
   rows.forEach(function(r){
     if(!r)return;
     var st=String(r.status||r.Status||"").toLowerCase();
     if(st&&st!=="approved")return;
-    var sec=String(r.section||r.Section||"");
-    var nm=String(r.name||r.Name||"").trim();
-    var ph=String(r.phone||r.Phone||"").trim();
-    var pl=String(r.place||r.Place||"").trim();
-    var det=String(r.detail||r.Detail||"").trim();
-    if(!nm||!ph)return;
-    if(sec.indexOf("സേവന")>=0||sec.toLowerCase().indexOf("service")>=0){
+    var sec=String(r.section||r.Section||r.type||r.sheet||"");
+    var secLow=sec.toLowerCase();
+    var nm=String(r.name||r.Name||r.tharavad||"").trim();
+    var ph=String(r.phone||r.Phone||r.mobile||"").trim();
+    var pl=String(r.place||r.Place||r.kazhakam||"").trim();
+    var det=String(r.details||r.detail||r.Detail||"").trim();
+    var dtTxt=String(r.dateText||r.date||r.Date||"").trim();
+    if(!nm)return;
+    if(secLow.indexOf("kulav")>=0||sec.indexOf("കുലവ")>=0||secLow.indexOf("puthi")>=0||String(r.subType||"").toLowerCase().indexOf("puthi")>=0){
+      if(typeof DATA!=="undefined"&&DATA&&Array.isArray(DATA.PU)){
+        var pd=parseMlDate(dtTxt);
+        var mm=+(r.m||r.month||(pd&&pd.m)||0);
+        var dd=+(r.d||r.day||(pd&&pd.d)||0);
+        if(mm>=1&&mm<=12&&dd>=1&&dd<=31){
+          var typ="പുതിയെടുക്കൽ";
+          if(dtTxt.indexOf("കളിയാട്ടം")>=0||dtTxt.indexOf("തെയ്യാടിക്കൽ")>=0)typ="പുതിയെടുക്കൽ / കളിയാട്ടം";
+          var loc=det||(pl?"കഴകം: "+pl:"");
+          var existsP=DATA.PU.some(function(e){return e&&e.m===mm&&e.d===dd&&String(e.n||"").trim()===nm});
+          if(!existsP){
+            DATA.PU.push({m:mm,d:dd,n:nm,t:typ,l:loc});
+            puChanged=true;
+          }
+        }
+      }
+      return;
+    }
+    if(!ph)return;
+    if(sec.indexOf("സേവന")>=0||secLow.indexOf("service")>=0){
       if(typeof SV_USER!=="undefined"&&Array.isArray(SV_USER)){
         var sid="pp_sh_"+String(r.id||nm+"_"+ph).replace(/\s+/g,"_");
         if(!SV_USER.some(function(x){return x.id===sid||(x.name===nm&&x.phone===ph)})){
@@ -3728,6 +3765,11 @@ function ppApplyApproved(rows){
       if(!exists){PH[gIdx][1].push([nm,[ph],det||""]);phChanged=true}
     }
   });
+  if(puChanged){
+    if(typeof saveColl==="function"){try{saveColl("pp_pu",DATA.PU)}catch(e){}}
+    try{if(typeof pul==="function")pul()}catch(e){}
+    try{if(typeof render==="function")render()}catch(e){}
+  }
   if(svChanged&&typeof svSave==="function"){svSave();try{if($("sv"))svRender()}catch(e){}}
   if(phChanged){try{if($("pl"))phl()}catch(e){}}
 }
