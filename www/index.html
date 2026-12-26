@@ -2884,7 +2884,13 @@ function xsMatchQ(e,q){
   }
   return false;
 }
+var PP_SWAROOPAMS=["അയ്യായിരം വട്ടംനാട്","മൂവായിരം വട്ടംനാട്","കുമ്പ്യാസീമ","അള്ളട സ്വരൂപം","കോലസ്വരൂപം","രണ്ടുതറ സ്വരൂപം","ചുഴലി സ്വരൂപം","അറയ്ക്കൽ സ്വരൂപം","കോട്ടയം സ്വരൂപം","കടത്തനാട് സ്വരൂപം","കുറുമ്പ്രനാട് സ്വരൂപം"];
+var PP_SW_CATS=["ക്ഷേത്രം","തറവാട്","കാവ്","കഴകം"];
+var XS_SW="",XS_CAT="";
+function xsMatchSw(e,sw){if(!sw)return true;var h=((e.sw||"")+" "+(e.n||"")+" "+(e.p||"")+" "+(e.t||""));return h.indexOf(sw)>=0}
+function xsMatchCat(e,ct){if(!ct)return true;var h=((e.cat||"")+" "+(e.n||"")+" "+(e.p||"")+" "+(e.t||""));return h.indexOf(ct)>=0}
 function xsSetMf(c){XS_MF=c;xsDrawList();var cs=document.querySelectorAll(".xs-chips button");cs.forEach(function(b){b.className=(b.getAttribute("data-m")===c?"on":"")})}
+function xsSetCat(c){XS_CAT=c;xsDrawList();var cs=document.querySelectorAll(".xs-cat-chips button");cs.forEach(function(b){b.className=(b.getAttribute("data-cat")===c?"on":"")})}
 function xsDrawList(){
   var lst=$("xs_list"),cnt=$("xs_cnt");if(!lst)return;
   var arr=DATA.XS.map(function(e,i){return{e:e,i:i}}).sort(function(x,y){
@@ -2892,7 +2898,7 @@ function xsDrawList(){
     var ay=y.e.sd||("2027-"+xsPad2(y.e.m)+"-"+xsPad2(y.e.d));
     return ax<ay?-1:(ax>ay?1:(x.e.n||"").localeCompare(y.e.n||""));
   });
-  var filt=arr.filter(function(o){return xsInChip(o.e,XS_MF)&&xsMatchQ(o.e,XS_Q)});
+  var filt=arr.filter(function(o){return xsInChip(o.e,XS_MF)&&xsMatchSw(o.e,XS_SW)&&xsMatchCat(o.e,XS_CAT)&&xsMatchQ(o.e,XS_Q)});
   if(cnt)cnt.textContent=filt.length+" / "+arr.length+" ഉത്സവങ്ങൾ";
   if(!filt.length){lst.innerHTML='<div class="vb" style="text-align:center">തിരഞ്ഞെടുത്ത ഫിൽറ്ററിൽ ഉത്സവങ്ങളൊന്നും കണ്ടെത്തിയില്ല</div>';return}
   var html=filt.map(function(o){
@@ -2921,7 +2927,9 @@ function xsl(){
     var n=DATA.XS.filter(function(e){return xsInChip(e,c[0])}).length;
     return'<button type="button" data-m="'+c[0]+'" class="'+(XS_MF===c[0]?'on':'')+'" onclick="xsSetMf(\''+c[0]+'\')">'+c[1]+' ('+n+')</button>';
   }).join("");
-  var lockBox='<div class="bx" style="text-align:center;margin:6px 0 10px"><div class="note" style="padding:2px 0 6px">ഇതര സ്വരൂപവിശേഷങ്ങൾ പൊതുജനങ്ങൾക്ക് നിർദ്ദേശിക്കാം. അഡ്മിൻ അപ്രൂവ് ചെയ്താലുടൻ ആപ്പിൽ അപ്‌ഡേറ്റ് ആകും.</div><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button type="button" class="pp-pub-btn" style="margin:0" onclick="ppOpenAddFestival(\'swaroopam\',0,0)">+ വിശേഷം ചേർക്കുക</button><button type="button" class="call" style="margin:0;padding:5px 12px;font-size:11.5px;border-radius:999px;width:auto" onclick="admClick()">🔓 അഡ്മിൻ തുറക്കുക</button></div></div>';
+  var swOpts='<option value="">എല്ലാ സ്വരൂപങ്ങളും (All Swaroopams)</option>'+PP_SWAROOPAMS.map(function(s){return'<option value="'+esc(s)+'"'+(XS_SW===s?' selected':'')+'>'+esc(s)+'</option>'}).join("");
+  var catHtml='<button type="button" data-cat="" class="'+(XS_CAT===""?'on':'')+'" onclick="xsSetCat(\'\')">എല്ലാം (All)</button>'+PP_SW_CATS.map(function(c){return'<button type="button" data-cat="'+esc(c)+'" class="'+(XS_CAT===c?'on':'')+'" onclick="xsSetCat(\''+c+'\')">'+esc(c)+'</button>'}).join("");
+  var lockBox='<div class="bx" style="text-align:center;margin:6px 0 10px"><div class="note" style="padding:2px 0 6px">ഇതര സ്വരൂപവിശേഷങ്ങൾ പൊതുജനങ്ങൾക്ക് നിർദ്ദേശിക്കാം. അഡ്മിൻ അപ്രൂവ് ചെയ്താലുടൻ ആപ്പിൽ അപ്‌ഡേറ്റ് ആകും.</div><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button type="button" class="pp-pub-btn" style="margin:0" onclick="ppOpenAddFestival(\'swaroopam\',0,0)">+ വിശേഷം ചേർക്കുക</button></div></div>';
   var admBtns='<div class="mrow" style="margin:6px 0 8px">'
     +'<button type="button" class="call" style="margin:0;font-size:13px" onclick="XSI=-1;XS_PANEL=(XS_PANEL===\'add\'?\'\':\'add\');xsl()">➕ വിശേഷം ചേർക്കുക</button>'
     +'<button type="button" class="cp" style="padding:7px 12px;font-weight:700" onclick="XSI=-1;XS_PANEL=(XS_PANEL===\'imp\'?\'\':\'imp\');xsl()">📄 ടെക്സ്റ്റിൽ നിന്ന് ചേർക്കുക</button>'
@@ -2934,12 +2942,15 @@ function xsl(){
     +'<div id="xs_msg"></div>'
     +addArea
     +'<div class="xs-search"><input id="xs_q" type="search" value="'+esc(XS_Q)+'" placeholder="ക്ഷേത്രം അല്ലെങ്കിൽ സ്ഥലം തിരയുക (Malayalam / English)"></div>'
+    +'<div style="margin:6px 0"><select id="xs_sw_f" style="width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--card,#fff);color:var(--ink,#1a1a1a);font-size:13px;font-weight:700">'+swOpts+'</select></div>'
+    +'<div class="xs-chips xs-cat-chips" style="margin-bottom:6px">'+catHtml+'</div>'
     +'<div class="xs-chips">'+chipHtml+'</div>'
     +'<div id="xs_cnt" class="xs-meta"></div>'
     +'<div id="xs_list"></div>'
     +bk
     +disc;
   var qi=$("xs_q");if(qi)qi.oninput=function(){XS_Q=this.value;xsDrawList()};
+  var sws=$("xs_sw_f");if(sws)sws.onchange=function(){XS_SW=this.value;xsDrawList()};
   xsDrawList();
 }
 function xsE(i){XSI=i;XS_PANEL='add';xsl();scrollTo(0,0)}
@@ -4096,6 +4107,10 @@ function ppEnsureFestDlg(){
     +'<label style="font-size:12px;font-weight:700"><span id="ppf_name_lbl">ക്ഷേത്രം / തറവാട് / വിശേഷത്തിന്റെ പേര്</span><input id="ppf_name" type="text" style="'+inpCss+'"></label>'
     +'<label id="ppf_kazh_wrap" style="display:none;font-size:12px;font-weight:700">ഏത് കഴക പരിധി<select id="ppf_kazh" onchange="ppToggleKazhOther()" style="'+inpCss+'">'+kopts+'</select></label>'
     +'<label id="ppf_kazh_other_wrap" style="display:none;font-size:12px;font-weight:700">കഴകത്തിന്റെ പേര്<input id="ppf_kazh_other" type="text" placeholder="കഴകത്തിന്റെ പേര് എഴുതുക" style="'+inpCss+'"></label>'
+    +'<div id="ppf_sw_wrap" style="display:none;flex-direction:column;gap:8px">'
+    +'<label style="font-size:12px;font-weight:700">സ്വരൂപം<select id="ppf_sw_sel" style="'+inpCss+'"><option value="">സ്വരൂപം തിരഞ്ഞെടുക്കുക</option>'+PP_SWAROOPAMS.map(function(s){return'<option value="'+esc(s)+'">'+esc(s)+'</option>'}).join("")+'</select></label>'
+    +'<label style="font-size:12px;font-weight:700">വിഭാഗം<select id="ppf_sw_cat" style="'+inpCss+'"><option value="">വിഭാഗം തിരഞ്ഞെടുക്കുക</option>'+PP_SW_CATS.map(function(c){return'<option value="'+esc(c)+'">'+esc(c)+'</option>'}).join("")+'</select></label>'
+    +'</div>'
     +'<label style="font-size:12px;font-weight:700">സ്ഥലം / കൂടുതൽ വിവരം (ഓപ്ഷണൽ)<input id="ppf_detail" type="text" style="'+inpCss+'"></label>'
     +'<label id="ppf_subname_wrap" style="display:none;font-size:12px;font-weight:700">നിർദ്ദേശിക്കുന്നയാളുടെ പേര്<input id="ppf_subname" type="text" style="'+inpCss+'"></label>'
     +'<label style="font-size:12px;font-weight:700"><span id="ppf_phone_lbl">നിർദ്ദേശിക്കുന്നയാളുടെ പേര് / ഫോൺ (ഓപ്ഷണൽ)</span><input id="ppf_phone" type="text" style="'+inpCss+'"></label>'
@@ -4114,11 +4129,12 @@ function ppToggleKazhOther(){
   ow.style.display=(sel.value==="മറ്റുള്ളവ (Other)")?"block":"none";
 }
 function ppSetFestMode(tp){
-  var isK=(tp==="kulavan");
+  var isK=(tp==="kulavan"),isS=(tp==="swaroopam");
   $("ppf_std_dates").style.display=isK?"none":"flex";
   $("ppf_kul_dates").style.display=isK?"flex":"none";
   $("ppf_kazh_wrap").style.display=isK?"block":"none";
   $("ppf_kazh_other_wrap").style.display="none";
+  var sww=$("ppf_sw_wrap");if(sww)sww.style.display=isS?"flex":"none";
   $("ppf_subname_wrap").style.display=isK?"block":"none";
   $("ppf_name_lbl").textContent=isK?"തറവാടിന്റെ പേര്":"ക്ഷേത്രം / തറവാട് / വിശേഷത്തിന്റെ പേര്";
   $("ppf_name").placeholder=isK?"ഉദാഹരണത്തിന്: നെല്ലിക്കാ തറവാട്":"";
@@ -4241,8 +4257,20 @@ function ppSubmitFestDlg(){
     payload.month=m;
     payload.day=d;
     payload.dateText=d+" "+MN[m-1];
-    payload.detail=det;
-    payload.details=det;
+    var fDet=det;
+    if(tp==="swaroopam"){
+      var swv=($("ppf_sw_sel")&&$("ppf_sw_sel").value||"").trim();
+      var scv=($("ppf_sw_cat")&&$("ppf_sw_cat").value||"").trim();
+      var sPts=[];
+      if(swv)sPts.push("സ്വരൂപം: "+swv);
+      if(scv)sPts.push("വിഭാഗം: "+scv);
+      if(det)sPts.push(det);
+      fDet=sPts.join(" | ");
+      if(swv)payload.swaroopam=swv;
+      if(scv)payload.category=scv;
+    }
+    payload.detail=fDet;
+    payload.details=fDet;
     payload.place=det;
     payload.phone=ph;
   }
