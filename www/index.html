@@ -532,7 +532,7 @@ function mp(m,d){return mal(m,d).split(" ")}
 var EN=["SUN","MON","TUE","WED","THU","FRI","SAT"],mo=0,dy=1,vw=1;
 
 var LANG="ml";
-try{var _sl=localStorage.getItem("pp_lang");if(_sl==="en"||_sl==="hi"||_sl==="kn"||_sl==="ml")LANG=_sl}catch(e){}
+try{var _sl=localStorage.getItem("pp_lang");if(_sl==="en"||_sl==="hi"||_sl==="kn"||_sl==="ta"||_sl==="ml")LANG=_sl}catch(e){}
 var TR_Q=[];
 function trReg(txt){var i=TR_Q.indexOf(txt);if(i<0){i=TR_Q.length;TR_Q.push(txt)}return i}
 function trGo(i){var t=TR_Q[i];if(!t)return;openExt("https://translate.google.com/?sl=ml&tl="+(LANG==="ml"?"en":LANG)+"&text="+encodeURIComponent(t)+"&op=translate")}
@@ -710,6 +710,23 @@ var I18N={
     wx_cred:"ಡೇಟಾ: Open-Meteo (ಉಚಿತ ಲೈವ್ ಹವಾಮಾನ). ಕ್ಯಾಲೆಂಡರ್ ಮತ್ತು ಪಂಚಾಂಗ 100% ಆಫ್‌ಲೈನ್ ಆಗಿವೆ.",
     wx_dirs:["ಉತ್ತರ","ಈಶಾನ್ಯ","ಪೂರ್ವ","ಆಗ್ನೇಯ","ದಕ್ಷಿಣ","ನೈಋತ್ಯ","ಪಶ್ಚಿಮ","ವಾಯುವ್ಯ"],
     wx_c_map:{0:"ಶುಭ್ರ ಆಕಾಶ",1:"ಬಹುತೇಕ ಶುಭ್ರ",2:"ಭಾಗಶಃ ಮೋಡ",3:"ಮೋಡ ಕವಿದ ವಾತಾವರಣ",45:"ಮಂಜು",48:"ದಟ್ಟ ಮಂಜು",51:"ತುಂತುರು ಮಳೆ",53:"ಸಣ್ಣ ಮಳೆ",55:"ಭಾರೀ ತುಂತುರು ಮಳೆ",56:"ಶೀತ ತುಂತುರು ಮಳೆ",57:"ಭಾರೀ ಶೀತ ತುಂತುರು",61:"ಸಣ್ಣ ಮಳೆ",63:"ಮಳೆ",65:"ಭಾರೀ ಮಳೆ",66:"ಶೀತ ಮಳೆ",67:"ಭಾರೀ ಶೀತ ಮಳೆ",71:"ಸಣ್ಣ ಹಿಮಪಾತ",73:"ಹಿಮಪಾತ",75:"ಭಾರೀ ಹಿಮಪಾತ",77:"ಆಲಿಕಲ್ಲು",80:"ಸಣ್ಣ ಮಳೆ",81:"ಮಳೆ",82:"ಭಾರೀ ಮಳೆ",85:"ಹಿಮ",86:"ಭಾರೀ ಹಿಮ",95:"ಗುಡುಗು ಸಹಿತ ಮಳೆ",96:"ಗುಡುಗು ಮತ್ತು ಆಲಿಕಲ್ಲು",99:"ಭಾರೀ ಬಿರುಗಾಳಿ ಮಳೆ",def:"ಹವಾಮಾನ"}
+  },
+  ta:{
+    name:"தமிழ்",sub:"Tamil",
+    kv:"கொல்ல வருடம் 1202 - 1203",
+    nav:{1:"மாதம்",5:"பற்றி",4:"விடுமுறை",8:"குலவன்",9:"ஸ்வரூபம்",10:"எனது",12:"ரயில் & பஸ்",11:"வானிலை",6:"தொலைபேசி",14:"சேவைகள்",15:"சந்தை",7:"சேர்"},
+    mn:["ஜனவரி","பிப்ரவரி","மார்ச்","ஏப்ரல்","மே","ஜூன்","ஜூலை","ஆகஸ்ட்","செப்டம்பர்","அக்டோபர்","நவம்பர்","டிசம்பர்"],
+    wd:["ஞாயிறு","திங்கள்","செவ்வாய்","புதன்","வியாழன்","வெள்ளி","சனி"],
+    wds:["ஞா","தி","செ","பு","வி","வெ","ச"],
+    mm:{"ധനു":"தனு","മകരം":"மகரம்","കുംഭം":"கும்பம்","മീനം":"மீனம்","മേടം":"மேஷம்","ഇടവം":"ரிஷபம்","മിഥുനം":"மிதுனம்","കർക്കടകം":"கடகம்","ചിങ്ങം":"சிம்மம்","കന്നി":"கன்னி","തുലാം":"துலாம்","വൃശ്ചികം":"விருச்சிகம்"},
+    hol_h:"அரசு விடுமுறைகள்",go_h:"பயன்பாட்டைப் பற்றி",ph_h:"முக்கிய எண்கள்",ph_ph:"தேடுக...",ph_nt:"முக்கிய தொலைபேசி எண்கள்",sr_ph:"தேடுக...",
+    fest:"திருவிழாக்கள் & விடுமுறை",spec:"சிறப்பு நாட்கள்",pu_ev:"புடவநாடு விசேஷங்கள்",no_m_ev:"இந்த மாதத்தில் சிறப்பு நிகழ்வுகள் இல்லை",
+    pu_h:"புதியெடுக்கல் (புத்தரி)",xs_h:"மற்ற ஸ்வரூப விசேஷங்கள்",my_h:"எனது நாட்கள்",close:"✕ மூடு",
+    ml_lbl:"மலையாள தேதி",shk_lbl:"சக வருடம்",sr_lbl:"சூரிய உதயம்",ss_lbl:"சூரிய அஸ்தமனம்",rg_lbl:"ராகு / குளிக காலம்",
+    gul:"குளிக காலம்",rah:"ராகு காலம்",oth_ev:"மற்ற நிகழ்வுகள்",no_oth:"நிகழ்வுகள் இல்லை",pu_lbl:"புத்தரி",
+    loc:"இடம்",my_ed:"திருத்து",my_del:"நீக்கு",my_empty:"தகவல்கள் இல்லை",my_add_day:"+ இந்த நாளில் சேர்",
+    sat2:"2-ம் சனி",sat4:"4-ம் சனி",tr_btn:"மொழிபெயர்",tr_nt:"",approx:"தோராய நேரம்",no_ev:"நிகழ்வுகள் இல்லை",soon_ev:"விரைவில் சேர்க்கப்படும்",
+    pdf_nt:"",wg_sum:"விட்ஜெட் அமைப்புகள்",lg_html:""
   }
 };
 function T(k){var L=I18N[LANG]||I18N.ml;return(L[k]!=null)?L[k]:((I18N.ml[k]!=null)?I18N.ml[k]:k)}
@@ -719,7 +736,7 @@ function wdL(i){return(T("wd")[i])||WD[i]}
 function wdsL(i){return(T("wds")[i])||WD[i]}
 function lngOpen(){if(typeof kqkHide==="function")kqkHide();if(typeof busHide==="function")busHide();
   var d=$("lng_dlg"),g=$("lng_grid");if(!d||!g)return;
-  g.innerHTML=["ml","en","hi","kn"].map(function(c){
+  g.innerHTML=["ml","en","kn","ta"].map(function(c){
     var o=I18N[c];
     return'<button class="lng-opt'+(LANG===c?' on':'')+'" onclick="setLang(\''+c+'\')">'+o.name+'<small>'+o.sub+'</small></button>';
   }).join("");
@@ -730,6 +747,7 @@ function setLang(c){
   if(!I18N[c])return;
   LANG=c;try{localStorage.setItem("pp_lang",c)}catch(e){}
   lngClose();applyLang();render();
+  if(typeof ppAutoTranslateDom==="function")setTimeout(ppAutoTranslateDom,180);
 }
 function applyLang(){
   document.documentElement.lang=LANG;
@@ -4416,7 +4434,47 @@ function pkc(){if(PKC)return PKC;PKC={};var s=1,m,d,k,p,r;for(m=0;m<12;m++)for(d
 function astro(m,d){var a=astro0(m,d),k=m+"-"+d,p=DATA.PD[k];if(p){a.nk=p[0];a.th=p[1];a.n=p[0][0][0];var q=pkc()[k],pv="";a.thl=q.map(function(x){var t=(x[2]&&x[2]!==pv?x[2]:"")+x[0];pv=x[2]||pv;return[t,x[1]]});a.tx=a.thl.map(function(x){return x[0]}).join(" / ")}var z=DATA.NZ[k];if(z){if(z[0]!=null&&a.nk)a.nk=[[a.nk[0][0],z[0]]].concat(a.nk.slice(1));if(z[1]!=null&&a.th)a.th=[[a.th[0][0],z[1]]].concat(a.th.slice(1));if(z[1]!=null&&a.thl)a.thl=[[a.thl[0][0],z[1]]].concat(a.thl.slice(1))}if(DATA.NK[k]){a.n=DATA.NK[k];a.nk=null}if(DATA.TH[k]){a.tx=DATA.TH[k];a.thl=null;a.th=null}return a}
 function fm(v){if(v==null)return"";var w=Math.floor(v),f=Math.round((v-w)*8);if(f===8){w++;f=0}return w+["","⅛","¼","⅜","½","⅝","¾","⅞"][f]}
 function btm(a){var n1=a.nk?a.nk[0]:[a.n,null],t1=a.th?a.th[0]:[a.tx||tn(a.t),null];return'<div class="bt"><span>'+esc(n1[0])+'<br>'+esc(t1[0])+'</span><span class="z">'+fm(n1[1])+'<br>'+fm(t1[1])+'</span></div>'}
-function thFmt(t){var s=String(t||""),L=LANG,kp={en:"Krishna Paksha",hi:"कृष्ण पक्ष",kn:"ಕೃಷ್ಣ ಪಕ್ಷ"},sp={en:"Shukla Paksha",hi:"शुक्ल पक्ष",kn:"ಶುಕ್ಲ ಪಕ್ಷ"};if(L==="ml")return s;s=s.replace("കൃഷ്ണപക്ഷം",kp[L]||"കൃഷ്ണപക്ഷം").replace("ശുക്ലപക്ഷം",sp[L]||"ശുക്ലപക്ഷം");var tm=I18N[L].tn||{};Object.keys(tm).forEach(function(k){if(s.indexOf(k)>=0)s=s.split(k).join(tm[k])});return s}
+function thFmt(t){var s=String(t||""),L=LANG,kp={en:"Krishna Paksha",hi:"कृष्ण पक्ष",kn:"ಕೃಷ್ಣ ಪಕ್ಷ",ta:"கிருஷ்ண பக்ஷம்"},sp={en:"Shukla Paksha",hi:"शुक्ल पक्ष",kn:"ಶುಕ್ಲ ಪಕ್ಷ",ta:"சுக்ல பக்ஷம்"};if(L==="ml")return s;s=s.replace("കൃഷ്ണപക്ഷം",kp[L]||"കൃഷ്ണപക്ഷം").replace("ശുക്ലപക്ഷം",sp[L]||"ശുക്ലപക്ഷം");var tm=(I18N[L]&&I18N[L].tn)||{};Object.keys(tm).forEach(function(k){if(s.indexOf(k)>=0)s=s.split(k).join(tm[k])});return s}
+var _ppTrBusy=false;
+function ppAutoTranslateDom(){
+  if(typeof LANG==="undefined"||LANG==="ml"||_ppTrBusy)return;
+  var lang=LANG,ck="pp_tr_cache_"+lang,cache={};
+  try{var raw=localStorage.getItem(ck);if(raw)cache=JSON.parse(raw)||{}}catch(e){}
+  var re=/[\u0D00-\u0D7F]/;
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false);
+  var nodes=[],need={},n;
+  while((n=walker.nextNode())){
+    var p=n.parentNode;if(!p)continue;
+    var tag=(p.tagName||"").toUpperCase();
+    if(tag==="SCRIPT"||tag==="STYLE"||tag==="TEXTAREA"||tag==="INPUT")continue;
+    if(p.id==="lng_grid"||p.classList&&p.classList.contains("lng-opt"))continue;
+    var txt=(n.nodeValue||"").trim();
+    if(!txt||!re.test(txt))continue;
+    if(cache[txt]){n.nodeValue=n.nodeValue.replace(txt,cache[txt]);continue}
+    nodes.push({n:n,t:txt});need[txt]=1;
+  }
+  var uniq=Object.keys(need).slice(0,40);
+  if(!uniq.length)return;
+  _ppTrBusy=true;
+  Promise.all(uniq.map(function(txt){
+    var url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=ml&tl="+encodeURIComponent(lang)+"&dt=t&q="+encodeURIComponent(txt);
+    return fetch(url).then(function(r){return r.json()}).then(function(j){
+      if(j&&Array.isArray(j[0])){
+        var tr=j[0].map(function(seg){return seg&&seg[0]?seg[0]:""}).join("").trim();
+        if(tr)cache[txt]=tr;
+      }
+    }).catch(function(){});
+  })).then(function(){
+    _ppTrBusy=false;
+    try{localStorage.setItem(ck,JSON.stringify(cache))}catch(e){}
+    nodes.forEach(function(o){
+      if(cache[o.t]&&o.n.nodeValue&&o.n.nodeValue.indexOf(o.t)>=0){
+        o.n.nodeValue=o.n.nodeValue.replace(o.t,cache[o.t]);
+      }
+    });
+  }).catch(function(){_ppTrBusy=false});
+}
+if(typeof LANG!=="undefined"&&LANG!=="ml")setTimeout(ppAutoTranslateDom,600);
 function nzb(a){var r=function(t,z){var lt=LMAP("nk",t);if(lt===t)lt=thFmt(t);return'<div class="rw"><span>'+esc(lt)+'</span><span>'+(z==null?'':fm(z)+' '+T("naz"))+'</span></div>'};return'<div class="bx">'+(a.nk?a.nk.map(function(x){return r(x[0],x[1])}).join(''):r(a.n,null))+(a.thl?a.thl.map(function(x){return r(x[0],x[1])}).join(''):r(a.tx||tn(a.t),null))+'</div>'}
 </script><script>
 (function(){
